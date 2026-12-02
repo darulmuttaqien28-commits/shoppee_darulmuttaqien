@@ -1277,7 +1277,9 @@
                 <span id="gen-page-estimate-pill" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-950 border border-amber-300 text-xs font-extrabold">Estimasi: &plusmn; 8 Halaman PDF</span>
                 <span id="gen-pedagogy-pill" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 border border-emerald-300 text-xs font-extrabold">Pendekatan: Kurikulum Berbasis Cinta (KBC)</span>
                 <button onclick="WorkspaceEngine.generateDraftAuto()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Generate Draf Otomatis</button>
-                <button onclick="PrintExportEngine.printModul()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs">Cetak / Save as PDF</button>
+                <button onclick="PrintExportEngine.printModul()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs">Cetak / PDF Modul Lengkap</button>
+                <button onclick="PrintExportEngine.printBonusUasOnly()" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold shadow-xs border border-indigo-400">Cetak / PDF File Soal UAS (F4 2 Kolom)</button>
+                <button onclick="PrintExportEngine.downloadBonusUasHtml()" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow-xs">Unduh File Soal UAS (.html)</button>
               </div>
             </div>
 
@@ -3131,6 +3133,27 @@ let activeTextarea = null;
         TieredCodeManager.syncAvailableKodes();
         this.updateModulPreview();
       },
+      scrollToBonusUas() {
+        const target = document.querySelector(".bonus-uas-export-node");
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          notify("Menampilkan bagian Bonus Kisi-Kisi & Naskah Soal UAS (F4 2 Kolom).");
+        } else {
+          notify("Aktifkan Mode 2 (Bundle) dengan centang Bonus UAS terlebih dahulu.");
+        }
+      },
+      openBonusUasInBankSoalTab() {
+        const c = this.ctx.gen;
+        const scope = document.getElementById("bundle-scope-select")?.value || "class";
+        const semLabel = scope === "sem-genap" ? "Ujian Akhir Semester (UAS) Genap" : "Ujian Akhir Semester (UAS) Ganjil";
+        this.ctx.soal = { mapelIdx: c.mapelIdx, kelas: c.kelas, unitIdx: "all", subIdx: 0, derivIdx: 0 };
+        this.renderCascade("soal");
+        document.getElementById("soal-jenis-ujian").value = semLabel;
+        document.getElementById("soal-topik").value = `Kompilasi Materi ${semLabel} (45 PG + 5 Essay)`;
+        this.applySoalPreset(45, 0, 5, "F4", 2);
+        this.switchTab("soal");
+        notify("Naskah Soal UAS (45 PG + 5 Essay • F4 2 Kolom) dimuat ke Tab 4 (Bank Soal)!");
+      },
       getSubUnits(mapelObj, kelas, unitIdx) {
         const units = mapelObj.units[kelas] || [];
         if (unitIdx === "all") {
@@ -3672,7 +3695,7 @@ let activeTextarea = null;
         const html = `
           <!-- BONUS TAHAP 1 (${kodeKisi}): KISI-KISI 50 SOAL (F4, 1 KOLOM PENUH) -->
           <div class="visual-page-break"><span>Bonus UAS ${semShort} [${kodeKisi}] &bull; Kisi-Kisi 50 Soal (Kertas F4, 1 Kolom)</span></div>
-          <div class="f4-exam-sheet-block" data-kode-section="${kodeKisi}">
+          <div id="bonus-uas-anchor-${semShort.toLowerCase()}" class="f4-exam-sheet-block bonus-uas-export-node" data-kode-section="${kodeKisi}">
             <div class="kode-berjenjang-badge">[${kodeKisi}] BONUS UAS ${semShort} &bull; TABEL KISI-KISI 50 SOAL (FORMAT F4 — 1 KOLOM)</div>
             ${kop}
             <div style="text-align:center; margin-bottom:6pt;">
@@ -3698,7 +3721,7 @@ let activeTextarea = null;
 
           <!-- BONUS TAHAP 2 & 3 (${kodeSoal1} + ${kodeSoal2}): NASKAH SOAL UAS F4 (HEADER 1 KOLOM + ISI SOAL 2 KOLOM) -->
           <div class="visual-page-break"><span>Bonus UAS ${semShort} [${kodeSoal1} + ${kodeSoal2}] &bull; Naskah Soal 45 PG + 5 Essay (F4: Header 1 Kolom, Soal 2 Kolom)</span></div>
-          <div class="f4-exam-sheet-block" data-kode-section="${kodeSoal1} ${kodeSoal2}">
+          <div class="f4-exam-sheet-block bonus-uas-export-node" data-kode-section="${kodeSoal1} ${kodeSoal2}">
             <div class="kode-berjenjang-badge">[${kodeSoal1} &amp; ${kodeSoal2}] BONUS NASKAH UAS ${semShort} &bull; KERTAS F4 (HEADER 1 KOLOM, SOAL 2 KOLOM)</div>
             
             <!-- HEADER / KOP NASKAH UJIAN: WAJIB 1 KOLOM PENUH -->
@@ -3746,7 +3769,7 @@ let activeTextarea = null;
 
           <!-- KUNCI JAWABAN & PEDOMAN PENSKORAN (${kodeSoal2}) — F4 1 KOLOM -->
           <div class="visual-page-break"><span>Bonus UAS ${semShort} [${kodeSoal2}] &bull; Kunci Jawaban &amp; Rubrik Penskoran (F4, 1 Kolom)</span></div>
-          <div class="f4-exam-sheet-block" data-kode-section="${kodeSoal2}">
+          <div class="f4-exam-sheet-block bonus-uas-export-node" data-kode-section="${kodeSoal2}">
             <div class="kode-berjenjang-badge">[${kodeSoal2}] KUNCI JAWABAN &amp; PEDOMAN PENSKORAN UAS ${semShort} (45 PG + 5 ESSAY)</div>
             ${kop}
             <div style="text-align:center; margin-bottom:6pt;">
@@ -4015,7 +4038,26 @@ let activeTextarea = null;
         if (this.outputMode === "bundle" || (this.outputMode === "single" && c.unitIdx === "all")) {
           const targetGrades = scope === "all-grades" ? m.grades : [kelas];
           const res = this.buildBundleHtmlForMapel(m, targetGrades, alokasi, model, currentFormFields, true, scope, includeBonusUas);
-          root.innerHTML = res.html;
+          const uasBanner = includeBonusUas ? `
+            <div class="no-print" style="background:#ecfdf5; border:2px solid #059669; border-radius:12px; padding:12px 14px; margin-bottom:14px; font-family:'Inter',sans-serif;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                <div>
+                  <div style="font-size:11px; font-weight:800; color:#065f46; text-transform:uppercase;">2 FILE OUTPUT SIAP CETAK / UNDUH DALAM PAKET INI</div>
+                  <div style="font-size:12px; color:#1e293b; margin-top:2px;">
+                    <strong>1) File Modul Ajar</strong> (${res.unitCount} Bab + PROTA/PROMES) &nbsp;|&nbsp;
+                    <strong>2) File Bonus Soal UAS</strong> (Kisi-Kisi + 45 PG + 5 Essay • F4 2 Kolom + Kunci)
+                  </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <button type="button" onclick="WorkspaceEngine.scrollToBonusUas()" style="background:#0f172a; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:700; cursor:pointer;">Lihat Soal UAS di Bawah &darr;</button>
+                  <button type="button" onclick="PrintExportEngine.printBonusUasOnly()" style="background:#4338ca; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:800; cursor:pointer;">Cetak / PDF File Soal UAS (F4)</button>
+                  <button type="button" onclick="PrintExportEngine.downloadBonusUasHtml()" style="background:#0f766e; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:800; cursor:pointer;">Unduh File Soal UAS (.html)</button>
+                  <button type="button" onclick="WorkspaceEngine.openBonusUasInBankSoalTab()" style="background:#d97706; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:800; cursor:pointer;">Edit di Tab 4 (Bank Soal)</button>
+                </div>
+              </div>
+            </div>
+          ` : "";
+          root.innerHTML = uasBanner + res.html;
           const estPages = Math.round(4 + (res.unitCount * 11.5) + (res.bonusPages || 0));
           const bonusLabel = includeBonusUas
             ? (scope === "sem-ganjil" ? " + Bonus UAS Ganjil (50 Soal F4)" : scope === "sem-genap" ? " + Bonus UAS Genap (50 Soal F4)" : " + Bonus UAS Ganjil & Genap (2×50 Soal F4)")
@@ -4707,6 +4749,57 @@ let activeTextarea = null;
         const meta = JENJANG_META[WorkspaceEngine.jenjang] || JENJANG_META.mts;
         const orient = document.getElementById("print-orientation-mode")?.value || "auto";
         this.openPrint(document.getElementById("print-document-root").innerHTML, `Modul Ajar ${meta.label} (${meta.pedagogyName})`, 1, "A4", orient);
+      },
+      collectBonusUasInnerHtml() {
+        const list = KURIKULUM_DB[WorkspaceEngine.jenjang] || [];
+        const c = WorkspaceEngine.ctx.gen;
+        const m = list[c.mapelIdx] || list[0];
+        const kelas = c.kelas;
+        const scope = document.getElementById("bundle-scope-select")?.value || "class";
+        const gUnits = m.units[kelas] || [];
+        const ganjilUnits = gUnits.filter(u => /ganjil/i.test(u.semester));
+        const genapUnits = gUnits.filter(u => !/ganjil/i.test(u.semester));
+        let uasHtml = "";
+        if (scope !== "sem-genap") {
+          uasHtml += WorkspaceEngine.buildBonusUasForSemester(m, kelas, "GANJIL", ganjilUnits, true).html;
+        }
+        if (scope !== "sem-ganjil") {
+          uasHtml += WorkspaceEngine.buildBonusUasForSemester(m, kelas, "GENAP", genapUnits, true).html;
+        }
+        return { uasHtml, mapel: m.mapel, kelas, scope };
+      },
+      printBonusUasOnly() {
+        const { uasHtml, mapel, kelas } = this.collectBonusUasInnerHtml();
+        this.openPrint(uasHtml, `Bonus Kisi-Kisi & Soal UAS ${mapel} Kelas ${kelas} (F4 2 Kolom)`, 2, "F4", "portrait");
+      },
+      downloadBonusUasHtml() {
+        const { uasHtml, mapel, kelas, scope } = this.collectBonusUasInnerHtml();
+        const semTag = scope === "sem-ganjil" ? "Ganjil" : scope === "sem-genap" ? "Genap" : "Ganjil_Genap";
+        const title = `File Soal UAS ${mapel} Kelas ${kelas} (${semTag}) - F4 2 Kolom`;
+        const fullHtml = `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
+          <style>
+            ${SHARED_DOCUMENT_STYLES}
+            body { margin: 12mm 14mm; background: #ffffff; }
+            .exam-two-col { column-count: 2 !important; column-gap: 16px !important; column-rule: 1px solid #cbd5e1 !important; }
+            .f4-exam-header-1col { width: 100%; column-span: all; -webkit-column-span: all; margin-bottom: 6pt; }
+            .kode-berjenjang-badge { display: none !important; }
+            @page { size: 215mm 330mm; margin: 12mm 14mm; }
+            @media print {
+              body { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+              .f4-exam-sheet-block { page-break-before: always !important; break-before: page !important; page-break-after: always !important; break-after: page !important; }
+              .f4-exam-sheet-block:first-of-type { page-break-before: auto !important; break-before: auto !important; }
+              .kop-table, .sig-table, .avoid-break, .exam-item-card { page-break-inside: avoid !important; break-inside: avoid !important; }
+              .doc-section-title, h2, h3 { page-break-after: avoid !important; break-after: avoid !important; }
+            }
+          </style></head><body>${uasHtml}</body></html>`;
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        const safeMapel = mapel.replace(/[^a-zA-Z0-9]+/g, "_");
+        a.download = `File_Soal_UAS_${safeMapel}_Kelas_${kelas}_${semTag}_F4.html`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        notify(`File Soal UAS (${mapel} - ${semTag}, F4 2 Kolom) berhasil diunduh!`);
       },
       printSoal() {
         WorkspaceEngine.renderSoalPreview();
