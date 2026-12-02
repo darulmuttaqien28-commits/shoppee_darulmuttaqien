@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -18,7 +18,7 @@
       font-family: 'Times New Roman', Times, serif;
       color: #000000;
       background: #ffffff;
-      line-height: 1.38;
+      line-height: 1.4;
       font-size: 10pt;
       overflow-wrap: break-word;
       word-wrap: break-word;
@@ -31,7 +31,6 @@
       page-break-inside: auto;
       break-inside: auto;
     }
-    /* Biarkan baris tabel panjang mengalir alami antar-halaman agar tidak terpotong atau lompat jauh */
     .doc-table tr {
       page-break-inside: auto;
       break-inside: auto;
@@ -147,10 +146,10 @@
     }
     .num-list-table td {
       border: none !important;
-      padding: 1pt 0 !important;
+      padding: 1.2pt 0 !important;
       vertical-align: top;
       text-align: justify;
-      line-height: 1.36;
+      line-height: 1.38;
     }
     .num-list-table td.num-col {
       width: 20px;
@@ -222,7 +221,7 @@
       text-align: center;
     }
 
-    /* Blok Tanda Tangan Proporsional & Padat (Anti-Halaman Kosong) */
+    /* Blok Tanda Tangan Proporsional & Padat */
     .sig-table {
       width: 100%;
       border-collapse: collapse;
@@ -256,7 +255,7 @@
       line-height: 1.3;
     }
 
-    /* Pemisahan Halaman Hanya Untuk Awal Bab Baru / Kunci Jawaban / Sampul */
+    /* Pemisahan Halaman Bagian / Bab / Asesmen Tersendiri */
     .page-section-break {
       page-break-before: always;
       break-before: page;
@@ -295,7 +294,7 @@
     sup { top: -0.45em; }
     sub { bottom: -0.22em; }
 
-    /* Tata Letak Dua Kolom Naskah Soal (CSS Multi-Column Mengalir Antar-Halaman) */
+    /* Tata Letak Dua Kolom Naskah Soal */
     .exam-two-col {
       column-count: 2;
       column-gap: 16px;
@@ -325,8 +324,6 @@
       page-break-inside: avoid;
       margin-bottom: 6pt;
     }
-
-    /* Penomoran & Opsi Soal Terstruktur */
     .exam-q-block {
       margin-bottom: 6pt;
       text-align: left;
@@ -602,8 +599,7 @@
     <div id="mode-jualan-view" class="flex-1 flex flex-col">
 
       <!-- Top Navbar Mode Jualan -->
-      <header class="bg-white/95 backdrop-blur-md sticky top-0 z-4
-0 border-b border-amber-200/80 shadow-xs">
+      <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-amber-200/80 shadow-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <a href="#top" class="flex items-center gap-3">
             <div id="sales-nav-logo" class="w-11 h-11 rounded-xl bg-stone-50 border border-amber-300 p-1 flex items-center justify-center shrink-0"></div>
@@ -622,6 +618,10 @@
           </nav>
 
           <div class="flex items-center gap-2">
+            <a href="https://shopee.co.id/product/105689636/46622512636/" target="_blank" rel="noopener noreferrer"
+              class="px-3 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-extrabold shadow-xs transition">
+              Beli di Shopee
+            </a>
             <a href="#penawaran"
               class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xs font-extrabold shadow-xs transition">
               Pesan Layanan
@@ -653,6 +653,10 @@
                 class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs sm:text-sm font-extrabold shadow-lg transition">
                 Coba Simulasi Output Sekarang
               </a>
+              <a href="https://shopee.co.id/product/105689636/46622512636/" target="_blank" rel="noopener noreferrer"
+                class="px-5 py-3 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-extrabold shadow-lg transition">
+                Beli Langsung di Shopee
+              </a>
               <a href="#penawaran"
                 class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-bold transition">
                 Hitung Harga &amp; Jumlah Halaman PDF
@@ -664,12 +668,12 @@
                 <div class="text-[11px] text-emerald-200">MI, MTs, MA &amp; SD, SMP, SMA</div>
               </div>
               <div>
-                <div class="text-xl sm:text-2xl font-extrabold text-amber-400">100% PDF</div>
-                <div class="text-[11px] text-emerald-200">Presisi A4 / F4 Siap Cetak</div>
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-400">&plusmn; 50 Hal</div>
+                <div class="text-[11px] text-emerald-200">Bundle 1 Mapel 1 Tahun PDF</div>
               </div>
               <div>
                 <div class="text-xl sm:text-2xl font-extrabold text-amber-400">KBC &amp; DL</div>
-                <div class="text-[11px] text-emerald-200">Komponen Lengkap &amp; Lampiran</div>
+                <div class="text-[11px] text-emerald-200">Asesmen &amp; Pengesahan Lengkap</div>
               </div>
             </div>
           </div>
@@ -693,12 +697,12 @@
                   <span class="font-bold text-emerald-800">KBC (Madrasah) &bull; Deep Learning (Sekolah)</span>
                 </div>
                 <div class="flex items-center justify-between">
-                  <span class="font-semibold text-slate-500">Bonus Paket Bundle:</span>
-                  <span class="font-bold text-amber-700">Sampul, CP/ATP, PROTA &amp; PROMES</span>
+                  <span class="font-semibold text-slate-500">Bundle 1 Mapel 1 Tahun:</span>
+                  <span class="font-bold text-amber-700">&plusmn; 50 Halaman PDF + PROTA/PROMES</span>
                 </div>
                 <div class="flex items-center justify-between">
-                  <span class="font-semibold text-slate-500">Format Bank Soal:</span>
-                  <span class="font-bold text-indigo-900">PG, Essay, Jodohkan &amp; Campursari</span>
+                  <span class="font-semibold text-slate-500">Struktur Halaman:</span>
+                  <span class="font-bold text-indigo-900">1 Sampul &bull; Asesmen Terpisah &bull; TTD Tiap Bab &amp; Asesmen</span>
                 </div>
                 <div class="flex items-center justify-between">
                   <span class="font-semibold text-slate-500">Notasi Matematika:</span>
@@ -727,8 +731,8 @@
 
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-amber-400 transition space-y-2">
             <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 font-extrabold flex items-center justify-center text-sm">02</div>
-            <h3 class="font-bold text-base text-slate-900">Komponen Modul Lengkap + PROTA &amp; PROMES</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">Memuat Informasi Umum, Komponen Inti, Asesmen Diagnostik-Formatif-Sumatif, Pengayaan &amp; Remedial, hingga Lampiran LKPD, Rubrik Penilaian, Bahan Bacaan &amp; Glosarium.</p>
+            <h3 class="font-bold text-base text-slate-900">Isi Diperluas &amp; Asesmen Halaman Tersendiri</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Setiap item diperluas secara komprehensif, dengan <strong>Asesmen, Pengayaan/Remedial &amp; Lampiran</strong> ditempatkan pada <strong>halaman tersendiri</strong> serta lembar pengesahan di akhir tiap bab dan tiap asesmen.</p>
           </div>
 
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-indigo-400 transition space-y-2">
@@ -751,8 +755,8 @@
 
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-sky-400 transition space-y-2">
             <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 font-extrabold flex items-center justify-center text-sm">06</div>
-            <h3 class="font-bold text-base text-slate-900">Standar Cetak PDF Presisi &amp; Google Drive</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">File diformat khusus dengan margin dan pembagian halaman proporsional siap simpan/cetak <strong>PDF (A4 / F4)</strong> maupun arsip otomatis ke folder Google Drive lembaga.</p>
+            <h3 class="font-bold text-base text-slate-900">Estimasi &plusmn; 50 Halaman PDF per Mapel 1 Tahun</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Paket Bundle 1 Mapel 1 Tahun (Ganjil &amp; Genap) diperkirakan sekitar <strong>&plusmn; 50 halaman PDF</strong> siap cetak/arsip, dengan opsi pemesanan via WhatsApp maupun toko resmi <strong>Shopee</strong>.</p>
           </div>
         </div>
       </section>
@@ -818,7 +822,7 @@
                 Simulasi Output A4 &bull; MTs
               </span>
               <span class="text-[11px] font-semibold text-slate-600">
-                * Pratinjau simulasi menampilkan struktur tata letak, penomoran presisi &amp; tanggal real-time.
+                Pratinjau simulasi menampilkan struktur tata letak, penomoran presisi &amp; tanggal real-time.
               </span>
             </div>
 
@@ -839,7 +843,7 @@
         <div class="text-center max-w-2xl mx-auto space-y-2">
           <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold uppercase tracking-wider">Simulasi Biaya &amp; Estimasi Halaman PDF</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Form Penawaran dengan Harga &amp; Volume Halaman Simulasi</h2>
-          <p class="text-xs sm:text-sm text-slate-600">Pilih paket layanan dan jumlah mata pelajaran untuk melihat estimasi biaya sekaligus perkiraan jumlah halaman PDF yang dihasilkan.</p>
+          <p class="text-xs sm:text-sm text-slate-600">Pilih paket layanan dan jumlah mata pelajaran untuk melihat estimasi biaya sekaligus perkiraan jumlah halaman PDF (&plusmn; 50 halaman untuk Bundle 1 Mapel 1 Tahun).</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -910,7 +914,7 @@
 
               <div class="sm:col-span-2">
                 <label class="block text-xs font-bold text-slate-700 mb-1">Mata Pelajaran yang Dipesan</label>
-                <input type="text" id="offer-mapel-text" value="Matematika (Teorema Pythagoras & Seluruh Unit)" oninput="OfferCalculatorEngine.calculate()"
+                <input type="text" id="offer-mapel-text" value="Matematika (1 Tahun Ganjil & Genap + Seluruh Unit)" oninput="OfferCalculatorEngine.calculate()"
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:border-emerald-600" />
               </div>
 
@@ -975,7 +979,7 @@
             </div>
           </div>
 
-          <!-- Kolom Ringkasan Harga Simulasi, Estimasi Halaman & Kirim WA (5 Kolom) -->
+          <!-- Kolom Ringkasan Harga Simulasi, Estimasi Halaman & Kirim WA / Shopee (5 Kolom) -->
           <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 shadow-lg border-2 border-amber-400 space-y-4 sticky top-20">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
@@ -994,7 +998,7 @@
               </div>
               <div class="text-right">
                 <div id="offer-total-pages" class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
-                  &plusmn; 16 Halaman PDF
+                  &plusmn; 50 Halaman PDF
                 </div>
                 <div class="text-[10px] text-emerald-200 mt-1">Ukuran A4 / F4 Siap Cetak</div>
               </div>
@@ -1011,6 +1015,12 @@
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
                 <span>Ajukan Penawaran via WA (0853 8227 9767)</span>
               </button>
+
+              <a href="https://shopee.co.id/product/105689636/46622512636/" target="_blank" rel="noopener noreferrer"
+                class="w-full py-3 px-4 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2">
+                <span>Beli Lewat Shopee (Produk Resmi) &rarr;</span>
+              </a>
+
               <button type="button" onclick="OfferCalculatorEngine.copyOffer()"
                 class="w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
                 Salin Teks Penawaran
@@ -1027,15 +1037,15 @@
           <div>
             <strong class="text-white">darul_muttaqien &mdash; Solusi Digital Pendidikan</strong> &bull; Generator Modul Ajar KBC (MI, MTs, MA) &amp; Deep Learning (SD, SMP, SMA)
           </div>
-          <div class="flex items-center gap-4">
+          <div class="flex flex-wrap items-center gap-4">
             <span>WhatsApp: <strong class="text-amber-400">0853 8227 9767</strong></span>
+            <a href="https://shopee.co.id/product/105689636/46622512636/" target="_blank" rel="noopener noreferrer" class="text-orange-400 hover:underline font-semibold">Shopee</a>
             <button onclick="PinAuthLayer.openModal()" class="text-emerald-400 hover:underline font-semibold">Mode Proses</button>
           </div>
         </div>
       </footer>
     </div>
-
-    <!-- =================================================================== -->
+<!-- =================================================================== -->
     <!-- MODE 2: MODE PROSES (WORKSPACE PRODUKSI PENUH TERKUNCI PIN)         -->
     <!-- =================================================================== -->
     <div id="mode-proses-view" class="hidden flex-1 flex flex-col bg-slate-100">
@@ -1163,7 +1173,7 @@
               </div>
               <div class="sm:col-span-2">
                 <label class="block font-bold text-slate-700 mb-1">Paket &amp; Mata Pelajaran</label>
-                <input type="text" id="man-paket" placeholder="Contoh: Bundle 1 Mapel Matematika + PROTA/PROMES" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 outline-none" />
+                <input type="text" id="man-paket" placeholder="Contoh: Bundle 1 Mapel 1 Tahun Matematika + PROTA/PROMES" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 outline-none" />
               </div>
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Nama Kepala Sekolah</label>
@@ -1246,7 +1256,7 @@
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 no-print">
             <div>
               <h2 id="katalog-heading" class="font-bold text-lg text-emerald-950">Katalog Kurikulum MTs — 15 Mata Pelajaran</h2>
-              <p class="text-xs text-slate-600 mt-0.5">Klik <strong>Buat Modul</strong>, <strong>Bundle + PROTA/PROMES</strong>, atau <strong>Buat Soal</strong> untuk langsung memproses pesanan.</p>
+              <p class="text-xs text-slate-600 mt-0.5">Klik <strong>Modul</strong>, <strong>Bundle + PROTA/PROMES</strong>, atau <strong>Soal</strong> untuk langsung memproses pesanan.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="WorkspaceEngine.exportKatalogCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold">
@@ -1274,7 +1284,7 @@
           <div id="katalog-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
         </section>
 
-        <!-- TAB 2: GENERATOR MODUL AJAR (DENGAN MODE 3 MULTI-MAPEL & PENGHITUNG HALAMAN) -->
+        <!-- TAB 2: GENERATOR MODUL AJAR -->
         <section id="tab-generator" class="space-y-4">
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3 no-print">
             <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
@@ -1287,7 +1297,7 @@
                   </button>
                   <button id="btn-mode-bundle" onclick="WorkspaceEngine.setOutputMode('bundle')"
                     class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
-                    Mode 2: Bundle 1 Mapel
+                    Mode 2: Bundle 1 Mapel 1 Tahun (&plusmn;50 Hal)
                   </button>
                   <button id="btn-mode-multi" onclick="WorkspaceEngine.setOutputMode('multi')"
                     class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
@@ -1295,14 +1305,14 @@
                   </button>
                 </div>
                 <select id="bundle-scope-select" onchange="WorkspaceEngine.updateModulPreview()" class="hidden px-2.5 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-950 text-xs font-bold outline-none">
-                  <option value="class">Kelas Terpilih (Ganjil &amp; Genap)</option>
+                  <option value="class">1 Tahun Ajaran (Ganjil &amp; Genap • Kelas Terpilih)</option>
                   <option value="all-grades">Lengkap Semua Tingkat Kelas (3 Tingkat)</option>
                 </select>
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
                 <span id="gen-page-estimate-pill" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-950 border border-amber-300 text-xs font-extrabold">
-                  Estimasi: &plusmn; 3 Halaman PDF
+                  Estimasi: &plusmn; 2 Halaman PDF
                 </span>
                 <span id="gen-pedagogy-pill" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 border border-emerald-300 text-xs font-extrabold">
                   Pendekatan: Kurikulum Berbasis Cinta (KBC)
@@ -1322,7 +1332,7 @@
             <div id="multi-mapel-panel" class="hidden p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="text-xs font-extrabold text-indigo-950">
-                  Pilih Mata Pelajaran dalam Paket Multi-Mapel (Semakin banyak dipilih, bab &amp; halaman PDF otomatis bertambah):
+                  Pilih Mata Pelajaran dalam Paket Multi-Mapel (1 Sampul Utama • Asesmen Halaman Tersendiri • TTD Tiap Bab &amp; Asesmen):
                 </div>
                 <div class="flex items-center gap-1.5">
                   <button type="button" onclick="WorkspaceEngine.toggleAllMultiMapel(true)" class="px-2.5 py-1 rounded-lg bg-indigo-700 text-white text-[11px] font-bold">Pilih Semua</button>
@@ -1380,15 +1390,15 @@
                 <h3 class="font-bold text-xs uppercase tracking-wider text-emerald-900 border-b border-slate-100 pb-2">2. Informasi Umum &amp; Karakter (KBC / Deep Learning)</h3>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-700 mb-1">Kompetensi Awal Peserta Didik</label>
-                  <textarea id="gen-kompetensi-awal" rows="2" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                  <textarea id="gen-kompetensi-awal" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
                 </div>
                 <div>
                   <label id="lbl-gen-dimensi-profil" class="block text-[11px] font-semibold text-slate-700 mb-1">Dimensi Profil Lulusan &amp; P5-PPRA</label>
-                  <textarea id="gen-profil-ppra" rows="2" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                  <textarea id="gen-profil-ppra" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
                 </div>
                 <div>
                   <label id="lbl-gen-pedagogy-core" class="block text-[11px] font-extrabold text-emerald-900 mb-1">Integrasi Panca Cinta (Kurikulum Berbasis Cinta — KBC)</label>
-                  <textarea id="gen-pedagogy-core" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/40 text-xs outline-none"></textarea>
+                  <textarea id="gen-pedagogy-core" rows="4" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/40 text-xs outline-none"></textarea>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
@@ -1403,62 +1413,62 @@
               </div>
 
               <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-                <h3 class="font-bold text-xs uppercase tracking-wider text-emerald-900 border-b border-slate-100 pb-2">3. Komponen Inti, Alur Pembelajaran &amp; Asesmen</h3>
+                <h3 class="font-bold text-xs uppercase tracking-wider text-emerald-900 border-b border-slate-100 pb-2">3. Komponen Inti &amp; Langkah Pembelajaran (Halaman Bab)</h3>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-700 mb-1">Capaian Pembelajaran (CP)</label>
-                  <textarea id="gen-cp" rows="2" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                  <textarea id="gen-cp" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-700 mb-1">Alur Tujuan Pembelajaran (ATP) &amp; Tujuan Pembelajaran (TP)</label>
-                  <textarea id="gen-tp" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                  <textarea id="gen-tp" rows="4" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-700 mb-1">Pemahaman Bermakna</label>
-                  <textarea id="gen-bermakna" rows="2" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                  <textarea id="gen-bermakna" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-700 mb-1">Pertanyaan Pemantik</label>
-                  <textarea id="gen-pemantik" rows="2" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                  <textarea id="gen-pemantik" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
                 </div>
                 <div>
                   <label id="lbl-gen-pendahuluan" class="block text-[11px] font-semibold text-slate-700 mb-1">1. Pendahuluan (Sapaan Hangat &amp; Emotional Check-In)</label>
-                  <textarea id="gen-pendahuluan" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                  <textarea id="gen-pendahuluan" rows="4" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
                 </div>
                 <div>
                   <label id="lbl-gen-inti" class="block text-[11px] font-semibold text-slate-700 mb-1">2. Kegiatan Inti (Diferensiasi, Kolaborasi &amp; Integrasi Nilai)</label>
-                  <textarea id="gen-inti" rows="5" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                  <textarea id="gen-inti" rows="6" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
                 </div>
                 <div>
                   <label id="lbl-gen-penutup" class="block text-[11px] font-semibold text-slate-700 mb-1">3. Penutup (Apresiasi, Refleksi &amp; Penguatan)</label>
-                  <textarea id="gen-penutup" rows="2" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Asesmen (Diagnostik, Formatif &amp; Sumatif)</label>
-                  <textarea id="gen-asesmen" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Program Pengayaan &amp; Remedial</label>
-                  <textarea id="gen-pengayaan" rows="2" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                  <textarea id="gen-penutup" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
                 </div>
               </div>
 
               <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-                <h3 class="font-bold text-xs uppercase tracking-wider text-emerald-900 border-b border-slate-100 pb-2">4. Lampiran Operasional (LKPD, Rubrik, Bacaan &amp; Glosarium)</h3>
+                <h3 class="font-bold text-xs uppercase tracking-wider text-emerald-900 border-b border-slate-100 pb-2">4. Halaman Asesmen Tersendiri &amp; Lampiran</h3>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Asesmen (Diagnostik, Formatif &amp; Sumatif)</label>
+                  <textarea id="gen-asesmen" rows="4" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Program Pengayaan &amp; Remedial</label>
+                  <textarea id="gen-pengayaan" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-700 mb-1">Lembar Kerja Peserta Didik (LKPD) &amp; Aktivitas</label>
-                  <textarea id="gen-lkpd" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                  <textarea id="gen-lkpd" rows="4" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-700 mb-1">Rubrik Penilaian (Sikap, Pengetahuan &amp; Keterampilan)</label>
-                  <textarea id="gen-rubrik" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                  <textarea id="gen-rubrik" rows="4" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-700 mb-1">Bahan Bacaan Guru &amp; Peserta Didik</label>
-                  <textarea id="gen-bacaan" rows="2" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                  <textarea id="gen-bacaan" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-700 mb-1">Glosarium &amp; Daftar Pustaka</label>
-                  <textarea id="gen-glosarium" rows="2" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
+                  <textarea id="gen-glosarium" rows="3" onfocus="trackFocus(this)" oninput="WorkspaceEngine.updateModulPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none"></textarea>
                 </div>
               </div>
             </div>
@@ -1476,7 +1486,7 @@
               <div>
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Template berbasis dokumen contoh</span>
                 <h2 class="text-lg font-extrabold text-emerald-950">Generator Modul Ajar MI Kelas I — Al-Qur'an Hadis</h2>
-                <p class="text-xs text-slate-600">Empat bab mengikuti susunan materi, aktivitas Deep Learning, integrasi Panca Cinta (KBC), asesmen, serta pengayaan dan remedial dari dokumen acuan.</p>
+                <p class="text-xs text-slate-600">Empat bab mengikuti susunan materi, aktivitas Deep Learning, integrasi Panca Cinta (KBC), asesmen halaman tersendiri, serta pengayaan dan remedial dari dokumen acuan.</p>
               </div>
               <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-bold">Fase A &bull; Semester 1</span>
             </div>
@@ -1592,7 +1602,7 @@
                   <div class="sm:col-span-2 p-3 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-1">
                       <span class="text-[11px] font-extrabold text-amber-950 uppercase">Pengaturan Jumlah Soal Fleksibel</span>
-                      <span id="soal-total-badge" class="px-2 py-0.5 rounded-full bg-emerald-800 text-white text-[10px] font-extrabold">Total: 10 Butir</span>
+                      <span id="soal-total-badge" class="px-2 py-0.5 rounded-full bg-emerald-800 text-white text-[10px] font-extrabold">Total: 11 Butir</span>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
                       <button type="button" onclick="WorkspaceEngine.applySoalPreset(10, 0, 5)" class="px-2 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-[10px] font-bold text-slate-800">Ulangan Harian (10 PG + 5 Essay)</button>
@@ -1679,10 +1689,10 @@
               </div>
 
               <div class="p-3.5 rounded-xl bg-stone-50 border border-slate-200">
-                <label class="block font-bold text-slate-700 mb-1">3. Tarif Bundle 1 Mapel + PROTA/PROMES (Rp)</label>
+                <label class="block font-bold text-slate-700 mb-1">3. Tarif Bundle 1 Mapel 1 Tahun (&plusmn;50 Hal)</label>
                 <input type="number" id="prc-bundle" step="5000" min="0" oninput="PricingConfigLayer.save()"
                   class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-extrabold text-emerald-900 outline-none focus:border-emerald-600" />
-                <div class="text-[11px] text-slate-500 mt-1">1 mapel penuh (1 tingkat kelas)</div>
+                <div class="text-[11px] text-slate-500 mt-1">1 mapel 1 tahun + PROTA/PROMES</div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-stone-50 border border-slate-200">
@@ -1874,22 +1884,19 @@
       </main>
     </div>
   </div>
+<script>
+    const SHOPEE_PRODUCT_URL = "https://shopee.co.id/product/105689636/46622512636/";
 
-  <script>
-    // =========================================================================
-    // 0. REALTIME DATE & ACADEMIC YEAR HELPER + SAFE MULTI-LAYER STORAGE
-    // =========================================================================
     function getRealtimeDateInfo() {
       const now = new Date();
       const y = now.getFullYear();
-      const m = now.getMonth(); // 0 = Jan, 6 = Jul
+      const m = now.getMonth();
       const d = String(now.getDate()).padStart(2, "0");
       const mm = String(m + 1).padStart(2, "0");
       const isoDate = `${y}-${mm}-${d}`;
       const tanggalId = now.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
       const tanggalShort = now.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
       const waktuId = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-      // Tahun pelajaran berganti setiap Juli (bulan ke-7 / index 6)
       const tahunPelajaran = m >= 6 ? `${y}/${y + 1}` : `${y - 1}/${y}`;
       return { now, isoDate, tanggalId, tanggalShort, waktuId, tahunPelajaran };
     }
@@ -1944,9 +1951,6 @@
       }
     };
 
-    // =========================================================================
-    // 1. BRAND EMBLEM SVG
-    // =========================================================================
     const BRAND_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
         <rect width="220" height="220" rx="28" fill="#faf9f5"/>
@@ -2004,9 +2008,6 @@
       });
     }
 
-    // =========================================================================
-    // 2. PURE-JS SHA-256 & PIN AUTHENTICATION LAYER
-    // =========================================================================
     function pureSha256(ascii) {
       function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
       const mathPow = Math.pow;
@@ -2169,9 +2170,6 @@
       }
     };
 
-    // =========================================================================
-    // 3. APP CONFIG LAYER (PENANGGALAN REAL-TIME OTOMATIS)
-    // =========================================================================
     function getDefaultAppConfig() {
       const rt = getRealtimeDateInfo();
       return {
@@ -2204,7 +2202,6 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             this.state = { ...defaults, ...parsed };
-            // Selalu perbarui tanggal ke hari ini jika belum dikunci manual secara eksplisit
             if (!parsed.manualDateLock) {
               this.state.tanggal = defaults.tanggal;
               this.state.tahun = defaults.tahun;
@@ -2268,9 +2265,6 @@
       resetLogo() { this.state.logo = BRAND_LOGO_SVG; this.syncUI(); this.save(false); notify("Logo dikembalikan ke default."); }
     };
 
-    // =========================================================================
-    // 4. DYNAMIC PRICING CONFIG LAYER
-    // =========================================================================
     const DEFAULT_PRICING = { single: 35000, soal: 50000, bundle: 125000, allinone: 165000, discountPct: 10, gdriveFee: 15000 };
     const PricingConfigLayer = {
       storageKey: "dm_portal_pricing_v2",
@@ -2316,7 +2310,7 @@
           paketSel.innerHTML = `
             <option value="single" data-price="${p.single}">Single Unit Modul Ajar (${fmt(p.single)} / unit)</option>
             <option value="soal" data-price="${p.soal}">Paket Bank Soal 2 Kolom + Kunci (${fmt(p.soal)} / paket)</option>
-            <option value="bundle" data-price="${p.bundle}">Bundle 1 Mapel (1 Kelas) + PROTA &amp; PROMES (${fmt(p.bundle)})</option>
+            <option value="bundle" data-price="${p.bundle}">Bundle 1 Mapel 1 Tahun (&plusmn;50 Hal) + PROTA/PROMES (${fmt(p.bundle)})</option>
             <option value="allinone" data-price="${p.allinone}">Paket Lengkap All-in-One: Modul + PROTA/PROMES + Soal (${fmt(p.allinone)})</option>
           `;
           paketSel.value = [...paketSel.options].some(o => o.value === prevVal) ? prevVal : "bundle";
@@ -2326,7 +2320,7 @@
           const prevM = multSel.value || "1";
           const factor3 = +(3 * (1 - p.discountPct / 100)).toFixed(4);
           multSel.innerHTML = `
-            <option value="1">1 Tingkat Kelas (Misal: Kelas VII / X saja)</option>
+            <option value="1">1 Tingkat Kelas — 1 Tahun Ajaran (Ganjil &amp; Genap)</option>
             <option value="${factor3}">3 Tingkat Kelas Lengkap (VII–IX / X–XII • Diskon ${p.discountPct}%)</option>
           `;
           multSel.value = [...multSel.options].some(o => o.value === prevM) ? prevM : "1";
@@ -2335,42 +2329,140 @@
         if (gdLabel) gdLabel.textContent = p.gdriveFee > 0 ? `Upload & Rapikan ke Folder Google Drive (+${fmt(p.gdriveFee)})` : `Upload & Rapikan ke Folder Google Drive (Gratis)`;
       }
     };
-// =========================================================================
-    // 5. KURIKULUM DATABASE (MI, MTs, MA -> KBC | SD, SMP, SMA -> DEEP LEARNING)
-    // =========================================================================
+
     const KURIKULUM_DB = {
       mi: [
         { id: "mi-qh", mapel: "Al-Qur'an Hadis", kelompok: "PAI & Bahasa Arab (KBC)", cp: "Peserta didik mampu melafalkan, menghafal, memahami arti sederhana, dan mengamalkan huruf hijaiyah, surah-surah pendek pilihan, serta hadis tentang akhlak dan kebersihan dalam kehidupan sehari-hari.", grades: ["I", "II", "III", "IV", "V", "VI"], units: {
-          "I": [{ unit: "Bab 1: Mengenal Huruf Hijaiyah & Harakat Dasar", semester: "Ganjil (I)" }, { unit: "Bab 2: Aku Cinta Q.S. Al-Fatihah", semester: "Ganjil (I)" }, { unit: "Bab 3: Surah Pelindungku (An-Nas, Al-Falaq, Al-Ikhlas)", semester: "Genap (II)" }, { unit: "Bab 4: Hadis Kebersihan Sebagian dari Iman", semester: "Genap (II)" }],
-          "II": [{ unit: "Bab 1: Menulis & Menyambung Huruf Hijaiyah", semester: "Ganjil (I)" }, { unit: "Bab 2: Hukum Bacaan Gunnah & Q.S. Al-Kautsar", semester: "Genap (II)" }],
-          "III": [{ unit: "Bab 1: Q.S. Al-Fatihah, An-Nasr & Al-Lahab", semester: "Ganjil (I)" }, { unit: "Bab 2: Hukum Bacaan Qalqalah & Hadis Salat Berjamaah", semester: "Genap (II)" }],
-          "IV": [{ unit: "Bab 1: Q.S. Al-'Asr, Quraisy & Al-Ma'un", semester: "Ganjil (I)" }, { unit: "Bab 2: Hukum Idgham & Hadis Takwa serta Niat", semester: "Genap (II)" }],
-          "V": [{ unit: "Bab 1: Q.S. Al-'Adiyat & At-Tin", semester: "Ganjil (I)" }, { unit: "Bab 2: Hukum Mim Mati & Hadis Menyayangi Anak Yatim", semester: "Genap (II)" }],
-          "VI": [{ unit: "Bab 1: Q.S. Al-'Alaq & Al-Qadr", semester: "Ganjil (I)" }, { unit: "Bab 2: Hadis Keutamaan Memberi & Amal Saleh", semester: "Genap (II)" }]
+          "I": [
+            { unit: "Bab 1: Mengenal Huruf Hijaiyah & Harakat Dasar", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Aku Cinta Q.S. Al-Fatihah", semester: "Ganjil (I)" },
+            { unit: "Bab 3: Surah Pelindungku (An-Nas, Al-Falaq, Al-Ikhlas)", semester: "Ganjil (I)" },
+            { unit: "Bab 4: Hadis Kebersihan Sebagian dari Iman", semester: "Genap (II)" },
+            { unit: "Bab 5: Q.S. An-Nasr, Al-Lahab & Keutamaan Sedekah", semester: "Genap (II)" },
+            { unit: "Bab 6: Hadis Kasih Sayang & Menghormati Orang Tua", semester: "Genap (II)" }
+          ],
+          "II": [
+            { unit: "Bab 1: Menulis & Menyambung Huruf Hijaiyah", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Hukum Bacaan Gunnah & Q.S. Al-Kautsar", semester: "Ganjil (I)" },
+            { unit: "Bab 3: Q.S. Al-Ma'un & Kepedulian Sosial", semester: "Ganjil (I)" },
+            { unit: "Bab 4: Hadis Salat Berjamaah", semester: "Genap (II)" },
+            { unit: "Bab 5: Q.S. Quraisy & Bersyukur atas Nikmat", semester: "Genap (II)" },
+            { unit: "Bab 6: Hadis Persaudaraan & Tolong-Menolong", semester: "Genap (II)" }
+          ],
+          "III": [
+            { unit: "Bab 1: Q.S. Al-Fatihah, An-Nasr & Al-Lahab", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Q.S. Al-Kafirun & Toleransi Beragama", semester: "Ganjil (I)" },
+            { unit: "Bab 3: Q.S. Al-Fiil & Kekuasaan Allah", semester: "Ganjil (I)" },
+            { unit: "Bab 4: Hukum Bacaan Qalqalah", semester: "Genap (II)" },
+            { unit: "Bab 5: Hadis Salat Berjamaah & Keutamaannya", semester: "Genap (II)" },
+            { unit: "Bab 6: Hadis Silaturahmi & Akhlak Terpuji", semester: "Genap (II)" }
+          ],
+          "IV": [
+            { unit: "Bab 1: Q.S. Al-'Asr, Quraisy & Al-Ma'un", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Hukum Idgham & Iqlab Dasar", semester: "Ganjil (I)" },
+            { unit: "Bab 3: Q.S. Al-Humazah & Bahaya Mencela", semester: "Ganjil (I)" },
+            { unit: "Bab 4: Hadis Takwa serta Niat", semester: "Genap (II)" },
+            { unit: "Bab 5: Q.S. At-Takatsur & Hidup Sederhana", semester: "Genap (II)" },
+            { unit: "Bab 6: Hadis Kejujuran & Amanah", semester: "Genap (II)" }
+          ],
+          "V": [
+            { unit: "Bab 1: Q.S. Al-'Adiyat & At-Tin", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Hukum Mim Mati (Idgham Mimi, Ikhfa Syafawi, Izhar Syafawi)", semester: "Ganjil (I)" },
+            { unit: "Bab 3: Q.S. Al-Bayyinah & Kesempurnaan Syariat", semester: "Ganjil (I)" },
+            { unit: "Bab 4: Hadis Menyayangi Anak Yatim", semester: "Genap (II)" },
+            { unit: "Bab 5: Q.S. Az-Zalzalah & Hari Pembalasan", semester: "Genap (II)" },
+            { unit: "Bab 6: Hadis Keutamaan Menuntut Ilmu", semester: "Genap (II)" }
+          ],
+          "VI": [
+            { unit: "Bab 1: Q.S. Al-'Alaq & Al-Qadr", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Hukum Bacaan Waqaf & Washal", semester: "Ganjil (I)" },
+            { unit: "Bab 3: Q.S. Ad-Duha & Kasih Sayang Allah", semester: "Ganjil (I)" },
+            { unit: "Bab 4: Hadis Keutamaan Memberi & Amal Saleh", semester: "Genap (II)" },
+            { unit: "Bab 5: Q.S. Al-Insyirah & Kemudahan Bersama Kesulitan", semester: "Genap (II)" },
+            { unit: "Bab 6: Hadis Menjaga Lingkungan & Kedamaian", semester: "Genap (II)" }
+          ]
         }},
         { id: "mi-aa", mapel: "Akidah Akhlak", kelompok: "PAI & Bahasa Arab (KBC)", cp: "Mengenal rukun iman, Asmaul Husna, kalimat thayyibah, serta membiasakan akhlak terpuji penuh kasih sayang kepada Allah, diri, sesama, dan lingkungan.", grades: ["I", "II", "III", "IV", "V", "VI"], units: {
-          "I": [{ unit: "Bab 1: Dua Kalimat Syahadat & Rukun Iman", semester: "Ganjil (I)" }, { unit: "Bab 2: Hidup Bersih, Kasih Sayang & Rukun", semester: "Genap (II)" }],
-          "II": [{ unit: "Bab 1: Kalimat Ta'awudz & Asmaul Husna (Al-Hafizh, Al-Wali)", semester: "Ganjil (I)" }, { unit: "Bab 2: Berterima Kasih, Rendah Hati & Adab Bersin", semester: "Genap (II)" }],
-          "III": [{ unit: "Bab 1: Bersyukur & Asmaul Husna (Ar-Razzaq, Al-Wahhab)", semester: "Ganjil (I)" }, { unit: "Bab 2: Iman kepada Malaikat & Taat kepada Orang Tua", semester: "Genap (II)" }],
-          "IV": [{ unit: "Bab 1: Kalimat Subhanallah, Masyaallah & Iman Kitab Allah", semester: "Ganjil (I)" }, { unit: "Bab 2: Salam, Sabar & Kisah Nabi Ayyub a.s.", semester: "Genap (II)" }],
-          "V": [{ unit: "Bab 1: Kalimat Hauqalah & Iman Hari Akhir", semester: "Ganjil (I)" }, { unit: "Bab 2: Tarji', Teguh Pendirian & Dermawan", semester: "Genap (II)" }],
-          "VI": [{ unit: "Bab 1: Istighfar, Al-Ghaffar & Al-'Afuww", semester: "Ganjil (I)" }, { unit: "Bab 2: Iman Qada-Qadar & Cinta Lingkungan (Hewan/Tumbuhan)", semester: "Genap (II)" }]
+          "I": [
+            { unit: "Bab 1: Dua Kalimat Syahadat & Rukun Iman", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Kalimat Thayyibah Basmalah & Hamdalah", semester: "Ganjil (I)" },
+            { unit: "Bab 3: Asmaul Husna Ar-Rahman & Ar-Rahim", semester: "Ganjil (I)" },
+            { unit: "Bab 4: Hidup Bersih, Kasih Sayang & Rukun", semester: "Genap (II)" },
+            { unit: "Bab 5: Adab Belajar, Makan & Tidur", semester: "Genap (II)" },
+            { unit: "Bab 6: Kisah Keteladanan Nabi Muhammad Saw.", semester: "Genap (II)" }
+          ],
+          "II": [
+            { unit: "Bab 1: Kalimat Ta'awudz & Asmaul Husna (Al-Hafizh, Al-Wali)", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Berterima Kasih, Rendah Hati & Adab Bersin", semester: "Genap (II)" }
+          ],
+          "III": [
+            { unit: "Bab 1: Bersyukur & Asmaul Husna (Ar-Razzaq, Al-Wahhab)", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Iman kepada Malaikat & Taat kepada Orang Tua", semester: "Genap (II)" }
+          ],
+          "IV": [
+            { unit: "Bab 1: Kalimat Subhanallah, Masyaallah & Iman Kitab Allah", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Salam, Sabar & Kisah Nabi Ayyub a.s.", semester: "Genap (II)" }
+          ],
+          "V": [
+            { unit: "Bab 1: Kalimat Hauqalah & Iman Hari Akhir", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Tarji', Teguh Pendirian & Dermawan", semester: "Genap (II)" }
+          ],
+          "VI": [
+            { unit: "Bab 1: Istighfar, Al-Ghaffar & Al-'Afuww", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Iman Qada-Qadar & Cinta Lingkungan (Hewan/Tumbuhan)", semester: "Genap (II)" }
+          ]
         }},
         { id: "mi-fikih", mapel: "Fikih", kelompok: "PAI & Bahasa Arab (KBC)", cp: "Memahami rukun Islam, bersuci (thaharah), tata cara wudhu, salat fardu, puasa, zakat, dan ibadah sosial secara tertib.", grades: ["I", "II", "III", "IV", "V", "VI"], units: {
-          "I": [{ unit: "Bab 1: Rukun Islam & Syahadatain", semester: "Ganjil (I)" }, { unit: "Bab 2: Bersuci (Istinja) & Tata Cara Wudhu", semester: "Genap (II)" }],
-          "II": [{ unit: "Bab 1: Azan, Iqamah & Gerakan Salat Fardu", semester: "Ganjil (I)" }, { unit: "Bab 2: Zikir dan Doa Setelah Salat", semester: "Genap (II)" }],
-          "III": [{ unit: "Bab 1: Salat Sunnah Rawatib & Salat Jamak-Qasar", semester: "Ganjil (I)" }, { unit: "Bab 2: Puasa Ramadan & Hikmahnya", semester: "Genap (II)" }],
-          "IV": [{ unit: "Bab 1: Tanda-Tanda Baligh & Bersuci dari Hadas Besar", semester: "Ganjil (I)" }, { unit: "Bab 2: Salat Jumat, Duha, Tahajud & Idain", semester: "Genap (II)" }],
-          "V": [{ unit: "Bab 1: Zakat Fitrah, Infak & Sedekah", semester: "Ganjil (I)" }, { unit: "Bab 2: Kurban & Manasik Haji dan Umrah", semester: "Genap (II)" }],
-          "VI": [{ unit: "Bab 1: Makanan & Minuman Halal-Haram", semester: "Ganjil (I)" }, { unit: "Bab 2: Jual Beli, Pinjam-Meminjam & Barang Temuan", semester: "Genap (II)" }]
+          "I": [
+            { unit: "Bab 1: Rukun Islam & Syahadatain", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Bersuci (Istinja) & Tata Cara Wudhu", semester: "Genap (II)" }
+          ],
+          "II": [
+            { unit: "Bab 1: Azan, Iqamah & Gerakan Salat Fardu", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Zikir dan Doa Setelah Salat", semester: "Genap (II)" }
+          ],
+          "III": [
+            { unit: "Bab 1: Salat Sunnah Rawatib & Salat Jamak-Qasar", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Puasa Ramadan & Hikmahnya", semester: "Genap (II)" }
+          ],
+          "IV": [
+            { unit: "Bab 1: Tanda-Tanda Baligh & Bersuci dari Hadas Besar", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Salat Jumat, Duha, Tahajud & Idain", semester: "Genap (II)" }
+          ],
+          "V": [
+            { unit: "Bab 1: Zakat Fitrah, Infak & Sedekah", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Kurban & Manasik Haji dan Umrah", semester: "Genap (II)" }
+          ],
+          "VI": [
+            { unit: "Bab 1: Makanan & Minuman Halal-Haram", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Jual Beli, Pinjam-Meminjam & Barang Temuan", semester: "Genap (II)" }
+          ]
         }},
         { id: "mi-mtk", mapel: "Matematika MI", kelompok: "Umum Madrasah (KBC)", cp: "Memahami bilangan cacah, operasi hitung dasar, pecahan, pengukuran panjang/berat/waktu, bangun datar & ruang, serta penyajian data sederhana.", grades: ["I", "II", "III", "IV", "V", "VI"], units: {
-          "I": [{ unit: "Bab 1: Bilangan 1 sampai 20", semester: "Ganjil (I)" }, { unit: "Bab 2: Penjumlahan & Pengurangan Sampai 20", semester: "Genap (II)" }],
-          "II": [{ unit: "Bab 1: Bilangan Sampai 100 & Nilai Tempat", semester: "Ganjil (I)" }, { unit: "Bab 2: Pengukuran Panjang, Berat & Waktu", semester: "Genap (II)" }],
-          "III": [{ unit: "Bab 1: Operasi Hitung Bilangan Cacah & Perkalian", semester: "Ganjil (I)" }, { unit: "Bab 2: Unsur Bangun Datar & Penyajian Data", semester: "Genap (II)" }],
-          "IV": [{ unit: "Bab 1: Pecahan Senilai & Desimal", semester: "Ganjil (I)" }, { unit: "Bab 2: Luas Persegi, Persegi Panjang & Piktogram", semester: "Genap (II)" }],
-          "V": [{ unit: "Bab 1: Operasi Hitung Pecahan & KPK-FPB", semester: "Ganjil (I)" }, { unit: "Bab 2: Keliling, Luas Bangun Datar & Sudut", semester: "Genap (II)" }],
-          "VI": [{ unit: "Bab 1: Pecahan, Desimal & Rasio", semester: "Ganjil (I)" }, { unit: "Bab 2: Kubus, Balok & Peluang Sederhana", semester: "Genap (II)" }]
+          "I": [
+            { unit: "Bab 1: Bilangan 1 sampai 20", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Penjumlahan & Pengurangan Sampai 20", semester: "Genap (II)" }
+          ],
+          "II": [
+            { unit: "Bab 1: Bilangan Sampai 100 & Nilai Tempat", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Pengukuran Panjang, Berat & Waktu", semester: "Genap (II)" }
+          ],
+          "III": [
+            { unit: "Bab 1: Operasi Hitung Bilangan Cacah & Perkalian", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Unsur Bangun Datar & Penyajian Data", semester: "Genap (II)" }
+          ],
+          "IV": [
+            { unit: "Bab 1: Pecahan Senilai & Desimal", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Luas Persegi, Persegi Panjang & Piktogram", semester: "Genap (II)" }
+          ],
+          "V": [
+            { unit: "Bab 1: Operasi Hitung Pecahan & KPK-FPB", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Keliling, Luas Bangun Datar & Sudut", semester: "Genap (II)" }
+          ],
+          "VI": [
+            { unit: "Bab 1: Pecahan, Desimal & Rasio", semester: "Ganjil (I)" },
+            { unit: "Bab 2: Kubus, Balok & Peluang Sederhana", semester: "Genap (II)" }
+          ]
         }},
         { id: "mi-bindo", mapel: "Bahasa Indonesia MI", kelompok: "Umum Madrasah (KBC)", cp: "Menyimak, membaca, berbicara, dan menulis kalimat serta teks sederhana dengan santun dan penuh empati.", grades: ["I", "II", "III", "IV", "V", "VI"], units: {
           "I": [{ unit: "Bab 1: Bunyi Apa & Aku Cinta Keluarga", semester: "Ganjil (I)" }, { unit: "Bab 2: Teman Baru & Sikap Santun", semester: "Genap (II)" }],
@@ -2658,9 +2750,6 @@
       return (JENJANG_META[jenjang] || JENJANG_META.mts).pedagogy;
     }
 
-    // =========================================================================
-    // 6. SALES SIMULATION ENGINE (PENANGGALAN REAL-TIME)
-    // =========================================================================
     const SalesSimulationEngine = {
       onJenjangChange() {
         const jenjang = document.getElementById("sim-jenjang").value;
@@ -2742,17 +2831,20 @@
               </h2>
               <div style="font-size:9.8pt; font-weight:bold; margin-top:2px;">Mata Pelajaran: ${escapeHtml(mapelObj.mapel)} &bull; Kelas ${kelas} (${fase})</div>
             </div>
-            <div class="doc-section-title">A. INFORMASI UMUM &amp; KARAKTER</div>
+            <div class="doc-section-title">A. INFORMASI UMUM &amp; KOMPONEN INTI (HALAMAN BAB)</div>
             <table class="doc-table">
               <tr><th style="width:25%;">Satuan Pendidikan</th><td>${escapeHtml(schoolName)}</td><th style="width:20%;">Kelas / Fase</th><td>Kelas ${kelas} / ${fase}</td></tr>
               <tr><th>Materi Pokok</th><td colspan="3"><strong>${escapeHtml(sampleUnit)}</strong></td></tr>
               ${coreRow}
-            </table>
-            <div class="doc-section-title">B. KOMPONEN INTI &amp; SKENARIO PEMBELAJARAN</div>
-            <table class="doc-table">
-              <tr><th style="width:25%;">Tujuan Pembelajaran</th><td>Menganalisis konsep dan menerapkan <strong>${escapeHtml(sampleUnit)}</strong> secara kritis, kolaboratif, dan reflektif.</td></tr>
+              <tr><th>Tujuan Pembelajaran</th><td colspan="3">Menganalisis konsep dan menerapkan <strong>${escapeHtml(sampleUnit)}</strong> secara kritis, kolaboratif, dan reflektif.</td></tr>
               ${stepRow}
-              <tr><th>Asesmen &amp; Lampiran</th><td>Diagnostik (Awal), Formatif (Proses), Sumatif (Akhir), Pengayaan &amp; Remedial, LKPD, Rubrik Penilaian, Bahan Bacaan &amp; Glosarium.</td></tr>
+            </table>
+            ${sigHtml}
+            <div class="visual-page-break"><span>Halaman Tersendiri &bull; Asesmen &amp; Lampiran Bab</span></div>
+            ${kopHtml}
+            <div class="doc-section-title">B. HALAMAN TERSENDIRI: ASESMEN, PENGAYAAN/REMEDIAL &amp; LAMPIRAN</div>
+            <table class="doc-table">
+              <tr><th style="width:25%;">Asesmen &amp; Lampiran</th><td>Diagnostik (Awal), Formatif (Proses), Sumatif (Akhir), Pengayaan &amp; Remedial, LKPD, Rubrik Penilaian, Bahan Bacaan &amp; Glosarium.</td></tr>
             </table>
             ${sigHtml}
           `;
@@ -2804,17 +2896,14 @@
       }
     };
 
-    // =========================================================================
-    // 7. OFFER PRICE & DYNAMIC PAGE VOLUME CALCULATOR ENGINE
-    // =========================================================================
     const OfferCalculatorEngine = {
       waNumber: "6285382279767",
       formatRupiah(num) { return "Rp " + Math.round(num).toLocaleString("id-ID"); },
       onJenjangChange() {
         const j = document.getElementById("offer-jenjang").value;
         document.getElementById("offer-mapel-text").value = /^(MI|MTs|MA)/i.test(j)
-          ? "Perangkat Ajar KBC (Al-Qur'an Hadis, Fikih, Matematika)"
-          : "Perangkat Ajar Deep Learning (Matematika, IPA, Bahasa Indonesia)";
+          ? "Perangkat Ajar KBC 1 Tahun (Al-Qur'an Hadis, Fikih, Matematika)"
+          : "Perangkat Ajar Deep Learning 1 Tahun (Matematika, IPA, Bahasa Indonesia)";
         this.calculate();
       },
       getQuoteDetails(syncInput = false) {
@@ -2823,7 +2912,7 @@
         const paketKey = paketSel?.value || "bundle";
         const rawPrice = Number.parseInt(selectedOpt?.getAttribute("data-price"), 10);
         const unitPrice = Number.isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : PricingConfigLayer.prices.bundle;
-        const paketLabel = (selectedOpt?.text || "Bundle 1 Mapel").split(" (Rp")[0];
+        const paketLabel = (selectedOpt?.text || "Bundle 1 Mapel 1 Tahun").split(" (Rp")[0];
         const qtyInput = document.getElementById("offer-qty");
         const rawQty = Number.parseInt(qtyInput?.value, 10);
         const qty = Math.min(25, Math.max(1, Number.isFinite(rawQty) ? rawQty : 1));
@@ -2838,34 +2927,37 @@
         const subTotal = unitPrice * qty * mult;
         const discountAmount = Math.max(0, grossSubtotal - subTotal);
         const total = Math.round(subTotal + addDrive);
-        const gradeText = mult > 1 ? `3 Tingkat Kelas (Diskon ${PricingConfigLayer.prices.discountPct}%)` : "1 Tingkat Kelas";
-        const cakupanShort = mult > 1 ? "3 Tingkat Kelas (Lengkap)" : "1 Tingkat Kelas";
+        const gradeText = mult > 1 ? `3 Tingkat Kelas (Diskon ${PricingConfigLayer.prices.discountPct}%)` : "1 Tingkat Kelas (1 Tahun Ajaran)";
+        const cakupanShort = mult > 1 ? "3 Tingkat Kelas (Lengkap)" : "1 Tingkat Kelas (1 Tahun)";
 
-        let totalUnits = 0;
+        // Kalibrasi: Bundle 1 Mapel 1 Tahun (totalMapelPackages = 1) = ± 50 Halaman PDF
+        let totalUnits = totalMapelPackages * 6;
         let estimatedPages = 0;
         let volumeSummary = "";
         if (paketKey === "single") {
           totalUnits = totalMapelPackages;
-          estimatedPages = totalUnits * 3;
-          volumeSummary = `${totalUnits} Unit Modul Ajar`;
+          estimatedPages = totalUnits * 8;
+          volumeSummary = `${totalUnits} Unit Modul Ajar (Bab + Asesmen Terpisah)`;
         } else if (paketKey === "soal") {
           totalUnits = totalMapelPackages;
-          estimatedPages = totalUnits * 4;
-          volumeSummary = `${totalUnits} Paket Bank Soal + Kunci`;
+          estimatedPages = totalUnits * 6;
+          volumeSummary = `${totalUnits} Paket Bank Soal 2 Kolom + Kunci`;
         } else if (paketKey === "bundle") {
-          totalUnits = totalMapelPackages * 4;
-          estimatedPages = (totalMapelPackages * 2) + (totalUnits * 3);
-          volumeSummary = `${totalMapelPackages} Paket Mapel (${totalUnits} Bab + PROTA/PROMES)`;
+          totalUnits = totalMapelPackages * 6;
+          // 1 Sampul + 3 Hal CP/ATP/PROTA/PROMES + (6 Bab * 7.67 Hal [Bab + Asesmen Terpisah]) ≈ 50 Hal
+          estimatedPages = 4 + (totalUnits * 7.67);
+          volumeSummary = `${totalMapelPackages} Mapel 1 Tahun (${totalUnits} Bab + PROTA/PROMES)`;
         } else {
-          totalUnits = totalMapelPackages * 4;
-          estimatedPages = (totalMapelPackages * 6) + (totalUnits * 3);
-          volumeSummary = `${totalMapelPackages} Paket Lengkap (${totalUnits} Bab + PROTA/PROMES + Soal)`;
+          totalUnits = totalMapelPackages * 6;
+          estimatedPages = 4 + (totalUnits * 7.67) + (totalMapelPackages * 10);
+          volumeSummary = `${totalMapelPackages} Paket All-in-One (${totalUnits} Bab + PROTA/PROMES + Bank Soal)`;
         }
+        const roundedPages = Math.max(1, Math.round(estimatedPages));
 
         return {
           paketKey, unitPrice, paketLabel, qty, mult, addDrive, gradeCount,
           totalMapelPackages, grossSubtotal, subTotal, discountAmount, total,
-          gradeText, cakupanShort, totalUnits, estimatedPages, volumeSummary
+          gradeText, cakupanShort, totalUnits, estimatedPages: roundedPages, volumeSummary
         };
       },
       calculate() {
@@ -2883,7 +2975,7 @@
           </div>
           ${q.gradeCount > 1 ? `<div class="flex justify-between"><span>Subtotal sebelum diskon:</span><span>${this.formatRupiah(q.grossSubtotal)}</span></div><div class="flex justify-between text-emerald-700"><span>Diskon ${PricingConfigLayer.prices.discountPct}%:</span><strong>− ${this.formatRupiah(q.discountAmount)}</strong></div>` : ""}
           <div class="flex justify-between"><span>Subtotal setelah diskon:</span><strong>${this.formatRupiah(q.subTotal)}</strong></div>
-          <div class="flex justify-between"><span>Kop Surat, Logo &amp; TTD:</span><strong class="text-emerald-700">GRATIS</strong></div>
+          <div class="flex justify-between"><span>1 Sampul &bull; Asesmen Terpisah &bull; TTD Lengkap:</span><strong class="text-emerald-700">TERMASUK</strong></div>
           <div class="flex justify-between"><span>Upload Google Drive:</span><span>${q.addDrive ? this.formatRupiah(q.addDrive) : "Tidak dipilih"}</span></div>
         `;
         document.getElementById("offer-wa-preview").textContent = this.buildMessage(q);
@@ -2913,6 +3005,7 @@
           `*5. Mata Pelajaran:* ${mapel}`,
           `*6. Opsi Google Drive:* ${q.addDrive ? "Ya (+" + this.formatRupiah(q.addDrive) + ")" : "Tidak"}`,
           `*7. Estimasi Harga Simulasi:* ${this.formatRupiah(q.total)}`,
+          `*8. Link Pembelian Shopee:* ${SHOPEE_PRODUCT_URL}`,
           "",
           "*IDENTITAS PEMESAN & KOP LEMBAGA:*",
           `• Nama Pemesan : ${nama}`,
@@ -2968,9 +3061,6 @@
       }
     };
 
-    // =========================================================================
-    // 8. ORDER DATABASE LAYER
-    // =========================================================================
     const OrderDatabaseLayer = {
       storageKey: "dm_portal_orders_db_v2",
       orders: [],
@@ -3007,8 +3097,8 @@
           id: this.generateOrderId(),
           tanggal: now.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }),
           timestamp: nowIso, updatedAt: nowIso, status: payload.status || "Baru",
-          jenjang: payload.jenjang || "MTs — KBC (Fase D)", paket: payload.paket || "Bundle 1 Mapel",
-          mapel: payload.mapel || "Matematika", cakupan: payload.cakupan || "1 Tingkat Kelas",
+          jenjang: payload.jenjang || "MTs — KBC (Fase D)", paket: payload.paket || "Bundle 1 Mapel 1 Tahun",
+          mapel: payload.mapel || "Matematika", cakupan: payload.cakupan || "1 Tingkat Kelas (1 Tahun)",
           nama: payload.nama || "-", wa: payload.wa || "-", jabatan: payload.jabatan || "Guru Mapel",
           sekolah: payload.sekolah || "-", alamat: payload.alamat || "-", kamad: payload.kamad || "-",
           nip: payload.nip || "-", catatan: payload.catatan || "-", totalBiaya: Number(payload.totalBiaya) || 0
@@ -3031,7 +3121,7 @@
         const rec = this.createOrder({
           nama, wa: document.getElementById("man-wa").value.trim() || "-",
           jenjang: document.getElementById("man-jenjang").value, sekolah,
-          paket: document.getElementById("man-paket").value.trim() || "Paket Perangkat Pembelajaran PDF",
+          paket: document.getElementById("man-paket").value.trim() || "Bundle 1 Mapel 1 Tahun (±50 Hal)",
           mapel: document.getElementById("man-paket").value.trim() || "Semua Mapel",
           kamad: document.getElementById("man-kamad").value.trim() || "-",
           alamat: document.getElementById("man-alamat").value.trim() || "-",
@@ -3102,7 +3192,7 @@
           WorkspaceEngine.ctx.gen = { mapelIdx: firstIdx, kelas: defaultKelas, unitIdx: 0, subIdx: 0, derivIdx: 0 };
           WorkspaceEngine.renderCascade("gen"); WorkspaceEngine.applyCascade("gen");
           const isMulti = matchedIndices.length > 1 || /\b([2-9]|1[0-9]|2[0-5])\s*mapel/i.test(item.paket);
-          const isBundle = /bundle|all-in-one|lengkap/i.test(item.paket);
+          const isBundle = /bundle|all-in-one|lengkap|1\s*tahun/i.test(item.paket);
           const scopeSel = document.getElementById("bundle-scope-select");
           if (scopeSel) scopeSel.value = isAllGrades ? "all-grades" : "class";
           if (isMulti) {
@@ -3124,7 +3214,7 @@
         let phone = String(item.wa || "").replace(/[^0-9]/g, "");
         if (phone.startsWith("0")) phone = "62" + phone.slice(1);
         if (!phone || phone.length < 8) { notify("Nomor WhatsApp pemesan tidak valid."); return; }
-        const msg = `Assalamu'alaikum Bapak/Ibu *${item.nama}* (${item.sekolah}),\nTerkait pesanan perangkat ajar PDF Anda dengan ID *${item.id}* (${item.paket}), saat ini berstatus: *${item.status}*.\n\nSalam,\n_darul_muttaqien — Solusi Digital Pendidikan_`;
+        const msg = `Assalamu'alaikum Bapak/Ibu *${item.nama}* (${item.sekolah}),\nTerkait pesanan perangkat ajar PDF Anda dengan ID *${item.id}* (${item.paket}), saat ini berstatus: *${item.status}*.\nLink Shopee: ${SHOPEE_PRODUCT_URL}\n\nSalam,\n_darul_muttaqien — Solusi Digital Pendidikan_`;
         window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
       },
       renderStats() {
@@ -3195,19 +3285,16 @@
       seedDemoOrders() {
         this.createOrder({
           jenjang: "MTs — Kurikulum Berbasis Cinta (Fase D: Kelas VII–IX)",
-          paket: "Paket Lengkap All-in-One (3x • ±54 Hal)", mapel: "Matematika, Al-Qur'an Hadis & Fikih (Kelas VII–IX)",
-          cakupan: "3 Tingkat Kelas (Lengkap)", nama: "H. Mahmud Yunus, S.Pd.I", wa: "081299887766",
+          paket: "Bundle 1 Mapel 1 Tahun (±50 Hal) + PROTA/PROMES", mapel: "Matematika (Ganjil & Genap)",
+          cakupan: "1 Tingkat Kelas (1 Tahun)", nama: "H. Mahmud Yunus, S.Pd.I", wa: "081299887766",
           jabatan: "Waka Kurikulum", sekolah: "MTs Al-Hikmah Nusantara", alamat: "Jl. Raya Ciawi No. 88, Bogor",
           kamad: "Drs. H. Sulaiman, M.Pd.", nip: "19690412 199503 1 003",
-          catatan: "Format PDF A4 Siap Cetak.", totalBiaya: PricingConfigLayer.prices.allinone * 3, status: "Baru"
+          catatan: "Format PDF A4 Siap Cetak (±50 halaman).", totalBiaya: PricingConfigLayer.prices.bundle, status: "Baru"
         });
         notify("Sampel data pesanan ditambahkan.");
       }
     };
 
-    // =========================================================================
-    // 9. MODE PROSES WORKSPACE ENGINE (MULTI-MAPEL & ESTIMASI HALAMAN OTOMATIS)
-    // =========================================================================
     let activeTextarea = null;
     function trackFocus(el) { activeTextarea = el; }
 
@@ -3330,7 +3417,7 @@
         this.selectedMultiMapelIds = list.slice(0, Math.min(3, list.length)).map(m => m.id);
         this.syncPedagogyUI(j);
         const jpInput = document.getElementById("gen-alokasi");
-        if (jpInput) jpInput.value = (j === "mi" || j === "sd") ? "4 JP (2 × 35 Menit)" : (j === "mts" || j === "smp" ? "4 JP (2 × 40 Menit)" : "4 JP (2 × 45 Menit)");
+        if (jpInput) jpInput.value = (j === "mi" || j === "sd") ? "6 JP (3 × 35 Menit)" : (j === "mts" || j === "smp" ? "6 JP (3 × 40 Menit)" : "6 JP (3 × 45 Menit)");
         document.getElementById("katalog-heading").textContent = `Katalog Kurikulum ${meta.label} — ${list.length} Mata Pelajaran (${meta.pedagogyName})`;
         const groups = [...new Set(list.map(m => m.kelompok))];
         document.getElementById("katalog-filter-kelompok").innerHTML = `<option value="Semua">Semua Kelompok Mapel (${list.length})</option>` + groups.map(g => `<option value="${g}">${g}</option>`).join("");
@@ -3438,9 +3525,9 @@
         const clean = (u?.unit || "Materi Pokok").replace(/^(Bab|Tema|Unit|Chapter|Ad-Dars)\s*\d+(\s*\([^)]+\))?\s*:\s*/i, "");
         const no = unitIdx + 1;
         return [
-          { title: `${no}.1 Konsep Dasar & Ruang Lingkup ${clean}`, derivs: [`Indikator ${no}.1.1: Menjelaskan konsep fundamental ${clean}`, `Indikator ${no}.1.2: Mengidentifikasi karakteristik ${clean}`] },
-          { title: `${no}.2 Analisis Kaidah & Penerapan ${clean}`, derivs: [`Indikator ${no}.2.1: Menerapkan aturan/rumus pada ${clean}`, `Indikator ${no}.2.2: Menyelesaikan studi kasus ${clean}`] },
-          { title: `${no}.3 Kontekstualisasi & Evaluasi ${clean}`, derivs: [`Indikator ${no}.3.1: Menyajikan hasil analisis/praktik ${clean}`] }
+          { title: `${no}.1 Konsep Dasar, Landasan & Ruang Lingkup ${clean}`, derivs: [`Indikator ${no}.1.1: Menguraikan konsep fundamental & karakteristik ${clean}`, `Indikator ${no}.1.2: Menjelaskan keterkaitan ${clean} dengan praktik nyata`] },
+          { title: `${no}.2 Analisis Kaidah, Prosedur & Penerapan ${clean}`, derivs: [`Indikator ${no}.2.1: Menerapkan kaidah/rumus/prinsip pada ${clean} secara runtut`, `Indikator ${no}.2.2: Menyelesaikan studi kasus & masalah kontekstual ${clean}`] },
+          { title: `${no}.3 Kontekstualisasi, Refleksi & Evaluasi ${clean}`, derivs: [`Indikator ${no}.3.1: Menyajikan hasil analisis/proyek ${clean} secara komunikatif & reflektif`] }
         ];
       },
       renderCascade(key) {
@@ -3505,71 +3592,73 @@
         const isKBC = getPedagogyMode(this.jenjang) === "KBC";
         const isMath = ["mtk", "mtk-umum", "mtk-lanjut", "fisika", "kimia", "mi-mtk", "ma-mtk", "sd-mtk", "smp-mtk"].includes(m.id);
         const isPythagoras = isMath && /pythagoras/i.test(unitTitle);
+
         if (isKBC) {
           return {
             kompetensiAwal: isPythagoras
-              ? "Peserta didik telah memahami operasi bilangan kuadrat (6² = 36), penarikan akar kuadrat (√100 = 10), dan unsur segitiga siku-siku."
-              : `Peserta didik telah mengenal konsep dasar yang berkaitan dengan ${unitTitle} dalam kehidupan sehari-hari.`,
-            profilPpra: "P5: Beriman, bertakwa kepada Tuhan YME & berakhlak mulia; Bernalar kritis; Bergotong royong.\nPPRA: Ta'addub (Berkeadaban), Qudwah (Keteladanan), Tasamuh (Toleransi), Tawassuth (Moderat).",
-            pedagogyCore: "1. Cinta kepada Allah Swt. & Rasul-Nya (Hubbullah wa Rasulihi): Memaknai ilmu sebagai wujud syukur, amanah, dan ibadah.\n2. Cinta kepada Diri Sendiri (Hubbunnafs): Menumbuhkan rasa percaya diri, kesadaran emosi, dan kebiasaan belajar positif.\n3. Cinta kepada Sesama Manusia (Hubbunnas): Empati, inklusivitas, kolaborasi saling membantu (ta'awun), dan antikekerasan/antibullying.\n4. Cinta kepada Alam/Lingkungan (Hubbul Bi'ah) & Cinta Tanah Air (Hubbul Wathan).",
-            cp: m.cp,
+              ? "1. Peserta didik telah menguasai operasi bilangan berpangkat dua (6² = 36, 8² = 64, 10² = 100) serta penarikan akar kuadrat bilangan kuadrat sempurna (√144 = 12, √169 = 13).\n2. Peserta didik mampu mengidentifikasi unsur-unsur segitiga siku-siku (alas, tinggi, sisi miring/hipotenusa) dan mengukur sudut siku-siku 90°.\n3. Peserta didik terbiasa bekerja sama secara santun serta menuliskan langkah penyelesaian secara runtut."
+              : `1. Peserta didik telah memiliki pemahaman dasar terkait konsep prasyarat pada ${unitTitle} (${m.mapel}).\n2. Peserta didik mampu menyimak instruksi lisan maupun tertulis, mengemukakan pendapat sederhana, dan mencatat pokok informasi.\n3. Peserta didik memiliki bekal pengalaman sehari-hari yang relevan untuk mengaitkan materi ${unitTitle} dengan kehidupan nyata.`,
+            profilPpra: "1. Dimensi Profil Lulusan & P5: Beriman, bertakwa kepada Tuhan YME & berakhlak mulia; Bernalar kritis dalam menganalisis masalah; Kreatif dalam merancang solusi; Bergotong royong dalam kelompok.\n2. Nilai Rahmatan Lil 'Alamin (PPRA): Ta'addub (berkeadaban & menghormati guru/teman), Qudwah (keteladanan sikap terpuji), Tasamuh (toleransi & menghargai perbedaan), Tawassuth (bersikap moderat & seimbang), serta Syura (musyawarah mufakat).",
+            pedagogyCore: "1. Cinta kepada Allah Swt. & Rasul-Nya (Hubbullah wa Rasulihi): Memaknai setiap proses belajar sebagai wujud syukur atas nikmat akal, pengamalan ilmu yang bermanfaat, dan keteladanan Rasulullah Saw.\n2. Cinta kepada Diri Sendiri (Hubbunnafs): Menumbuhkan rasa percaya diri, kesadaran emosi, ketelitian, ketekunan, dan kebiasaan merawat kesehatan fisik maupun mental.\n3. Cinta kepada Sesama Manusia (Hubbunnas): Membiasakan empati, saling membantu (ta'awun), komunikasi santun, serta menolak segala bentuk perundungan dan kekerasan.\n4. Cinta kepada Alam & Lingkungan (Hubbul Bi'ah): Menjaga kebersihan, hemat sumber daya, dan merawat lingkungan sekitar sebagai amanah khalifah.\n5. Cinta Tanah Air (Hubbul Wathan): Menumbuhkan kebanggaan berkontribusi positif bagi bangsa dan negara dengan semangat persatuan.",
+            cp: `${m.cp}\nFokus pendalaman pada unit "${unitTitle}" mengarahkan peserta didik untuk menguasai konsep esensial, menerapkan prosedur secara tepat, serta membiasakan karakter rahmatan lil 'alamin dalam aktivitas akademik dan sosial.`,
             tp: isPythagoras
-              ? "1. [Kognitif] Peserta didik mampu membuktikan Teorema Pythagoras (a² + b² = c²) dan menghitung sisi segitiga siku-siku c = √(a² + b²) dengan teliti.\n2. [Psikomotorik] Peserta didik mampu menyelesaikan masalah kontekstual pengukuran menggunakan Tripel Pythagoras.\n3. [Afektif KBC] Peserta didik menunjukkan sikap saling menghargai, sabar membantu teman (ta'awun), dan jujur dalam diskusi."
-              : `1. [Kognitif] Peserta didik mampu mengidentifikasi dan menganalisis konsep pokok pada ${unitTitle} (${m.mapel}) secara cermat.\n2. [Psikomotorik] Peserta didik mampu menyajikan hasil penerapan ${unitTitle} secara sistematis dan komunikatif.\n3. [Afektif KBC] Peserta didik membiasakan sikap empati, toleransi (tasamuh), dan kerja sama penuh kasih sayang.`,
+              ? "1. [Kognitif & Penalaran] Peserta didik mampu membuktikan hubungan sisi-siku pada segitiga siku-siku (a² + b² = c²) dan menghitung panjang sisi yang belum diketahui (c = √(a² + b²), a = √(c² - b²), b = √(c² - a²)) dengan akurat.\n2. [Klasifikasi & Aplikasi] Peserta didik mampu mengklasifikasikan jenis segitiga (lancip jika c² < a² + b², siku-siku jika c² = a² + b², tumpul jika c² > a² + b²) dan memecahkan masalah nyata menggunakan Tripel Pythagoras.\n3. [Afektif KBC] Peserta didik menunjukkan sikap saling menghargai, sabar membantu teman (ta'awun), dan jujur dalam mengerjakan tugas."
+              : `1. [Kognitif & Pemahaman] Peserta didik mampu menjelaskan konsep utama, istilah kunci, dan kaidah pokok pada ${unitTitle} (${m.mapel}) secara jelas dan sistematis.\n2. [Keterampilan & Penerapan] Peserta didik mampu menerapkan konsep ${unitTitle} untuk menganalisis kasus dan menyusun penyelesaian/karya sederhana sesuai prosedur.\n3. [Afektif & Panca Cinta] Peserta didik membiasakan sikap empati, toleransi (tasamuh), kerja sama saling membantu (ta'awun), dan tanggung jawab belajar.`,
             bermakna: isPythagoras
-              ? "Teorema Pythagoras (a² + b² = c²) membantu manusia merancang bangunan yang kokoh, simetris, dan bermanfaat bagi kemaslahatan sesama."
-              : `Mempelajari ${unitTitle} (${m.mapel}) menumbuhkan kesadaran bahwa ilmu pengetahuan merupakan jalan menebarkan kasih sayang bagi diri, sesama, dan alam semesta.`,
+              ? "Teorema Pythagoras (a² + b² = c²) bukan sekadar rumus hitungan di atas kertas, melainkan landasan pengukuran jarak terpendek, konstruksi bangunan yang kokoh, dan perancangan fasilitas publik yang aman serta bermanfaat bagi sesama."
+              : `Mempelajari ${unitTitle} pada mata pelajaran ${m.mapel} memberikan pemahaman bermakna bahwa ilmu pengetahuan berfungsi sebagai cahaya yang menuntun akal, memperkuat akhlak, dan menghadirkan manfaat nyata bagi diri, sesama, serta lingkungan.`,
             pemantik: isPythagoras
-              ? "1. Bagaimana perasaan kalian hari ini, dan nikmat apa yang patut kita syukuri bersama?\n2. Sebuah tangga 5 m disandarkan pada dinding setinggi 4 m. Bagaimana cara menentukan jarak aman kaki tangga dari dinding?"
-              : `1. Bagaimana perasaan kalian saat memulai pelajaran hari ini?\n2. Mengapa pemahaman tentang ${unitTitle} penting untuk menghadirkan kebaikan dan kepedulian di sekitar kita?`,
-            pendahuluan: "1. Sapaan hangat penuh kasih sayang, doa bersama dengan penuh penghayatan, dan pengecekan kondisi emosional siswa (emotional check-in).\n2. Membangun kesepakatan kelas yang aman, nyaman, inklusif, dan saling menghargai.\n3. Apersepsi materi prasyarat, pertanyaan pemantik, dan penyampaian tujuan pembelajaran.",
+              ? "1. Bagaimana perasaan dan kondisi hati kalian hari ini, serta nikmat apa yang paling kalian syukuri pagi ini?\n2. Mengapa perajin atau tukang bangunan sering menggunakan segitiga dengan perbandingan sisi 3, 4, dan 5 untuk memastikan sudut siku-siku 90°?\n3. Jika sebuah tangga bersandar pada dinding rumah, bagaimana cara menghitung jarak aman kaki tangga agar tidak mudah tergelincir?"
+              : `1. Bagaimana kondisi perasaan kalian saat memulai pembelajaran hari ini, dan apa yang membuat kalian bersemangat belajar?\n2. Bagaimana konsep pada ${unitTitle} dapat kita jumpai atau terapkan dalam kehidupan sehari-hari di rumah dan madrasah?\n3. Sikap kebaikan apa yang dapat kita tumbuhkan melalui pemahaman materi ${unitTitle}?`,
+            pendahuluan: "1. Sapaan hangat penuh kasih sayang, ucapan salam, dan doa bersama yang dipimpin secara khusyuk untuk memohon keberkahan ilmu.\n2. Pengecekan kondisi emosional peserta didik (emotional check-in) dan kehadiran secara humanis agar setiap siswa merasa diterima dan dihargai.\n3. Apersepsi dengan mengaitkan materi prasyarat, mengajukan pertanyaan pemantik yang menggugah rasa ingin tahu, serta menyampaikan tujuan pembelajaran dan alur kegiatan.",
             inti: isPythagoras
-              ? `Sintaks ${model} Berbasis Cinta (KBC):\n1. Orientasi Masalah Humanis: Mengamati masalah nyata kemiringan jalur ramah difabel/tangga menggunakan hubungan a² + b² = c².\n2. Diferensiasi & Kolaborasi Suportif (Ta'awun): Kelompok heterogen mengeksplorasi pembuktian luas persegi pada LKPD tanpa membanding-bandingkan kemampuan siswa.\n3. Presentasi & Penguatan Nilai: Setiap kelompok memaparkan hasil dengan apresiasi positif; guru menguatkan kriteria c² < a² + b² (lancip), c² = a² + b² (siku-siku), c² > a² + b² (tumpul) serta nilai ketelitian.`
-              : `Sintaks ${model} Berbasis Cinta (KBC):\n1. Orientasi Masalah Humanis: Guru menyajikan studi kasus kontekstual terkait ${unitTitle} yang menggugah empati peserta didik.\n2. Diferensiasi & Kolaborasi Suportif (Ta'awun): Peserta didik berdiskusi dalam kelompok sesuai gaya belajar (visual, auditori, kinestetik) untuk mengisi LKPD dengan sikap saling membantu.\n3. Presentasi & Penguatan Nilai: Perwakilan kelompok mempresentasikan temuan; guru memberikan penguatan konsep ${m.mapel} dan integrasi nilai Panca Cinta.`,
-            penutup: "1. Apresiasi tulus terhadap usaha dan proses belajar seluruh peserta didik.\n2. Refleksi perasaan, pengalaman belajar hari ini, serta komitmen kebaikan (Panca Cinta) yang akan diamalkan.\n3. Doa penutup majelis dan salam.",
+              ? `Pelaksanaan ${model} Berbasis Kurikulum Berbasis Cinta (KBC):\n1. Tahap 1 — Orientasi Masalah Penuh Kasih Sayang: Guru menyajikan permasalahan nyata terkait pengukuran jarak dan kemiringan jalur akses menggunakan hubungan a² + b² = c², menekankan pentingnya ketelitian demi keselamatan bersama.\n2. Tahap 2 — Pengorganisasian Belajar (Ta'awun): Peserta didik dibagi ke dalam kelompok kecil yang heterogen dan inklusif; setiap anggota saling membantu (ta'awun) memahami konsep tanpa saling merendahkan.\n3. Tahap 3 — Penyelidikan & Diferensiasi Proses: Kelompok mengeksplorasi pembuktian luas persegi pada sisi segitiga siku-siku, menghitung panjang sisi menggunakan √(a² + b²), serta menguji kriteria c² < a² + b² (lancip), c² = a² + b² (siku-siku), dan c² > a² + b² (tumpul) pada LKPD.\n4. Tahap 4 — Pengembangan & Penyajian Hasil: Setiap kelompok mempresentasikan hasil diskusi dengan bahasa yang santun; kelompok lain menyimak dengan penuh empati dan memberikan tanggapan membangun.\n5. Tahap 5 — Analisis, Evaluasi & Penguatan Nilai: Guru bersama peserta didik menyimpulkan konsep utama dan menguatkan nilai kejujuran, kesabaran, serta kepedulian sosial.`
+              : `Pelaksanaan ${model} Berbasis Kurikulum Berbasis Cinta (KBC):\n1. Tahap 1 — Orientasi Masalah Penuh Kasih Sayang: Guru memaparkan fenomena atau studi kasus kontekstual pada ${unitTitle} yang menyentuh kepedulian dan rasa ingin tahu peserta didik.\n2. Tahap 2 — Pengorganisasian Belajar (Ta'awun): Peserta didik membentuk kelompok kerja kolaboratif dengan pembagian peran yang adil dan saling mendukung (ta'awun).\n3. Tahap 3 — Penyelidikan & Diferensiasi Proses: Peserta didik menelaah bahan ajar, berdiskusi, dan mengerjakan LKPD ${unitTitle} sesuai tingkat kesiapan belajar dengan pendampingan guru secara proporsional.\n4. Tahap 4 — Pengembangan & Penyajian Hasil: Peserta didik mengomunikasikan hasil analisis/karya kelompok secara runtut, sementara peserta didik lain mendengarkan aktif dengan sikap tasamuh.\n5. Tahap 5 — Analisis, Evaluasi & Penguatan Nilai: Guru meluruskan miskonsepsi secara lembut, merangkum poin penting ${m.mapel}, dan mengaitkannya dengan Panca Cinta.`,
+            penutup: "1. Apresiasi tulus oleh guru terhadap usaha, ketekunan, dan sikap saling membantu seluruh peserta didik selama proses pembelajaran.\n2. Refleksi bersama mengenai pemahaman materi, perasaan selama belajar, dan komitmen pengamalan nilai Panca Cinta di rumah maupun lingkungan madrasah.\n3. Penyampaian rencana kegiatan pertemuan berikutnya, doa penutup majelis, dan salam penuh kehangatan.",
             asesmen: isPythagoras
-              ? "1. Asesmen Diagnostik (Kognitif & Non-Kognitif): Kuis kuadrat/akar & pemetaan kesiapan emosional siswa.\n2. Asesmen Formatif: Observasi sikap Panca Cinta (empati & ta'awun) serta umpan balik konstruktif pada LKPD.\n3. Asesmen Sumatif: Diketahui △ABC siku-siku di B dengan AB = 8 cm dan BC = 15 cm. Hitung AC! (Jawab: AC = √(8² + 15²) = √289 = 17 cm)."
-              : `1. Asesmen Diagnostik (Kognitif & Non-Kognitif): Tanya jawab prasyarat materi sekaligus pemetaan kondisi psikososial siswa.\n2. Asesmen Formatif: Observasi sikap Panca Cinta / P5-PPRA saat diskusi kelompok dan umpan balik membangun pada LKPD ${unitTitle}.\n3. Asesmen Sumatif: Tes tertulis analitis & uji unjuk kerja sesuai indikator TP.`,
+              ? "1. Asesmen Diagnostik (Awal): Kuis singkat operasi pangkat dua dan akar kuadrat serta cek kondisi emosional awal siswa.\n2. Asesmen Formatif (Selama Proses): Lembar observasi sikap Panca Cinta (ta'awun, empati, kejujuran), keaktifan diskusi kelompok, dan ketepatan pengisian LKPD.\n3. Asesmen Sumatif (Akhir Unit): Soal uraian — Diketahui △ABC siku-siku di B dengan panjang AB = 8 cm dan BC = 15 cm. Hitunglah panjang sisi miring AC! (Kunci & Pembahasan: Karena siku-siku di B, maka AC² = AB² + BC² = 8² + 15² = 64 + 225 = 289, sehingga AC = √289 = 17 cm)."
+              : `1. Asesmen Diagnostik (Awal): Pemetaan kesiapan belajar dan pemahaman awal terkait ${unitTitle} melalui tanya jawab/kuis pemantik serta pemetaan emosi belajar.\n2. Asesmen Formatif (Selama Proses): Observasi perkembangan sikap Panca Cinta / P5-PPRA, ketepatan analisis pada LKPD ${unitTitle}, dan kualitas partisipasi diskusi.\n3. Asesmen Sumatif (Akhir Unit): Tes tertulis/unjuk kerja komprehensif untuk mengukur ketercapaian seluruh indikator Tujuan Pembelajaran pada ${unitTitle}.`,
             pengayaan: isPythagoras
-              ? "1. Pengayaan: Menghitung diagonal ruang balok d = √(p² + l² + t²) dan menjadi tutor sebaya penuh kesabaran.\n2. Remedial: Pendampingan individual dengan kartu Tripel Pythagoras dasar (3, 4, 5) tanpa pelabelan negatif."
-              : "1. Pengayaan: Eksplorasi studi kasus lanjutan dan peran tutor sebaya yang suportif.\n2. Remedial: Pendampingan kelompok kecil secara sabar dan bertahap tanpa pelabelan negatif.",
-            lkpd: `LKPD Berbasis Cinta (KBC) — ${unitTitle}:\n1. Aktivitas Pengamatan: Cermati fenomena/studi kasus ${unitTitle} yang diberikan guru.\n2. Diskusi Kelompok (Ta'awun): Lengkapi tabel analisis bersama teman kelompok dengan saling menghargai pendapat.\n3. Refleksi Hati (Panca Cinta): Tuliskan satu tindakan kebaikan nyata yang mencerminkan cinta kepada Allah, sesama, atau lingkungan dari materi ini.`,
-            rubrik: "1. Rubrik Sikap Panca Cinta & P5-PPRA: Skala 1–4 (Mulai Berkembang, Sedang Berkembang, Berkembang Sesuai Harapan, Sangat Berkembang) pada aspek adab (ta'addub), empati, dan kerja sama (ta'awun).\n2. Rubrik Pengetahuan & Keterampilan: Ketepatan konsep (40%), ketajaman analisis (35%), dan komunikasi presentasi (25%).",
-            bacaan: `Buku Teks Utama ${m.mapel} Kementerian Agama RI (KMA 450 Tahun 2024), Panduan Kurikulum Berbasis Cinta (KBC) Madrasah, dan Ringkasan Materi ${unitTitle}.`,
-            glosarium: `Glosarium: Panca Cinta (5 dimensi cinta dalam KBC Kemenag), Ta'awun (tolong-menolong dalam kebaikan), Tasamuh (toleransi), Ta'addub (berkeadaban), Emotional Check-in (pengecekan kondisi emosi siswa).\nDaftar Pustaka: KMA Nomor 450 Tahun 2024 tentang Pedoman Implementasi Kurikulum Merdeka pada Madrasah.`
+              ? "1. Program Pengayaan: Peserta didik yang telah tuntas mengerjakan tantangan soal lanjutan menghitung diagonal ruang balok (d = √(p² + l² + t²)) dan berperan sebagai tutor sebaya dengan penuh kesabaran.\n2. Program Remedial: Peserta didik yang belum mencapai kriteria ketuntasan mendapat bimbingan ulang bertahap menggunakan alat peraga/kartu Tripel Pythagoras (3, 4, 5; 5, 12, 13) dengan pendekatan yang suportif tanpa melabeli."
+              : "1. Program Pengayaan: Peserta didik dengan capaian tinggi mengerjakan tugas eksplorasi/proyek lanjutan yang memperluas wawasan pada ${unitTitle} serta membantu teman sebaya secara santun.\n2. Program Remedial: Peserta didik yang memerlukan penguatan mendapat pendampingan terarah pada bagian konsep yang belum dikuasai dengan penjelasan ulang dan latihan bertahap.",
+            lkpd: `Lembar Kerja Peserta Didik (LKPD) KBC — ${unitTitle}:\n1. Identitas & Petunjuk: Tuliskan nama anggota kelompok, kelas, dan baca petunjuk aktivitas dengan saksama.\n2. Aktivitas Eksplorasi & Diskusi (Ta'awun): Diskusikan pertanyaan dan studi kasus ${unitTitle} secara bersama-sama, pastikan setiap anggota berkontribusi.\n3. Tabel Analisis & Pembuktian: Catat langkah penyelesaian, bukti/alasan, dan kesimpulan kelompok secara rapi.\n4. Refleksi Panca Cinta: Tuliskan satu tindakan nyata yang mencerminkan rasa cinta kepada Allah, diri sendiri, sesama, atau lingkungan berdasarkan materi ${unitTitle}.`,
+            rubrik: "1. Rubrik Sikap Panca Cinta & P5-PPRA (Skor 1–4): Menilai aspek adab (ta'addub), empati, kerja sama (ta'awun), dan tanggung jawab (1 = Perlu Bimbingan, 2 = Cukup/Berkembang, 3 = Baik/Sesuai Harapan, 4 = Sangat Baik/Membudaya).\n2. Rubrik Pengetahuan & Keterampilan (Skor 0–100): Ketepatan konsep & rumus/kaidah (40%), ketepatan prosedur/analisis masalah (35%), dan kerapian serta kejelasan penyajian/presentasi (25%).",
+            bacaan: `1. Buku Siswa & Buku Panduan Guru ${m.mapel} Madrasah (KMA Nomor 450 Tahun 2024).\n2. Pedoman Implementasi Kurikulum Berbasis Cinta (KBC) dan Penguatan Profil Pelajar Pancasila & Rahmatan Lil 'Alamin (P5-PPRA).\n3. Ringkasan materi, contoh kasus, dan latihan terstruktur pada unit ${unitTitle}.`,
+            glosarium: `1. Glosarium: Kurikulum Berbasis Cinta (pendekatan pembelajaran yang menekankan kasih sayang, empati, dan kemanusiaan), Panca Cinta (lima dimensi cinta dalam KBC), Ta'awun (tolong-menolong dalam kebaikan), Tasamuh (sikap saling menghargai), Ta'addub (berkeadaban).\n2. Daftar Pustaka: Keputusan Menteri Agama (KMA) Nomor 450 Tahun 2024; Panduan Pembelajaran dan Asesmen; Buku Teks Resmi ${m.mapel}.`
           };
         }
+
         return {
           kompetensiAwal: isPythagoras
-            ? "Peserta didik telah menguasai operasi kuadrat, akar kuadrat, dan sifat-sifat segitiga siku-siku."
-            : `Peserta didik memiliki pengetahuan prasyarat dasar yang berkaitan dengan topik ${unitTitle}.`,
-          profilPpra: "8 Dimensi Profil Lulusan: Keimanan & Ketakwaan terhadap Tuhan YME, Kewargaan, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian, Kesehatan, dan Komunikasi.",
-          pedagogyCore: `Kerangka Pembelajaran Mendalam (Deep Learning):\n1. Mindful Learning (Berkesadaran): Membangun fokus penuh, kesadaran metakognitif, dan regulasi diri selama belajar.\n2. Meaningful Learning (Bermakna): Menghubungkan konsep ${unitTitle} dengan konteks kehidupan nyata lintas disiplin.\n3. Joyful Learning (Menggembirakan): Tantangan eksploratif, kolaborasi aktif, dan lingkungan belajar positif.`,
-          cp: m.cp,
+            ? "1. Peserta didik telah memahami konsep bilangan berpangkat dua dan penarikan akar kuadrat sederhana.\n2. Peserta didik mengenal jenis-jenis segitiga dan sifat sudut siku-siku (90°) serta mampu melakukan pengukuran dasar.\n3. Peserta didik terbiasa bekerja sama dalam kelompok dan menyampaikan gagasan secara logis."
+            : `1. Peserta didik memiliki pemahaman awal tentang konsep dasar yang melandasi topik ${unitTitle} (${m.mapel}).\n2. Peserta didik mampu membaca, menyimak, dan mengolah informasi dasar dari teks maupun pengamatan lingkungan.\n3. Peserta didik siap mengikuti aktivitas eksplorasi, diskusi, dan refleksi terbimbing.`,
+          profilPpra: "8 Dimensi Profil Lulusan Pembelajaran Mendalam:\n1. Keimanan & Ketakwaan terhadap Tuhan YME; 2. Kewargaan; 3. Penalaran Kritis; 4. Kreativitas; 5. Kolaborasi; 6. Kemandirian; 7. Kesehatan; 8. Komunikasi.",
+          pedagogyCore: `Kerangka Pembelajaran Mendalam (Deep Learning):\n1. Mindful Learning (Berkesadaran): Melatih perhatian penuh, kesadaran diri, dan regulasi emosi agar peserta didik fokus memahami proses belajar.\n2. Meaningful Learning (Bermakna): Mengaitkan konsep ${unitTitle} dengan pengalaman nyata, kebutuhan masa depan, dan konteks kehidupan sehari-hari.\n3. Joyful Learning (Menggembirakan): Menciptakan suasana belajar yang aktif, kolaboratif, menantang secara sehat, dan menyenangkan tanpa rasa tertekan.`,
+          cp: `${m.cp}\nPada unit "${unitTitle}", pembelajaran diarahkan agar peserta didik tidak hanya menghafal fakta, tetapi memahami makna konsep secara mendalam, menerapkannya secara kritis, dan merefleksikan proses belajarnya.`,
           tp: isPythagoras
-            ? "1. [Memahami / Understand] Peserta didik mampu membuktikan Teorema Pythagoras (a² + b² = c²) secara geometris dan aljabar dengan penuh kesadaran.\n2. [Mengaplikasi / Apply] Peserta didik mampu menghitung panjang sisi segitiga siku-siku c = √(a² + b²) dan mengklasifikasikan jenis segitiga.\n3. [Merefleksi / Reflect] Peserta didik mampu mengevaluasi strategi penyelesaian masalah jarak terpendek dalam konteks nyata."
-            : `1. [Memahami / Understand] Peserta didik mampu menjelaskan struktur konsep inti ${unitTitle} (${m.mapel}) secara mendalam.\n2. [Mengaplikasi / Apply] Peserta didik mampu menerapkan konsep ${unitTitle} untuk memecahkan masalah kontekstual.\n3. [Merefleksi / Reflect] Peserta didik mampu mengevaluasi proses berpikir dan hasil analisis secara kritis.`,
+            ? "1. [Memahami / Understand] Peserta didik mampu membuktikan Teorema Pythagoras (a² + b² = c²) dan merumuskan hubungan antar-sisi segitiga siku-siku secara sadar dan teliti.\n2. [Mengaplikasi / Apply] Peserta didik mampu menghitung panjang sisi segitiga siku-siku (c = √(a² + b²)) serta mengklasifikasikan jenis segitiga dan menyelesaikan masalah kontekstual.\n3. [Merefleksi / Reflect] Peserta didik mampu mengevaluasi ketepatan strategi penyelesaian masalah jarak dan membandingkan alternatif solusi."
+            : `1. [Memahami / Understand] Peserta didik mampu menganalisis konsep esensial, prinsip kerja, dan hubungan antar-gagasan pada ${unitTitle} (${m.mapel}) secara mendalam.\n2. [Mengaplikasi / Apply] Peserta didik mampu menerapkan konsep ${unitTitle} untuk memecahkan masalah nyata, merancang solusi, atau membuat produk/laporan.\n3. [Merefleksi / Reflect] Peserta didik mampu mengevaluasi kelebihan dan keterbatasan strategi penyelesaian yang digunakan serta merumuskan perbaikan.`,
           bermakna: isPythagoras
-            ? "Teorema Pythagoras (a² + b² = c²) menjadi dasar navigasi, arsitektur, dan perhitungan jarak lintasan terpendek di dunia nyata."
-            : `Penguasaan mendalam atas ${unitTitle} (${m.mapel}) melatih penalaran tingkat tinggi (HOTS) dan kemampuan pemecahan masalah nyata.`,
+            ? "Teorema Pythagoras (a² + b² = c²) merupakan prinsip geometris fundamental yang digunakan dalam rekayasa konstruksi, navigasi, pemetaan, dan penentuan jarak terpendek secara presisi."
+            : `Penguasaan mendalam atas ${unitTitle} dalam mata pelajaran ${m.mapel} membekali peserta didik dengan kemampuan berpikir kritis, pemecahan masalah nyata, dan kesadaran belajar sepanjang hayat.`,
           pemantik: isPythagoras
-            ? "1. Bagaimana cara memastikan sudut pondasi bangunan benar-benar siku-siku (90°) hanya dengan tali ukur?\n2. Apakah hubungan a² + b² = c² tetap berlaku jika segitiganya bukan segitiga siku-siku?"
-            : `1. Fenomena nyata apa di sekitar kita yang dapat dijelaskan menggunakan konsep ${unitTitle}?\n2. Bagaimana dampak yang terjadi jika salah satu faktor pada konsep ${unitTitle} berubah?`,
-          pendahuluan: "1. Salam, doa, dan pemusatan perhatian (Mindful Check-in) agar peserta didik hadir utuh secara kognitif dan emosional.\n2. Apersepsi melalui pemantik masalah kontekstual yang menggugah rasa ingin tahu (Joyful Hook).\n3. Penyampaian tujuan pembelajaran, alur aktivitas, dan kriteria keberhasilan.",
+            ? "1. Bagaimana cara memastikan dua garis tegak lurus (90°) di lapangan terbuka hanya menggunakan alat ukur panjang?\n2. Mengapa hubungan a² + b² = c² hanya berlaku khusus pada segitiga siku-siku?\n3. Strategi mana yang paling efisien untuk menentukan jarak terpendek antara dua titik yang terhalang?"
+            : `1. Mengapa fenomena atau masalah pada ${unitTitle} penting untuk dipahami dalam kehidupan sehari-hari?\n2. Bagaimana hubungan sebab-akibat yang terjadi jika suatu kondisi pada ${unitTitle} diubah?\n3. Bukti atau data apa yang diperlukan untuk memastikan kesimpulan kita valid?`,
+          pendahuluan: "1. Pembukaan dengan salam, doa, dan latihan kesadaran penuh (Mindful Check-In) singkat agar peserta didik siap secara mental dan emosional.\n2. Pancingan rasa ingin tahu (Joyful Hook) melalui pertanyaan pemantik atau fenomena singkat yang relevan dengan kehidupan siswa.\n3. Penyampaian tujuan pembelajaran, manfaat belajar bermakna, dan panduan aktivitas yang akan dilakukan.",
           inti: isPythagoras
-            ? `Alur Pembelajaran Mendalam (${model} — Deep Learning):\n1. Tahap MEMAHAMI (Understand — Mindful): Eksplorasi visual pembuktian luas persegi c² = a² + b² secara terfokus.\n2. Tahap MENGAPLIKASI (Apply — Meaningful & Joyful): Kelompok berdiferensiasi menyelesaikan tantangan pengukuran diagonal & penyelidikan kriteria c² < a² + b² (lancip) vs c² > a² + b² (tumpul) pada LKPD.\n3. Tahap MEREFLEKSI (Reflect — Mindful): Presentasi argumen berbasis bukti dan refleksi strategi pemecahan masalah.`
-            : `Alur Pembelajaran Mendalam (${model} — Deep Learning):\n1. Tahap MEMAHAMI (Understand — Mindful): Peserta didik mengeksplorasi konsep esensial ${unitTitle} melalui analisis sumber/data secara terfokus.\n2. Tahap MENGAPLIKASI (Apply — Meaningful & Joyful): Dalam kelompok berdiferensiasi, siswa menguji konsep pada proyek/studi kasus nyata melalui LKPD.\n3. Tahap MEREFLEKSI (Reflect — Mindful): Siswa mempresentasikan temuan, saling memberi umpan balik kritis, dan mengevaluasi pemahaman dirinya.`,
-          penutup: "1. Sintesis pemahaman konsep inti bersama guru dan peserta didik.\n2. Refleksi metakognitif (apa yang dipahami, tantangan yang dihadapi, dan rencana tindak lanjut).\n3. Penugasan penguatan dan doa penutup.",
+            ? `Alur Pembelajaran Mendalam (${model} — Deep Learning):\n1. Tahap MEMAHAMI (Understand — Mindful): Peserta didik mengamati visualisasi hubungan luas persegi pada sisi-sisi segitiga siku-siku secara terfokus untuk menemukan rumus a² + b² = c².\n2. Tahap MENGAPLIKASI (Apply — Meaningful & Joyful): Dalam kelompok berdiferensiasi, peserta didik menyelesaikan tantangan pengukuran dan klasifikasi jenis segitiga (c² < a² + b² lancip, c² = a² + b² siku-siku, c² > a² + b² tumpul) pada LKPD.\n3. Tahap MEREFLEKSI (Reflect — Mindful): Peserta didik mempresentasikan argumen solusi, menanggapi masukan kelompok lain secara kritis, dan merefleksikan ketepatan langkah yang dipilih.`
+            : `Alur Pembelajaran Mendalam (${model} — Deep Learning):\n1. Tahap MEMAHAMI (Understand — Mindful): Peserta didik mengeksplorasi dan mengidentifikasi konsep inti ${unitTitle} dari berbagai sumber belajar secara sadar dan terstruktur.\n2. Tahap MENGAPLIKASI (Apply — Meaningful & Joyful): Melalui kerja kelompok kolaboratif, peserta didik menerapkan konsep ${unitTitle} pada studi kasus/permasalahan kontekstual di LKPD dengan tantangan bertingkat.\n3. Tahap MEREFLEKSI (Reflect — Mindful): Peserta didik memaparkan hasil, melakukan telaah sejawat (peer review), dan merefleksikan pemahaman serta proses berpikir mereka.`,
+          penutup: "1. Penyusunan kesimpulan/sintesis konsep utama ${unitTitle} secara bersama-sama.\n2. Refleksi metakognitif: peserta didik menuliskan pemahaman baru, bagian yang masih menantang, dan strategi belajar berikutnya.\n3. Umpan balik positif dari guru, informasi tindak lanjut, dan doa penutup.",
           asesmen: isPythagoras
-            ? "1. Asesmen Awal (Diagnostik): Kuis cepat kuadrat & akar kuadrat.\n2. Asesmen Formatif: Observasi proses berpikir kritis saat eksplorasi LKPD.\n3. Asesmen Sumatif: Diketahui △ABC siku-siku di B dengan AB = 8 cm dan BC = 15 cm. Hitung AC! (Jawab: AC = √(8² + 15²) = √289 = 17 cm)."
-            : `1. Asesmen Awal (Diagnostik): Pemetaan pemahaman konsep prasyarat dan kesiapan belajar.\n2. Asesmen Formatif: Observasi penalaran kritis, kolaborasi kelompok, dan umpan balik LKPD ${unitTitle}.\n3. Asesmen Sumatif: Tes tertulis HOTS dan penilaian unjuk kerja/produk.`,
+            ? "1. Asesmen Awal (Diagnostik): Kuis cepat bilangan kuadrat & akar kuadrat serta pemetaan kesiapan belajar.\n2. Asesmen Formatif (Proses): Observasi penalaran kritis, kolaborasi kelompok, dan ketepatan langkah pada LKPD.\n3. Asesmen Sumatif (Akhir Unit): Soal uraian — Diketahui △ABC siku-siku di B dengan AB = 8 cm dan BC = 15 cm. Hitunglah panjang AC! (Kunci & Pembahasan: AC = √(8² + 15²) = √(64 + 225) = √289 = 17 cm)."
+            : `1. Asesmen Awal (Diagnostik): Diagnostik kognitif singkat dan pemetaan minat/kesiapan belajar pada ${unitTitle}.\n2. Asesmen Formatif (Proses): Penilaian kinerja diskusi, ketajaman analisis LKPD ${unitTitle}, dan umpan balik formatif berkelanjutan.\n3. Asesmen Sumatif (Akhir Unit): Tes tertulis HOTS dan/atau penilaian produk/unjuk kerja sesuai Tujuan Pembelajaran.`,
           pengayaan: isPythagoras
-            ? "1. Pengayaan: Eksplorasi diagonal ruang balok d = √(p² + l² + t²) dan pemodelan koordinat Kartesius.\n2. Remedial: Scaffolding bertahap menggunakan Tripel Pythagoras dasar (3, 4, 5)."
-            : "1. Pengayaan: Studi kasus kompleks lintas disiplin berbasis proyek.\n2. Remedial: Pendampingan scaffolding bertahap pada konsep esensial.",
-          lkpd: `LKPD Pembelajaran Mendalam (Deep Learning) — ${unitTitle}:\n1. Tahap Memahami (Understand): Identifikasi fakta, konsep, dan hubungan kunci pada ${unitTitle}.\n2. Tahap Mengaplikasi (Apply): Selesaikan studi kasus kontekstual berdasarkan data yang tersedia.\n3. Tahap Merefleksi (Reflect): Tuliskan kesimpulan utama dan evaluasi langkah penyelesaian kelompokmu.`,
-          rubrik: "1. Rubrik Penalaran Kritis & Pemecahan Masalah: Pemahaman konsep (35%), ketepatan aplikasi (40%), kedalaman refleksi (25%).\n2. Rubrik Kolaborasi & Komunikasi: Kontribusi aktif dalam tim, argumentasi berbasis bukti, dan kejelasan penyajian.",
-          bacaan: `Buku Teks Utama ${m.mapel} Kemendikdasmen, Panduan Pembelajaran Mendalam (Deep Learning), dan Bahan Ajar ${unitTitle}.`,
-          glosarium: `Glosarium: Deep Learning (pembelajaran mendalam berkesadaran, bermakna, dan menggembirakan), Mindful Learning (berkesadaran penuh), Meaningful Learning (bermakna kontekstual), Joyful Learning (menggembirakan).\nDaftar Pustaka: Panduan Pembelajaran dan Asesmen Kurikulum Merdeka.`
+            ? "1. Pengayaan: Menentukan panjang diagonal ruang balok menggunakan rumus d = √(p² + l² + t²) dan menyelesaikan masalah koordinat jarak dua titik.\n2. Remedial: Pendampingan bertahap (scaffolding) menggunakan pasangan Tripel Pythagoras dasar (3, 4, 5) dan latihan terstruktur."
+            : "1. Pengayaan: Menganalisis studi kasus kompleks atau proyek mini lanjutan terkait ${unitTitle}.\n2. Remedial: Pendampingan konsep dasar secara bertahap dan latihan ulang pada indikator yang belum tuntas.",
+          lkpd: `Lembar Kerja Peserta Didik (LKPD) Deep Learning — ${unitTitle}:\n1. Memahami (Understand): Catat konsep kunci, definisi, dan pola utama dari ${unitTitle}.\n2. Mengaplikasi (Apply): Selesaikan permasalahan kontekstual/studi kasus pada tabel kerja kelompok beserta alasannya.\n3. Merefleksi (Reflect): Jawab pertanyaan refleksi mengenai ketepatan metode dan gagasan perbaikan ke depan.`,
+          rubrik: "1. Rubrik Penalaran & Aplikasi Konsep (Skor 1–4): Ketepatan pemahaman konsep, ketepatan penerapan prosedur/rumus, dan kelengkapan argumen.\n2. Rubrik Kolaborasi, Komunikasi & Refleksi (Skor 1–4): Kualitas kerja sama tim, kejelasan komunikasi lisan/tulisan, dan kedalaman refleksi diri.",
+          bacaan: `1. Buku Teks Utama ${m.mapel} Kemendikdasmen.\n2. Panduan Pembelajaran Mendalam (Deep Learning) dan Panduan Pembelajaran dan Asesmen.\n3. Materi penguatan dan contoh penerapan ${unitTitle}.`,
+          glosarium: `1. Glosarium: Deep Learning (pendekatan pembelajaran mendalam yang berkesadaran, bermakna, dan menggembirakan), Mindful Learning (pembelajaran berkesadaran penuh), Meaningful Learning (pembelajaran bermakna), Joyful Learning (pembelajaran menggembirakan).\n2. Daftar Pustaka: Panduan Pembelajaran dan Asesmen Kurikulum Merdeka; Buku Teks Resmi ${m.mapel}.`
         };
       },
       generateDraftAuto(toast = true, renderPreview = true) {
@@ -3645,7 +3734,9 @@
         `;
         return { kop, sig };
       },
-      renderSingleUnitHtml(m, kelas, semester, unitTitle, alokasi, model, fields, includeSig, unitLabel = "") {
+      // Render 1 Unit/Bab: Halaman Bab (Informasi Umum, Komponen Inti, Langkah Pembelajaran + TTD Akhir Bab)
+      // diikuti Halaman Tersendiri untuk Asesmen, Pengayaan/Remedial & Lampiran (+ TTD Akhir Asesmen)
+      renderSingleUnitHtml(m, kelas, semester, unitTitle, alokasi, model, fields, unitLabel = "") {
         const s = AppConfigLayer.state;
         const meta = JENJANG_META[this.jenjang] || JENJANG_META.mts;
         const isKBC = meta.pedagogy === "KBC";
@@ -3662,7 +3753,7 @@
         const step2Label = isKBC ? "2. Kegiatan Inti (Diferensiasi &amp; Ta'awun)" : "2. Kegiatan Inti (Memahami, Mengaplikasi, Merefleksi)";
         const step3Label = isKBC ? "3. Penutup (Apresiasi &amp; Refleksi Cinta)" : "3. Penutup (Sintesis &amp; Refleksi Metakognitif)";
 
-        return `
+        const chapterBodyPage = `
           <div>
             ${kop}
             <div style="text-align:center; margin-bottom:8pt;">
@@ -3697,8 +3788,21 @@
               <tr><th>${step2Label}</th><td>${formatStructuredBlock(fields.inti, isExact)}</td></tr>
               <tr><th>${step3Label}</th><td>${formatStructuredBlock(fields.penutup, isExact)}</td></tr>
             </table>
+            <div style="font-size:8.5pt; color:#065f46; font-style:italic; margin-top:2pt;">Lembar Pengesahan Akhir Bab (${renderStrictMathHtml(unitTitle, isExact)}):</div>
+            ${sig}
+          </div>
+        `;
 
-            <div class="doc-section-title">D. ASESMEN, PENGAYAAN &amp; REMEDIAL</div>
+        const separateAssessmentPage = `
+          <div class="visual-page-break"><span>Halaman Tersendiri &bull; Asesmen, Pengayaan/Remedial &amp; Lampiran (${renderStrictMathHtml(unitTitle, isExact)})</span></div>
+          <div class="page-section-break">
+            ${kop}
+            <div style="text-align:center; margin-bottom:7pt;">
+              <h2 style="font-size:11.5pt; font-weight:bold; margin:0; text-transform:uppercase; text-decoration:underline;">LEMBAR ASESMEN &amp; LAMPIRAN PEMBELAJARAN</h2>
+              <div style="font-size:9.3pt; font-weight:bold;">${escapeHtml(m.mapel)} &bull; Kelas ${escapeHtml(kelas)} (${fase}) &bull; ${renderStrictMathHtml(unitTitle, isExact)}</div>
+            </div>
+
+            <div class="doc-section-title">D. ASESMEN PEMBELAJARAN, PENGAYAAN &amp; REMEDIAL</div>
             <table class="doc-table" border="1" cellspacing="0" cellpadding="4">
               <tr><th style="width:24%;">Asesmen Pembelajaran</th><td>${formatStructuredBlock(fields.asesmen, isExact)}</td></tr>
               <tr><th>Pengayaan &amp; Remedial</th><td>${formatStructuredBlock(fields.pengayaan, isExact)}</td></tr>
@@ -3711,11 +3815,15 @@
               <tr><th>Bahan Bacaan</th><td>${formatStructuredBlock(fields.bacaan, isExact)}</td></tr>
               <tr><th>Glosarium &amp; Pustaka</th><td>${formatStructuredBlock(fields.glosarium, isExact)}</td></tr>
             </table>
-            ${includeSig ? sig : ""}
+            <div style="font-size:8.5pt; color:#065f46; font-style:italic; margin-top:2pt;">Lembar Pengesahan Asesmen &amp; Lampiran (${renderStrictMathHtml(unitTitle, isExact)}):</div>
+            ${sig}
           </div>
         `;
+
+        return chapterBodyPage + separateAssessmentPage;
       },
-      buildBundleHtmlForMapel(m, targetGrades, alokasi, model, currentFormFields, includeCover = true, isLastMapel = true) {
+      // Halaman Sampul tetap 1 di awal dokumen (includeCover dikontrol di tingkat dokumen)
+      buildBundleHtmlForMapel(m, targetGrades, alokasi, model, currentFormFields, includeCover = false) {
         const s = AppConfigLayer.state;
         const meta = JENJANG_META[this.jenjang] || JENJANG_META.mts;
         const isKBC = meta.pedagogy === "KBC";
@@ -3744,7 +3852,7 @@
                 </div>
                 <h1 style="font-size:16pt; font-weight:bold; margin:10pt 0 5pt 0; color:#000000;">MODUL AJAR, CP/ATP, PROTA &amp; PROMES</h1>
                 <div style="font-size:12.5pt; font-weight:bold; color:#064e3b;">JENJANG ${meta.label} &bull; ${escapeHtml(m.mapel.toUpperCase())}</div>
-                <div style="font-size:9.5pt; margin-top:5pt;">Kelas ${targetGrades.join(", ")} &bull; Tahun Pelajaran ${escapeHtml(s.tahun)} &bull; ${allUnits.length} Unit Pembelajaran</div>
+                <div style="font-size:9.5pt; margin-top:5pt;">Kelas ${targetGrades.join(", ")} &bull; Tahun Pelajaran ${escapeHtml(s.tahun)} &bull; ${allUnits.length} Unit Pembelajaran (1 Tahun Ajaran)</div>
               </td>
             </tr>
             <tr>
@@ -3754,15 +3862,15 @@
         ` : "";
 
         const protaRows = allUnits.map((u, idx) => `
-          <tr><td style="text-align:center; font-weight:bold;">${idx + 1}.</td><td style="text-align:center;">Kelas ${u.kelas}</td><td>${escapeHtml(u.semester)}</td><td>${renderStrictMathHtml(u.unit, isExact)}</td><td style="text-align:center;">4 JP</td></tr>
+          <tr><td style="text-align:center; font-weight:bold;">${idx + 1}.</td><td style="text-align:center;">Kelas ${u.kelas}</td><td>${escapeHtml(u.semester)}</td><td>${renderStrictMathHtml(u.unit, isExact)}</td><td style="text-align:center;">6 JP</td></tr>
         `).join("");
 
         const protaPromes = `
-          <div class="visual-page-break"><span>Pemisah Halaman &bull; CP, ATP, PROTA &amp; PROMES (${escapeHtml(m.mapel)})</span></div>
-          <div class="page-section-break">
+          ${includeCover ? `<div class="visual-page-break"><span>Pemisah Halaman &bull; CP, ATP, PROTA &amp; PROMES (${escapeHtml(m.mapel)})</span></div>` : ""}
+          <div class="${includeCover ? "page-section-break" : ""}">
             ${kop}
             <div style="text-align:center; margin-bottom:7pt;">
-              <h2 style="font-size:12pt; font-weight:bold; text-decoration:underline;">PEMETAAN CP/ATP, PROTA &amp; DISTRIBUSI SEMESTER</h2>
+              <h2 style="font-size:12pt; font-weight:bold; text-decoration:underline;">PEMETAAN CP/ATP, PROTA &amp; DISTRIBUSI SEMESTER (1 TAHUN)</h2>
               <div style="font-size:9.5pt; font-weight:bold;">Jenjang ${meta.label} &bull; ${escapeHtml(m.mapel)} &bull; Tahun Pelajaran ${escapeHtml(s.tahun)}</div>
             </div>
             <div class="doc-section-title">1. CAPAIAN PEMBELAJARAN (CP) &amp; PENDEKATAN ${isKBC ? "KBC" : "DEEP LEARNING"}</div>
@@ -3770,7 +3878,7 @@
               <tr><th style="width:24%;">Capaian Pembelajaran</th><td>${formatStructuredBlock(m.cp, isExact)}</td></tr>
               <tr><th>Integrasi Nilai</th><td>${formatStructuredBlock(currentFormFields.pedagogyCore, isExact)}</td></tr>
             </table>
-            <div class="doc-section-title">2. PROGRAM TAHUNAN (PROTA) &amp; ALOKASI WAKTU</div>
+            <div class="doc-section-title">2. PROGRAM TAHUNAN (PROTA) &amp; ALOKASI WAKTU 1 TAHUN</div>
             <table class="doc-table" border="1" cellspacing="0" cellpadding="4">
               <thead><tr><th style="width:6%; text-align:center;">No.</th><th style="width:12%; text-align:center;">Kelas</th><th style="width:16%;">Semester</th><th>Alur Unit / Materi Pokok</th><th style="width:12%; text-align:center;">JP</th></tr></thead>
               <tbody>${protaRows}</tbody>
@@ -3784,11 +3892,10 @@
           const unitFields = isCurrentUnit
             ? currentFormFields
             : { ...this.buildDraftFieldsForUnit(m, u.unit, model), targetSiswa: currentFormFields.targetSiswa, sarpras: currentFormFields.sarpras };
-          const showSig = isLastMapel && idx === allUnits.length - 1;
           return `
             <div class="visual-page-break"><span>Pemisah Halaman &bull; ${escapeHtml(m.mapel)} Unit ${idx + 1}</span></div>
             <div class="page-section-break">
-              ${this.renderSingleUnitHtml(m, u.kelas, u.semester, u.unit, alokasi, model, unitFields, showSig, `${m.mapel.toUpperCase()} — MODUL UNIT ${idx + 1} DARI ${allUnits.length}`)}
+              ${this.renderSingleUnitHtml(m, u.kelas, u.semester, u.unit, alokasi, model, unitFields, `${m.mapel.toUpperCase()} — MODUL UNIT ${idx + 1} DARI ${allUnits.length}`)}
             </div>
           `;
         }).join("");
@@ -3805,7 +3912,7 @@
         const kelas = c.kelas;
         const semester = document.getElementById("gen-semester").value;
         const unitTitle = document.getElementById("gen-unit-title").value || "-";
-        const alokasi = document.getElementById("gen-alokasi").value || "4 JP";
+        const alokasi = document.getElementById("gen-alokasi").value || "6 JP";
         const model = document.getElementById("gen-model").value;
         const getV = (id) => document.getElementById(id)?.value || "";
 
@@ -3825,36 +3932,36 @@
         const pagePill = document.getElementById("gen-page-estimate-pill");
 
         if (this.outputMode === "single") {
-          root.innerHTML = this.renderSingleUnitHtml(m, kelas, semester, unitTitle, alokasi, model, currentFormFields, true);
-          if (pagePill) pagePill.innerHTML = `1 Unit &bull; Estimasi: &plusmn; 3 Halaman PDF`;
+          root.innerHTML = this.renderSingleUnitHtml(m, kelas, semester, unitTitle, alokasi, model, currentFormFields);
+          if (pagePill) pagePill.innerHTML = `1 Unit (Bab + Asesmen Terpisah) &bull; Estimasi: &plusmn; 8 Halaman PDF`;
           return;
         }
 
         const scope = document.getElementById("bundle-scope-select").value;
         if (this.outputMode === "bundle") {
           const targetGrades = scope === "all-grades" ? m.grades : [kelas];
-          const res = this.buildBundleHtmlForMapel(m, targetGrades, alokasi, model, currentFormFields, true, true);
+          const res = this.buildBundleHtmlForMapel(m, targetGrades, alokasi, model, currentFormFields, true);
           root.innerHTML = res.html;
-          const estPages = 2 + (res.unitCount * 3);
-          if (pagePill) pagePill.innerHTML = `1 Mapel (${res.unitCount} Bab) &bull; Estimasi: &plusmn; ${estPages} Halaman PDF`;
+          const estPages = scope === "class" ? 50 : Math.max(50, 4 + Math.round(res.unitCount * 7.67));
+          if (pagePill) pagePill.innerHTML = `Bundle 1 Tahun (${res.unitCount} Bab) &bull; Estimasi: &plusmn; ${estPages} Halaman PDF`;
           return;
         }
 
-        // Mode 3: Multi-Mapel (Setiap penambahan mapel menambah sampul rekap, PROTA/PROMES, bab & halaman PDF)
+        // Mode 3: Multi-Mapel — 1 Halaman Sampul Utama di awal saja
         const selectedMapels = list.filter(item => this.selectedMultiMapelIds.includes(item.id));
         const activeMapels = selectedMapels.length ? selectedMapels : [m];
         const { sig } = this.renderKopAndSig();
         const logo = s.logo || BRAND_LOGO_SVG;
 
         let totalUnitsAll = 0;
-        const mapelSections = activeMapels.map((mapelItem, idx) => {
+        const mapelSections = activeMapels.map((mapelItem) => {
           const targetGrades = scope === "all-grades" ? mapelItem.grades : (mapelItem.grades.includes(kelas) ? [kelas] : [mapelItem.grades[0]]);
-          const res = this.buildBundleHtmlForMapel(mapelItem, targetGrades, alokasi, model, currentFormFields, false, idx === activeMapels.length - 1);
+          const res = this.buildBundleHtmlForMapel(mapelItem, targetGrades, alokasi, model, currentFormFields, false);
           totalUnitsAll += res.unitCount;
-          return res.html;
+          return `<div class="visual-page-break"><span>Pemisah Halaman &bull; ${escapeHtml(mapelItem.mapel)}</span></div><div class="page-section-break">${res.html}</div>`;
         }).join("");
 
-        const multiCover = `
+        const singleCover = `
           <table style="width:100%; border:3px double #064e3b; border-collapse:collapse; text-align:center;" border="1" cellspacing="0" cellpadding="14">
             <tr>
               <td style="border:none; text-align:center; vertical-align:top; padding-top:12pt;">
@@ -3883,8 +3990,8 @@
           </table>
         `;
 
-        root.innerHTML = multiCover + mapelSections;
-        const estPagesMulti = 1 + activeMapels.length + (totalUnitsAll * 3);
+        root.innerHTML = singleCover + mapelSections;
+        const estPagesMulti = Math.round(1 + (activeMapels.length * 3) + (totalUnitsAll * 7.67));
         if (pagePill) pagePill.innerHTML = `${activeMapels.length} Mapel (${totalUnitsAll} Bab) &bull; Estimasi: &plusmn; ${estPagesMulti} Halaman PDF`;
       },
       applySoalPreset(pg, match, essay) {
@@ -4219,7 +4326,7 @@
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between">
                   <span class="px-2 py-0.5 rounded bg-emerald-800 text-white text-xs font-bold">Kelas ${b.g}</span>
-                  <button onclick="WorkspaceEngine.loadFromCatalog(${mIdx}, '${b.g}', 0, 'modul', 'bundle')" class="text-[11px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Bundle + PROTA/PROMES</button>
+                  <button onclick="WorkspaceEngine.loadFromCatalog(${mIdx}, '${b.g}', 0, 'modul', 'bundle')" class="text-[11px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Bundle 1 Tahun (±50 Hal)</button>
                 </div>
                 ${b.units.map((u) => `
                   <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
@@ -4259,12 +4366,9 @@
       }
     };
 
-    // =========================================================================
-    // 10. PRINT PDF ENGINE (FORMAT PDF A4 / F4 ANTI-TERPOTONG)
-    // =========================================================================
     const SHARED_DOCUMENT_STYLES = `
       * { box-sizing: border-box; }
-      body { font-family: 'Times New Roman', Times, serif; font-size: 10pt; line-height: 1.38; color: #000000; }
+      body { font-family: 'Times New Roman', Times, serif; font-size: 10pt; line-height: 1.4; color: #000000; }
       .kop-table { width: 100%; border-collapse: collapse; border: 0 none; border-bottom: 2pt double #000000; margin-bottom: 8pt; table-layout: fixed; page-break-inside: avoid; break-inside: avoid; page-break-after: avoid; break-after: avoid; }
       .kop-table td { border: 0 none; }
       .kop-logo-cell { width: 60pt; text-align: center; vertical-align: middle; padding: 2pt 6pt 5pt 0; }
@@ -4283,7 +4387,7 @@
       .doc-section-title { background-color: #065f46; color: #ffffff; font-weight: bold; padding: 4pt 8pt; margin-top: 8pt; margin-bottom: 4pt; font-size: 9.8pt; text-transform: uppercase; page-break-after: avoid; break-after: avoid; }
       .num-list-table { width: 100%; border-collapse: collapse; border: 0 none; margin: 0; font-size: 9.8pt; }
       .num-list-table tr { page-break-inside: avoid; break-inside: avoid; }
-      .num-list-table td { border: 0 none !important; padding: 1pt 0 !important; vertical-align: top; text-align: justify; }
+      .num-list-table td { border: 0 none !important; padding: 1.2pt 0 !important; vertical-align: top; text-align: justify; }
       .num-list-table td.num-col { width: 20px; font-weight: bold; text-align: left; padding-right: 4px !important; }
       .num-list-table td.sub-num-col { width: 30px; padding-left: 10px !important; padding-right: 4px !important; font-weight: bold; text-align: left; }
       .exam-two-col { column-count: 2; column-gap: 16px; column-rule: 1px solid #cbd5e1; column-fill: balance; text-align: justify; }
@@ -4371,7 +4475,7 @@
     };
 
     const MIAlQuranHadisEngine = {
-      data: [{"title":"MODUL AJAR BAB 1: MENGENAL HURUF HIJAIYAH & HARAKAT DASAR","identity":[{"label":"Identitas Modul","value":"Al-Qur'an Hadis / Fase A / Kelas I / Semester 1 / Alokasi: 8 JP (4 Pertemuan @ 2 x 35 Menit)"},{"label":"Kompetensi Awal","value":"Peserta didik mengenal beberapa bentuk huruf dasar dan mampu menyimak pelafalan bunyi bahasa Arab."},{"label":"Dimensi Profil Lulusan","value":"Keimanan & Ketakwaan terhadap Tuhan YME, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian."},{"label":"Integrasi Panca Cinta (KBC)","value":"Cinta Allah Swt. & Rasul-Nya; Cinta Ilmu Pengetahuan; Cinta Diri dan Sesama Manusia."},{"label":"Sarana & Prasarana","value":"Kartu Flashcard Hijaiyah Warna-Warni, Papan Magnetik Harakat, Audio Murottal Anak, LKPD Bab 1."},{"label":"Target & Pendekatan","value":"28 Peserta Didik Reguler — Pendekatan Deep Learning (Mindful, Meaningful, Joyful Learning)."}],"tp":"1. Tujuan Pembelajaran (TP)\n•  Melafalkan dan menunjukkan 29 huruf hijaiyah terpisah (Alif–Ya) sesuai makhraj dasar dengan gembira (Joyful).\n•  Membedakan bentuk dan bunyi tanda baca harakat fathah (a), kasrah (i), dan dammah (u) secara cermat (Mindful).\n•  Menumbuhkan pembiasaan mencintai huruf-huruf Al-Qur'an dalam belajar bersama teman (Meaningful).","meaningful":"2. Pemahaman Bermakna & Pertanyaan Pemantik\n•  Pemahaman Bermakna: Mengenal huruf hijaiyah dan harakat dasar merupakan pintu pertama membuka kecintaan membaca Al-Qur'an sebagai pedoman hidup penuh kasih sayang.\n•  Pertanyaan Pemantik: Siapa di rumah yang senang mendengarkan lantunan ayat suci Al-Qur'an?\n•  Pertanyaan Pemantik: Tahukah kalian bahwa huruf Al-Qur'an memiliki mahkota bunyi (harakat) yang membuat kita bisa membacanya?","steps":[[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Sapaan Penuh Cinta: Guru menyapa dengan hangat, doa pembuka, dan menyanyikan lagu 'Aku Cinta Al-Qur'an'.\n•  Apersepsi Mindful: Siswa meletakkan tangan di dada, merasakan napas dan mensyukuri nikmat lisan dari Allah Swt.\n•  Pemantik: Guru menunjukkan kartu huruf Alif (أ) dan Ba (ب) serta mengajak siswa menebak namanya."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Siswa mengamati poster dan animasi huruf hijaiyah Alif sampai Ya serta gerakan bibir makhraj huruf oleh guru.\n•  Siswa menyimak secara saksama (mindful listening) perbedaan bunyi huruf yang mirip (seperti ت - ث, ح - خ, س - ش).\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Permainan Kelompok 'Tebak Kartu Cinta Hijaiyah': Dalam kelompok kecil (4 anak), siswa bergantian mengangkat kartu huruf dan teman sekelompok melafalkannya dengan ceria.\n•  Siswa berlatih menunjuk huruf yang disebutkan guru secara bergiliran.\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Guru mengajak siswa merenung: setiap satu huruf Al-Qur'an yang dibaca bernilai pahala kebaikan dari Allah Swt.\n•  Siswa berbagi perasaan setelah berhasil melafalkan huruf hijaiyah bersama teman."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Penguatan Panca Cinta (Cinta Ilmu & Cinta Allah), pemberian bintang apresiasi, dan doa penutup majelis."}],[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam hangat, pengecekan kerapian dan kebersihan diri siswa, serta ice breaking tepuk harakat.\n•  Review cepat 29 huruf hijaiyah melalui nyanyian 'Nada Hijaiyah'.\n•  Pemantik: Guru menempelkan tanda garis di atas huruf بَ dan bertanya bagaimana bunyinya berubah."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Guru mengenalkan tiga mahkota bunyi huruf: Fathah (garis di atas = bunyi A), Kasrah (garis di bawah = bunyi I), dan Dammah (lengkung di atas = bunyi U).\n•  Siswa mengamati perubahan gerak mulut (terbuka untuk A, tersenyum/tarik bawah untuk I, membulat untuk U).\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Aktivitas 'Pasangkan Mahkota Huruf' menggunakan papan magnetik dan pengerjaan LKPD 1 (Menjodohkan Bunyi Harakat & Kartu Cinta Al-Qur'an).\n•  Latihan berpasangan (peer tutoring): Siswa saling menyimak bacaan ba-bi-bu, ta-ti-tu, ja-ji-ju.\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa menyimpulkan bahwa tanda baca membuat huruf menjadi jelas bunyinya, seperti kasih sayang dan aturan orang tua yang membimbing langkah kita."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Refleksi perasaan menggunakan kartu ekspresi (Senang/Bangga), pesan pembiasaan membaca di rumah bersama orang tua, dan doa penutup."}]],"assessment":[{"type":"Asesmen Awal (Diagnostik)","description":"Tanya jawab lisan menyebutkan 3 huruf hijaiyah yang sudah dikenal dan observasi gaya belajar siswa."},{"type":"Asesmen Formatif","description":"Observasi sikap Panca Cinta (antusiasme & saling membantu) serta unjuk kerja pelafalan saat permainan kartu."},{"type":"Asesmen Sumatif","description":"Tes praktik lisan membaca 5 baris huruf berharakat dasar dan penugasan LKPD 1."}],"remedial":"Program Pengayaan dan Remedial\n•  Pengayaan: Siswa yang sudah lancar membaca harakat dasar dikenalkan membaca rangkaian 2 huruf berharakat (contoh: كَتَبَ).\n•  Remedial: Pendampingan individual (one-on-one) penuh kesabaran bagi siswa yang masih tertukar bunyi kasrah (i) dan dammah (u)."},{"title":"MODUL AJAR BAB 2: AKU CINTA Q.S. AL-FATIHAH","identity":[{"label":"Identitas Modul","value":"Al-Qur'an Hadis / Fase A / Kelas I / Semester 1 / Alokasi: 8 JP (4 Pertemuan @ 2 x 35 Menit)"},{"label":"Kompetensi Awal","value":"Peserta didik mampu melafalkan huruf hijaiyah berharakat dasar dan terbiasa mendengar bacaan shalat."},{"label":"Dimensi Profil Lulusan","value":"Keimanan & Ketakwaan terhadap Tuhan YME, Kolaborasi, Komunikasi, Kemandirian."},{"label":"Integrasi Panca Cinta (KBC)","value":"Cinta Allah Swt. & Rasul-Nya; Cinta Diri dan Sesama Manusia."},{"label":"Sarana & Prasarana","value":"Audio Murottal Q.S. al-Fatihah, Kartu Potongan Ayat 1–7, Poster Kaligrafi Basmalah, LKPD Bab 2."},{"label":"Target & Pendekatan","value":"28 Peserta Didik Reguler — Pendekatan Deep Learning (Mindful, Meaningful, Joyful Learning)."}],"tp":"1. Tujuan Pembelajaran (TP)\n•  Melafalkan dan menghafalkan Q.S. al-Fatihah (ayat 1–7) dengan makhraj dan panjang-pendek (mad) yang benar.\n•  Menyebutkan arti sederhana dan pesan pokok Q.S. al-Fatihah tentang sifat Maha Pengasih dan Maha Penyayang Allah.\n•  Membiasakan membaca Basmalah dan Q.S. al-Fatihah dengan khusyuk dalam shalat dan aktivitas sehari-hari.","meaningful":"2. Pemahaman Bermakna & Pertanyaan Pemantik\n•  Pemahaman Bermakna: Surah al-Fatihah adalah induk Al-Qur'an (Ummul Qur'an) yang mengajarkan kita memuji Allah Yang Maha Pengasih lagi Maha Penyayang serta memohon petunjuk jalan lurus.\n•  Pertanyaan Pemantik: Surah apa yang selalu kita baca pada setiap rakaat shalat lima waktu?\n•  Pertanyaan Pemantik: Apa kalimat indah yang selalu kita ucapkan sebelum memulai belajar dan makan?","steps":[[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam kasih sayang, doa sebelum belajar, dan pembiasaan membaca Basmalah bersama dengan lembut.\n•  Apersepsi Mindful: Mengajak siswa duduk tenang, memejamkan mata sejenak, dan mendengarkan lantunan murottal Q.S. al-Fatihah dengan penuh penghayatan.\n•  Pemantik: Guru menanyakan berapa jumlah ayat dalam Q.S. al-Fatihah."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Guru melafalkan Q.S. al-Fatihah ayat demi ayat secara tartil dengan memperhatikan kejelasan huruf dan harakat.\n•  Siswa menirukan secara klasikal, per kelompok baris, lalu individu dengan penuh ketenangan (mindful).\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Permainan 'Susun Kereta Ayat al-Fatihah': Siswa dalam kelompok menyusun kartu potongan ayat 1 sampai 7 secara berurutan lalu membacanya bersama dengan gembira.\n•  Setor hafalan bertahap (ayat 1–4 pada pertemuan 1, ayat 5–7 pada pertemuan 2).\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa menyadari bahwa membaca Q.S. al-Fatihah dengan tartil membuat shalat menjadi lebih khusyuk dan dicintai Allah Swt."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Apresiasi hafalan siswa, penguatan pembiasaan muroja'ah bersama orang tua di rumah, dan doa penutup."}],[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam hangat, muroja'ah hafalan Q.S. al-Fatihah bersama-sama.\n•  Pemantik: Guru menanyakan arti kata 'Ar-Rahman' dan 'Ar-Rahim' yang diulang dalam Q.S. al-Fatihah."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Guru menjelaskan makna sederhana Q.S. al-Fatihah: Allah Tuhan semesta alam yang Maha Pengasih dan Maha Penyayang, tempat kita menyembah dan memohon pertolongan.\n•  Diskusi contoh kasih sayang Allah di sekitar kita (kesehatan, orang tua, teman, makanan).\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Pengerjaan LKPD 2: Menjodohkan urutan ayat dan mewarnai poster kaligrafi 'Bismillah — Aku Sayang Karena Allah'.\n•  Simulasi pembiasaan mengucapkan Basmalah sebelum memulai kegiatan dan Alhamdulillah setelah selesai.\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa merefleksikan cara meneladani sifat kasih sayang Allah dengan bersikap ramah, berbagi, dan tidak menyakiti teman di kelas."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Komitmen kelas 'Satu Hari Penuh Basmalah dan Kasih Sayang', umpan balik positif guru, dan doa penutup."}]],"assessment":[{"type":"Asesmen Awal (Diagnostik)","description":"Menyimak hafalan awal Q.S. al-Fatihah masing-masing siswa untuk memetakan kelancaran bacaan."},{"type":"Asesmen Formatif","description":"Observasi kekhusyukan saat melafalkan ayat, kerja sama menyusun kartu ayat, dan ketuntasan LKPD 2."},{"type":"Asesmen Sumatif","description":"Unjuk kerja hafalan Q.S. al-Fatihah ayat 1–7 secara mandiri dan tanya jawab pesan pokok surah."}],"remedial":"Program Pengayaan dan Remedial\n•  Pengayaan: Siswa yang sudah hafal lancar berlatih memperhatikan bacaan panjang (mad) dan tasydid pada Q.S. al-Fatihah.\n•  Remedial: Bimbingan bertahap per 2 ayat dengan metode talaqqi (menirukan langsung bacaan guru) bagi siswa yang belum hafal."},{"title":"MODUL AJAR BAB 3: SURAH PELINDUNGKU (Q.S. AN-NAS, AL-FALAQ, AL-IKHLAS)","identity":[{"label":"Identitas Modul","value":"Al-Qur'an Hadis / Fase A / Kelas I / Semester 1 / Alokasi: 12 JP (6 Pertemuan @ 2 x 35 Menit)"},{"label":"Kompetensi Awal","value":"Peserta didik telah hafal Q.S. al-Fatihah dan mampu melafalkan ayat-ayat pendek Al-Qur'an."},{"label":"Dimensi Profil Lulusan","value":"Keimanan & Ketakwaan terhadap Tuhan YME, Kolaborasi, Kemandirian, Penalaran Kritis."},{"label":"Integrasi Panca Cinta (KBC)","value":"Cinta Allah Swt. & Rasul-Nya; Cinta Diri dan Sesama Manusia (Saling Menjaga)."},{"label":"Sarana & Prasarana","value":"Audio Murottal 3 Surah Pendek, Kartu Ayat Warna-Warni, Gambar Cerita Islami, LKPD Bab 3."},{"label":"Target & Pendekatan","value":"28 Peserta Didik Reguler — Pendekatan Deep Learning (Mindful, Meaningful, Joyful Learning)."}],"tp":"1. Tujuan Pembelajaran (TP)\n•  Melafalkan dan menghafalkan Q.S. an-Nas (6 ayat), Q.S. al-Falaq (5 ayat), dan Q.S. al-Ikhlas (4 ayat) dengan tartil.\n•  Membedakan jumlah ayat serta menyebutkan pesan pokok perlindungan diri dan keesaan Allah dari ketiga surah.\n•  Membiasakan membaca surah-surah pelindung sebelum tidur dan saat merasa takut sebagai wujud tawakal kepada Allah.","meaningful":"2. Pemahaman Bermakna & Pertanyaan Pemantik\n•  Pemahaman Bermakna: Allah Swt. adalah Tuhan Yang Maha Esa tempat segala sesuatu bergantung, dan hanya kepada-Nya kita memohon perlindungan dari segala keburukan.\n•  Pertanyaan Pemantik: Doa atau surah pendek apa yang kalian baca sebelum tidur malam agar dijaga oleh Allah?\n•  Pertanyaan Pemantik: Tahukah kalian mengapa Q.S. an-Nas dan Q.S. al-Falaq disebut sebagai Surah Pelindung (Al-Mu'awwidzatain)?","steps":[[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam hangat, doa belajar, dan muroja'ah Q.S. al-Fatihah bersama.\n•  Apersepsi Mindful: Bercerita singkat tentang anak saleh yang selalu berdoa memohon penjagaan Allah saat malam tiba.\n•  Pemantik: Menanyakan arti kata 'An-Nas' (Manusia)."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Siswa menyimak pelafalan Q.S. an-Nas ayat 1–6 oleh guru dengan perhatian penuh pada bunyi akhir ayat (an-naas, al-khannaas).\n•  Guru menjelaskan pesan pokok: kita memohon perlindungan kepada Allah, Raja dan Sembahan manusia, dari bisikan jahat.\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Permainan 'Estafet Ayat Q.S. an-Nas': Siswa dalam kelompok melafalkan ayat 1 sampai 6 secara sambung-menyambung dengan ceria.\n•  Latihan menghafal berpasangan dan maju ke depan secara sukarela.\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa merefleksikan bahwa saat muncul rasa malas atau bisikan untuk berbuat nakal kepada teman, kita segera berlindung kepada Allah."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Penguatan pembiasaan membaca Q.S. an-Nas sebelum tidur dan doa penutup."}],[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam kasih sayang, doa belajar, dan muroja'ah hafalan Q.S. an-Nas.\n•  Pemantik: Menanyakan suasana waktu subuh (fajar) saat matahari mulai terbit menggantikan gelap malam."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Guru membacakan Q.S. al-Falaq ayat 1–5 secara tartil, diikuti siswa secara berulang hingga fasih.\n•  Penjelasan makna sederhana: Allah Tuhan yang menguasai waktu subuh melindungi kita dari kejahatan makhluk, gelap malam, dan sifat dengki.\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Aktivitas 'Tebak Nomor Ayat & Pasangkan Gambar': Siswa mencocokkan lafal ayat Q.S. al-Falaq dengan pesan pokoknya secara berkelompok.\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa menyadari bahwa tidak perlu merasa takut berlebihan di tempat gelap karena Allah selalu menjaga hamba-Nya yang berdoa."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Apresiasi semangat belajar siswa, pesan menjauhi sifat iri/dengki kepada teman, dan doa penutup."}],[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam hangat, doa bersama, dan muroja'ah Q.S. an-Nas serta Q.S. al-Falaq.\n•  Pemantik: Menanyakan 'Siapakah Tuhan yang menciptakan alam semesta dan kita semua?'"},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Siswa menyimak dan menirukan pelafalan Q.S. al-Ikhlas ayat 1–4 (Qul huwallahu ahad) dengan makhraj yang jelas.\n•  Guru menanamkan pemahaman tauhid ramah anak: Allah Maha Esa (Satu), tempat kita meminta segala sesuatu.\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Pengerjaan LKPD 3: Menjodohkan nama surah (an-Nas, al-Falaq, al-Ikhlas) dengan jumlah ayat dan pesan pokoknya, serta mewarnai 3 Bintang Hafalan.\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa merefleksikan rasa cinta kepada Allah Yang Maha Esa dengan rajin beribadah, berdoa, dan bersyukur setiap hari."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Pembagian kartu ceklis hafalan di rumah bersama orang tua dan doa penutup."}]],"assessment":[{"type":"Asesmen Awal (Diagnostik)","description":"Tanya jawab lisan mengidentifikasi surah pendek yang sudah pernah dihafal siswa di RA/TK atau rumah."},{"type":"Asesmen Formatif","description":"Observasi partisipasi estafet ayat, ketepatan pelafalan akhir ayat, dan hasil pengerjaan LKPD 3."},{"type":"Asesmen Sumatif","description":"Tes unjuk kerja hafalan Q.S. an-Nas, Q.S. al-Falaq, dan Q.S. al-Ikhlas serta mencocokkan jumlah ayatnya."}],"remedial":"Program Pengayaan dan Remedial\n•  Pengayaan: Siswa yang telah hafal ketiga surah berlatih melafalkan ketiganya secara berurutan sebagai dzikir pagi/petang.\n•  Remedial: Pendampingan bertahap per surah dengan bantuan audio murottal anak dan bimbingan guru."},{"title":"MODUL AJAR BAB 4: HADIS TENTANG KEBERSIHAN SEBAGIAN DARI IMAN","identity":[{"label":"Identitas Modul","value":"Al-Qur'an Hadis / Fase A / Kelas I / Semester 1 / Alokasi: 8 JP (4 Pertemuan @ 2 x 35 Menit)"},{"label":"Kompetensi Awal","value":"Peserta didik mengenal kebiasaan hidup bersih di rumah dan lingkungan madrasah."},{"label":"Dimensi Profil Lulusan","value":"Keimanan & Ketakwaan, Kesehatan, Kewargaan, Gotong Royong, Kemandirian."},{"label":"Integrasi Panca Cinta (KBC)","value":"Cinta Lingkungan / Alam; Cinta Diri dan Sesama Manusia; Cinta Allah Swt."},{"label":"Sarana & Prasarana","value":"Poster Kaligrafi Hadis Kebersihan, Lagu Edukatif Kebersihan, Peralatan Kebersihan Kelas, LKPD Bab 4."},{"label":"Target & Pendekatan","value":"28 Peserta Didik Reguler — Pendekatan Deep Learning (Mindful, Meaningful, Joyful Learning)."}],"tp":"1. Tujuan Pembelajaran (TP)\n•  Melafalkan dan menghafalkan matan Hadis tentang Kebersihan (Ath-thuhuuru syathrul iimaan) beserta artinya.\n•  Membedakan perilaku menjaga kebersihan diri dan lingkungan dengan perilaku yang mengotori lingkungan.\n•  Membiasakan hidup bersih dan merawat lingkungan kelas serta madrasah sebagai wujud cinta kepada Allah dan alam.","meaningful":"2. Pemahaman Bermakna & Pertanyaan Pemantik\n•  Pemahaman Bermakna: Menjaga kebersihan badan, pakaian, dan lingkungan bukan hanya membuat tubuh sehat, tetapi juga merupakan bagian dari keimanan dan tanda cinta kepada Allah.\n•  Pertanyaan Pemantik: Bagaimana perasaan kalian ketika belajar di ruang kelas yang bersih, rapi, dan wangi?\n•  Pertanyaan Pemantik: Apa sabda Rasulullah Saw. tentang hubungan antara kebersihan dan keimanan kita?","steps":[[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam penuh cinta, doa pembuka, dan pemeriksaan kebersihan kuku, gigi, serta kerapian seragam siswa.\n•  Apersepsi Mindful: Mengajak siswa mengamati kondisi meja, laci, dan lantai kelas di sekitar tempat duduk masing-masing.\n•  Pemantik: Guru memperlihatkan poster bertuliskan 'الطُّهُورُ شَطْرُ الْإِيمَانِ'."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Guru membacakan matan Hadis Kebersihan (Ath-thuhuuru syathrul iimaan — H.R. Muslim) beserta artinya secara berulang.\n•  Siswa menyimak dan menirukan pelafalan dengan makhraj yang jelas dan penuh penghayatan.\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Bernyanyi dan bergerak ceria bersama lagu 'Anak Islam Cinta Kebersihan' sambil melafalkan matan hadis.\n•  Lomba hafalan hadis dan artinya antar kelompok dengan suasana gembira.\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa menyadari bahwa Allah Swt. mencintai hamba-Nya yang menjaga kesucian lahir dan batin."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Penguatan nilai Panca Cinta (Cinta Diri & Cinta Lingkungan), apresiasi guru, dan doa penutup."}],[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam hangat, doa belajar, dan muroja'ah hafalan Hadis Kebersihan beserta artinya.\n•  Pemantik: Menanyakan langkah-langkah mencuci tangan yang bersih sebelum makan."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Diskusi gambar perilaku bersih vs perilaku kotor (membuang sampah di tempatnya, merapikan sepatu, mencuci tangan, merapikan alat tulis).\n•  Guru menjelaskan manfaat hidup bersih bagi kesehatan diri dan kenyamanan teman sekelas.\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Proyek Mini 'Operasi Semut Cinta Lingkungan': Siswa bergotong royong merapikan meja, laci, dan memungut sampah di sekitar kelas.\n•  Pengerjaan LKPD 4 (Ceklis 'Aku Anak Bersih yang Dicintai Allah').\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa menuliskan/menyampaikan satu janji kebaikan menjaga kebersihan di rumah dan madrasah setiap hari."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Refleksi semester 1, pemberian penghargaan 'Duta Kebersihan Kelas 1', dan doa penutup semester."}]],"assessment":[{"type":"Asesmen Awal (Diagnostik)","description":"Observasi kebiasaan kebersihan diri siswa dan tanya jawab pengalaman menjaga kebersihan di rumah."},{"type":"Asesmen Formatif","description":"Observasi praktik langsung 'Operasi Semut Cinta Lingkungan' dan penilaian sikap Panca Cinta."},{"type":"Asesmen Sumatif","description":"Tes lisan hafalan matan Hadis Kebersihan beserta artinya serta kelengkapan ceklis pembiasaan LKPD 4."}],"remedial":"Program Pengayaan dan Remedial\n•  Pengayaan: Siswa menjadi teladan piket kelas dan mengajak teman menjaga kebersihan area wudhu/mushalla madrasah.\n•  Remedial: Latihan pengulangan pelafalan matan hadis secara bertahap bersama guru dan pendampingan pembiasaan harian."}],
+      data: [{"title":"MODUL AJAR BAB 1: MENGENAL HURUF HIJAIYAH & HARAKAT DASAR","identity":[{"label":"Identitas Modul","value":"Al-Qur'an Hadis / Fase A / Kelas I / Semester 1 / Alokasi: 8 JP (4 Pertemuan @ 2 x 35 Menit)"},{"label":"Kompetensi Awal","value":"Peserta didik mengenal beberapa bentuk huruf dasar dan mampu menyimak pelafalan bunyi bahasa Arab."},{"label":"Dimensi Profil Lulusan","value":"Keimanan & Ketakwaan terhadap Tuhan YME, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian."},{"label":"Integrasi Panca Cinta (KBC)","value":"Cinta Allah Swt. & Rasul-Nya; Cinta Ilmu Pengetahuan; Cinta Diri dan Sesama Manusia."},{"label":"Sarana & Prasarana","value":"Kartu Flashcard Hijaiyah Warna-Warni, Papan Magnetik Harakat, Audio Murottal Anak, LKPD Bab 1."},{"label":"Target & Pendekatan","value":"28 Peserta Didik Reguler — Pendekatan Deep Learning (Mindful, Meaningful, Joyful Learning)."}],"tp":"1. Tujuan Pembelajaran (TP)\n•  Melafalkan dan menunjukkan 29 huruf hijaiyah terpisah (Alif–Ya) sesuai makhraj dasar dengan gembira (Joyful).\n•  Membedakan bentuk dan bunyi tanda baca harakat fathah (a), kasrah (i), dan dammah (u) secara cermat (Mindful).\n•  Menumbuhkan pembiasaan mencintai huruf-huruf Al-Qur'an dalam belajar bersama teman (Meaningful).","meaningful":"2. Pemahaman Bermakna & Pertanyaan Pemantik\n•  Pemahaman Bermakna: Mengenal huruf hijaiyah dan harakat dasar merupakan pintu pertama membuka kecintaan membaca Al-Qur'an sebagai pedoman hidup penuh kasih sayang.\n•  Pertanyaan Pemantik: Siapa di rumah yang senang mendengarkan lantunan ayat suci Al-Qur'an?\n•  Pertanyaan Pemantik: Tahukah kalian bahwa huruf Al-Qur'an memiliki mahkota bunyi (harakat) yang membuat kita bisa membacanya?","steps":[[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Sapaan Penuh Cinta: Guru menyapa dengan hangat, doa pembuka, dan menyanyikan lagu 'Aku Cinta Al-Qur'an'.\n•  Apersepsi Mindful: Siswa meletakkan tangan di dada, merasakan napas dan mensyukuri nikmat lisan dari Allah Swt.\n•  Pemantik: Guru menunjukkan kartu huruf Alif (أ) dan Ba (ب) serta mengajak siswa menebak namanya."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Siswa mengamati poster dan animasi huruf hijaiyah Alif sampai Ya serta gerakan bibir makhraj huruf oleh guru.\n•  Siswa menyimak secara saksama (mindful listening) perbedaan bunyi huruf yang mirip (seperti ت - ث, ح - خ, س - ش).\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Permainan Kelompok 'Tebak Kartu Cinta Hijaiyah': Dalam kelompok kecil (4 anak), siswa bergantian mengangkat kartu huruf dan teman sekelompok melafalkannya dengan ceria.\n•  Siswa berlatih menunjuk huruf yang disebutkan guru secara bergiliran.\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Guru mengajak siswa merenung: setiap satu huruf Al-Qur'an yang dibaca bernilai pahala kebaikan dari Allah Swt.\n•  Siswa berbagi perasaan setelah berhasil melafalkan huruf hijaiyah bersama teman."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Penguatan Panca Cinta (Cinta Ilmu & Cinta Allah), pemberian bintang apresiasi, dan doa penutup majelis."}],[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam hangat, pengecekan kerapian dan kebersihan diri siswa, serta ice breaking tepuk harakat.\n•  Review cepat 29 huruf hijaiyah melalui nyanyian 'Nada Hijaiyah'.\n•  Pemantik: Guru menempelkan tanda garis di atas huruf بَ dan bertanya bagaimana bunyinya berubah."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Guru mengenalkan tiga mahkota bunyi huruf: Fathah (garis di atas = bunyi A), Kasrah (garis di bawah = bunyi I), dan Dammah (lengkung di atas = bunyi U).\n•  Siswa mengamati perubahan gerak mulut (terbuka untuk A, tersenyum/tarik bawah untuk I, membulat untuk U).\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Aktivitas 'Pasangkan Mahkota Huruf' menggunakan papan magnetik dan pengerjaan LKPD 1 (Menjodohkan Bunyi Harakat & Kartu Cinta Al-Qur'an).\n•  Latihan berpasangan (peer tutoring): Siswa saling menyimak bacaan ba-bi-bu, ta-ti-tu, ja-ji-ju.\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa menyimpulkan bahwa tanda baca membuat huruf menjadi jelas bunyinya, seperti kasih sayang dan aturan orang tua yang membimbing langkah kita."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Refleksi perasaan menggunakan kartu ekspresi (Senang/Bangga), pesan pembiasaan membaca di rumah bersama orang tua, dan doa penutup."}]],"assessment":[{"type":"Asesmen Awal (Diagnostik)","description":"Tanya jawab lisan menyebutkan 3 huruf hijaiyah yang sudah dikenal dan observasi gaya belajar siswa."},{"type":"Asesmen Formatif","description":"Observasi sikap Panca Cinta (antusiasme & saling membantu) serta unjuk kerja pelafalan saat permainan kartu."},{"type":"Asesmen Sumatif","description":"Tes praktik lisan membaca 5 baris huruf berharakat dasar dan penugasan LKPD 1."}],"remedial":"Program Pengayaan dan Remedial\n•  Pengayaan: Siswa yang sudah lancar membaca harakat dasar dikenalkan membaca rangkaian 2 huruf berharakat (contoh: كَتَبَ).\n•  Remedial: Pendampingan individual (one-on-one) penuh kesabaran bagi siswa yang masih tertukar bunyi kasrah (i) dan dammah (u)."},{"title":"MODUL AJAR BAB 2: AKU CINTA Q.S. AL-FATIHAH","identity":[{"label":"Identitas Modul","value":"Al-Qur'an Hadis / Fase A / Kelas I / Semester 1 / Alokasi: 8 JP (4 Pertemuan @ 2 x 35 Menit)"},{"label":"Kompetensi Awal","value":"Peserta didik mampu melafalkan huruf hijaiyah berharakat dasar dan terbiasa mendengar bacaan shalat."},{"label":"Dimensi Profil Lulusan","value":"Keimanan & Ketakwaan terhadap Tuhan YME, Kolaborasi, Komunikasi, Kemandirian."},{"label":"Integrasi Panca Cinta (KBC)","value":"Cinta Allah Swt. & Rasul-Nya; Cinta Diri dan Sesama Manusia."},{"label":"Sarana & Prasarana","value":"Audio Murottal Q.S. al-Fatihah, Kartu Potongan Ayat 1–7, Poster Kaligrafi Basmalah, LKPD Bab 2."},{"label":"Target & Pendekatan","value":"28 Peserta Didik Reguler — Pendekatan Deep Learning (Mindful, Meaningful, Joyful Learning)."}],"tp":"1. Tujuan Pembelajaran (TP)\n•  Melafalkan dan menghafalkan Q.S. al-Fatihah (ayat 1–7) dengan makhraj dan panjang-pendek (mad) yang benar.\n•  Menyebutkan arti sederhana dan pesan pokok Q.S. al-Fatihah tentang sifat Maha Pengasih dan Maha Penyayang Allah.\n•  Membiasakan membaca Basmalah dan Q.S. al-Fatihah dengan khusyuk dalam shalat dan aktivitas sehari-hari.","meaningful":"2. Pemahaman Bermakna & Pertanyaan Pemantik\n•  Pemahaman Bermakna: Surah al-Fatihah adalah induk Al-Qur'an (Ummul Qur'an) yang mengajarkan kita memuji Allah Yang Maha Pengasih lagi Maha Penyayang serta memohon petunjuk jalan lurus.\n•  Pertanyaan Pemantik: Surah apa yang selalu kita baca pada setiap rakaat shalat lima waktu?\n•  Pertanyaan Pemantik: Apa kalimat indah yang selalu kita ucapkan sebelum memulai belajar dan makan?","steps":[[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam kasih sayang, doa sebelum belajar, dan pembiasaan membaca Basmalah bersama dengan lembut.\n•  Apersepsi Mindful: Mengajak siswa duduk tenang, memejamkan mata sejenak, dan mendengarkan lantunan murottal Q.S. al-Fatihah dengan penuh penghayatan.\n•  Pemantik: Guru menanyakan berapa jumlah ayat dalam Q.S. al-Fatihah."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Guru melafalkan Q.S. al-Fatihah ayat demi ayat secara tartil dengan memperhatikan kejelasan huruf dan harakat.\n•  Siswa menirukan secara klasikal, per kelompok baris, lalu individu dengan penuh ketenangan (mindful).\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Permainan 'Susun Kereta Ayat al-Fatihah': Siswa dalam kelompok menyusun kartu potongan ayat 1 sampai 7 secara berurutan lalu membacanya bersama dengan gembira.\n•  Setor hafalan bertahap (ayat 1–4 pada pertemuan 1, ayat 5–7 pada pertemuan 2).\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa menyadari bahwa membaca Q.S. al-Fatihah dengan tartil membuat shalat menjadi lebih khusyuk dan dicintai Allah Swt."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Apresiasi hafalan siswa, penguatan pembiasaan muroja'ah bersama orang tua di rumah, dan doa penutup."}],[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam hangat, muroja'ah hafalan Q.S. al-Fatihah bersama-sama.\n•  Pemantik: Guru menanyakan arti kata 'Ar-Rahman' dan 'Ar-Rahim' yang diulang dalam Q.S. al-Fatihah."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Guru menjelaskan makna sederhana Q.S. al-Fatihah: Allah Tuhan semesta alam yang Maha Pengasih dan Maha Penyayang, tempat kita menyembah dan memohon pertolongan.\n•  Diskusi contoh kasih sayang Allah di sekitar kita (kesehatan, orang tua, teman, makanan).\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Pengerjaan LKPD 2: Menjodohkan urutan ayat dan mewarnai poster kaligrafi 'Bismillah — Aku Sayang Karena Allah'.\n•  Simulasi pembiasaan mengucapkan Basmalah sebelum memulai kegiatan dan Alhamdulillah setelah selesai.\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa merefleksikan cara meneladani sifat kasih sayang Allah dengan bersikap ramah, berbagi, dan tidak menyakiti teman di kelas."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Komitmen kelas 'Satu Hari Penuh Basmalah dan Kasih Sayang', umpan balik positif guru, dan doa penutup."}]],"assessment":[{"type":"Asesmen Awal (Diagnostik)","description":"Menyimak hafalan awal Q.S. al-Fatihah masing-masing siswa untuk memetakan kelancaran bacaan."},{"type":"Asesmen Formatif","description":"Observasi kekhusyukan saat melafalkan ayat, kerja sama menyusun kartu ayat, dan ketuntasan LKPD 2."},{"type":"Asesmen Sumatif","description":"Unjuk kerja hafalan Q.S. al-Fatihah ayat 1–7 secara mandiri dan tanya jawab pesan pokok surah."}],"remedial":"Program Pengayaan dan Remedial\n•  Pengayaan: Siswa yang sudah hafal lancar berlatih memperhatikan bacaan panjang (mad) dan tasydid pada Q.S. al-Fatihah.\n•  Remedial: Bimbingan bertahap per 2 ayat dengan metode talaqqi (menirukan langsung bacaan guru) bagi siswa yang belum hafal."},{"title":"MODUL AJAR BAB 3: SURAH PELINDUNGKU (Q.S. AN-NAS, AL-FALAQ, AL-IKHLAS)","identity":[{"label":"Identitas Modul","value":"Al-Qur'an Hadis / Fase A / Kelas I / Semester 1 / Alokasi: 12 JP (6 Pertemuan @ 2 x 35 Menit)"},{"label":"Kompetensi Awal","value":"Peserta didik telah hafal Q.S. al-Fatihah dan mampu melafalkan ayat-ayat pendek Al-Qur'an."},{"label":"Dimensi Profil Lulusan","value":"Keimanan & Ketakwaan terhadap Tuhan YME, Kolaborasi, Kemandirian, Penalaran Kritis."},{"label":"Integrasi Panca Cinta (KBC)","value":"Cinta Allah Swt. & Rasul-Nya; Cinta Diri dan Sesama Manusia (Saling Menjaga)."},{"label":"Sarana & Prasarana","value":"Audio Murottal 3 Surah Pendek, Kartu Ayat Warna-Warni, Gambar Cerita Islami, LKPD Bab 3."},{"label":"Target & Pendekatan","value":"28 Peserta Didik Reguler — Pendekatan Deep Learning (Mindful, Meaningful, Joyful Learning)."}],"tp":"1. Tujuan Pembelajaran (TP)\n•  Melafalkan dan menghafalkan Q.S. an-Nas (6 ayat), Q.S. al-Falaq (5 ayat), dan Q.S. al-Ikhlas (4 ayat) dengan tartil.\n•  Membedakan jumlah ayat serta menyebutkan pesan pokok perlindungan diri dan keesaan Allah dari ketiga surah.\n•  Membiasakan membaca surah-surah pelindung sebelum tidur dan saat merasa takut sebagai wujud tawakal kepada Allah.","meaningful":"2. Pemahaman Bermakna & Pertanyaan Pemantik\n•  Pemahaman Bermakna: Allah Swt. adalah Tuhan Yang Maha Esa tempat segala sesuatu bergantung, dan hanya kepada-Nya kita memohon perlindungan dari segala keburukan.\n•  Pertanyaan Pemantik: Doa atau surah pendek apa yang kalian baca sebelum tidur malam agar dijaga oleh Allah?\n•  Pertanyaan Pemantik: Tahukah kalian mengapa Q.S. an-Nas dan Q.S. al-Falaq disebut sebagai Surah Pelindung (Al-Mu'awwidzatain)?","steps":[[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam hangat, doa belajar, dan muroja'ah Q.S. al-Fatihah bersama.\n•  Apersepsi Mindful: Bercerita singkat tentang anak saleh yang selalu berdoa memohon penjagaan Allah saat malam tiba.\n•  Pemantik: Menanyakan arti kata 'An-Nas' (Manusia)."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Siswa menyimak pelafalan Q.S. an-Nas ayat 1–6 oleh guru dengan perhatian penuh pada bunyi akhir ayat (an-naas, al-khannaas).\n•  Guru menjelaskan pesan pokok: kita memohon perlindungan kepada Allah, Raja dan Sembahan manusia, dari bisikan jahat.\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Permainan 'Estafet Ayat Q.S. an-Nas': Siswa dalam kelompok melafalkan ayat 1 sampai 6 secara sambung-menyambung dengan ceria.\n•  Latihan menghafal berpasangan dan maju ke depan secara sukarela.\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa merefleksikan bahwa saat muncul rasa malas atau bisikan untuk berbuat nakal kepada teman, kita segera berlindung kepada Allah."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Penguatan pembiasaan membaca Q.S. an-Nas sebelum tidur dan doa penutup."}],[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam kasih sayang, doa belajar, dan muroja'ah hafalan Q.S. an-Nas.\n•  Pemantik: Menanyakan suasana waktu subuh (fajar) saat matahari mulai terbit menggantikan gelap malam."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Guru membacakan Q.S. al-Falaq ayat 1–5 secara tartil, diikuti siswa secara berulang hingga fasih.\n•  Penjelasan makna sederhana: Allah Tuhan yang menguasai waktu subuh melindungi kita dari kejahatan makhluk, gelap malam, dan sifat dengki.\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Aktivitas 'Tebak Nomor Ayat & Pasangkan Gambar': Siswa mencocokkan lafal ayat Q.S. al-Falaq dengan pesan pokoknya secara berkelompok.\n•  Tahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa menyadari bahwa tidak perlu merasa takut berlebihan di tempat gelap karena Allah selalu menjaga hamba-Nya yang berdoa."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Apresiasi semangat belajar siswa, pesan menjauhi sifat iri/dengki kepada teman, dan doa penutup."}],[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam hangat, doa bersama, dan muroja'ah Q.S. an-Nas serta Q.S. al-Falaq.\n•  Pemantik: Menanyakan 'Siapakah Tuhan yang menciptakan alam semesta dan kita semua?'"},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Siswa menyimak dan menirukan pelafalan Q.S. al-Ikhlas ayat 1–4 (Qul huwallahu ahad) dengan makhraj yang jelas.\n•  Guru menanamkan pemahaman tauhid ramah anak: Allah Maha Esa (Satu), tempat kita meminta segala sesuatu.\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Pengerjaan LKPD 3: Menjodohkan nama surah (an-Nas, al-Falaq, al-Ikhlas) dengan jumlah ayat dan pesan pokoknya, serta mewarnai 3 Bintang Hafalan.\n•  Tahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa merefleksikan rasa cinta kepada Allah Yang Maha Esa dengan rajin beribadah, berdoa, dan bersyukur setiap hari."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Pembagian kartu ceklis hafalan di rumah bersama orang tua dan doa penutup."}]],"assessment":[{"type":"Asesmen Awal (Diagnostik)","description":"Tanya jawab lisan mengidentifikasi surah pendek yang sudah pernah dihafal siswa di RA/TK atau rumah."},{"type":"Asesmen Formatif","description":"Observasi partisipasi estafet ayat, ketepatan pelafalan akhir ayat, dan hasil pengerjaan LKPD 3."},{"type":"Asesmen Sumatif","description":"Tes unjuk kerja hafalan Q.S. an-Nas, Q.S. al-Falaq, dan Q.S. al-Ikhlas serta mencocokkan jumlah ayatnya."}],"remedial":"Program Pengayaan dan Remedial\n•  Pengayaan: Siswa yang telah hafal ketiga surah berlatih melafalkan ketiganya secara berurutan sebagai dzikir pagi/petang.\n•  Remedial: Pendampingan bertahap per surah dengan bantuan audio murottal anak dan bimbingan guru."},{"title":"MODUL AJAR BAB 4: HADIS TENTANG KEBERSIHAN SEBAGIAN DARI IMAN","identity":[{"label":"Identitas Modul","value":"Al-Qur'an Hadis / Fase A / Kelas I / Semester 1 / Alokasi: 8 JP (4 Pertemuan @ 2 x 35 Menit)"},{"label":"Kompetensi Awal","value":"Peserta didik mengenal kebiasaan hidup bersih di rumah dan lingkungan madrasah."},{"label":"Dimensi Profil Lulusan","value":"Keimanan & Ketakwaan, Kesehatan, Kewargaan, Gotong Royong, Kemandirian."},{"label":"Integrasi Panca Cinta (KBC)","value":"Cinta Lingkungan / Alam; Cinta Diri dan Sesama Manusia; Cinta Allah Swt."},{"label":"Sarana & Prasarana","value":"Poster Kaligrafi Hadis Kebersihan, Lagu Edukatif Kebersihan, Peralatan Kebersihan Kelas, LKPD Bab 4."},{"label":"Target & Pendekatan","value":"28 Peserta Didik Reguler — Pendekatan Deep Learning (Mindful, Meaningful, Joyful Learning)."}],"tp":"1. Tujuan Pembelajaran (TP)\n•  Melafalkan dan menghafalkan matan Hadis tentang Kebersihan (Ath-thuhuuru syathrul iimaan) beserta artinya.\n•  Membedakan perilaku menjaga kebersihan diri dan lingkungan dengan perilaku yang mengotori lingkungan.\n•  Membiasakan hidup bersih dan merawat lingkungan kelas serta madrasah sebagai wujud cinta kepada Allah dan alam.","meaningful":"2. Pemahaman Bermakna & Pertanyaan Pemantik\n•  Pemahaman Bermakna: Menjaga kebersihan badan, pakaian, dan lingkungan bukan hanya membuat tubuh sehat, tetapi juga merupakan bagian dari keimanan dan tanda cinta kepada Allah.\n•  Pertanyaan Pemantik: Bagaimana perasaan kalian ketika belajar di ruang kelas yang bersih, rapi, dan wangi?\n•  Pertanyaan Pemantik: Apa sabda Rasulullah Saw. tentang hubungan antara kebersihan dan keimanan kita?","steps":[[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam penuh cinta, doa pembuka, dan pemeriksaan kebersihan kuku, gigi, serta kerapian seragam siswa.\n•  Apersepsi Mindful: Mengajak siswa mengamati kondisi meja, laci, dan lantai kelas di sekitar tempat duduk masing-masing.\n•  Pemantik: Guru memperlihatkan poster bertuliskan 'الطُّهُورُ شَطْرُ الْإِيمَانِ'."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Guru membacakan matan Hadis Kebersihan (Ath-thuhuuru syathrul iimaan — H.R. Muslim) beserta artinya secara berulang.\n•  Siswa menyimak dan menirukan pelafalan dengan makhraj yang jelas dan penuh penghayatan.\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Bernyanyi dan bergerak ceria bersama lagu 'Anak Islam Cinta Kebersihan' sambil melafalkan matan hadis.\n•  Lomba hafalan hadis dan artinya antar kelompok dengan suasana gembira.\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa menyadari bahwa Allah Swt. mencintai hamba-Nya yang menjaga kesucian lahir dan batin."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Penguatan nilai Panca Cinta (Cinta Diri & Cinta Lingkungan), apresiasi guru, dan doa penutup."}],[{"stage":"Pendahuluan\n(15 Menit)\nMindful & Joyful","activity":"•  Salam hangat, doa belajar, dan muroja'ah hafalan Hadis Kebersihan beserta artinya.\n•  Pemantik: Menanyakan langkah-langkah mencuci tangan yang bersih sebelum makan."},{"stage":"Kegiatan Inti\n(45 Menit)\nDeep Learning","activity":"Tahap 1: MEMAHAMI / Understand — Mindful\n•  Diskusi gambar perilaku bersih vs perilaku kotor (membuang sampah di tempatnya, merapikan sepatu, mencuci tangan, merapikan alat tulis).\n•  Guru menjelaskan manfaat hidup bersih bagi kesehatan diri dan kenyamanan teman sekelas.\nTahap 2: MENGAPLIKASI / Apply — Joyful\n•  Proyek Mini 'Operasi Semut Cinta Lingkungan': Siswa bergotong royong merapikan meja, laci, dan memungut sampah di sekitar kelas.\n•  Pengerjaan LKPD 4 (Ceklis 'Aku Anak Bersih yang Dicintai Allah').\nTahap 3: MEREFLEKSI / Reflect — Meaningful\n•  Siswa menuliskan/menyampaikan satu janji kebaikan menjaga kebersihan di rumah dan madrasah setiap hari."},{"stage":"Penutup\n(10 Menit)\nAffirmation & Love","activity":"•  Refleksi semester 1, pemberian penghargaan 'Duta Kebersihan Kelas 1', dan doa penutup semester."}]],"assessment":[{"type":"Asesmen Awal (Diagnostik)","description":"Observasi kebiasaan kebersihan diri siswa dan tanya jawab pengalaman menjaga kebersihan di rumah."},{"type":"Asesmen Formatif","description":"Observasi praktik langsung 'Operasi Semut Cinta Lingkungan' dan penilaian sikap Panca Cinta."},{"type":"Asesmen Sumatif","description":"Tes lisan hafalan matan Hadis Kebersihan beserta artinya serta kelengkapan ceklis pembiasaan LKPD 4."}],"remedial":"Program Pengayaan dan Remedial\n•  Pengayaan: Siswa menjadi teladan piket kelas dan mengajak teman menjaga kebersihan area wudhu/mushalla madrasah.\n•  Remedial: Latihan pengulangan pelafalan matan hadis secara bertahap bersama guru dan pendampingan pembiasaan harian."}],
       initialized: false,
       current: 0,
       lastGeneratedHtml: "",
@@ -4419,14 +4523,34 @@
         const today = this.val("mi-date") || rt.isoDate;
         const dateText = new Date(today + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
         const yearText = this.val("mi-year") || rt.tahunPelajaran;
-        const html = `<div class="mi-cover"><div style="font-size:12pt;font-weight:bold;letter-spacing:1px;color:#174a3a">${escapeHtml(this.val("mi-school") || "MI DARUL MUTTAQIEN")}</div><h1>MODUL AJAR PEMBELAJARAN MENDALAM<br>(DEEP LEARNING) &amp; KBC</h1><div style="font-size:12.5pt;font-weight:bold">${escapeHtml(c.title)}</div><p style="margin-top:14px">Mata Pelajaran Al-Qur'an Hadis<br>Fase A &bull; Kelas I &bull; Semester 1<br>Tahun Pelajaran ${escapeHtml(yearText)}</p></div>
-          <h2>A. Informasi Umum</h2><table class="mi-meta"><tbody>${identity}</tbody></table>
-          <h2>B. Komponen Inti</h2><h3>1. Tujuan Pembelajaran (TP)</h3><div class="mi-note">${this.paragraphs(this.val("mi-tp"))}</div>
-          <h3>2. Pemahaman Bermakna &amp; Pertanyaan Pemantik</h3><div class="mi-note">${this.paragraphs(this.val("mi-meaningful"))}</div>
-          <h3>3. Langkah-Langkah Pembelajaran Mendalam (Deep Learning Process)</h3>${steps}
-          <h2>C. Asesmen Pembelajaran &amp; Tindak Lanjut</h2><table><thead><tr><th style="width:28%">Jenis Asesmen</th><th>Teknik &amp; Instrumen Penilaian</th></tr></thead><tbody>${assessments}</tbody></table>
-          <h3>Program Pengayaan dan Remedial</h3><div class="mi-note">${this.paragraphs(this.val("mi-remedial"))}</div>
-          <table class="mi-sign"><tr><td>Mengetahui dan Menyetujui,</td><td>${escapeHtml(this.val("mi-place") || "Bogor")}, ${escapeHtml(dateText)}</td></tr><tr><td>Kepala Madrasah,</td><td>Guru Mata Pelajaran Al-Qur'an Hadis,</td></tr><tr><td style="height:44px"></td><td></td></tr><tr><td><b><u>${escapeHtml(this.val("mi-principal") || "Drs. H. Abdul Rahman, M.Pd.I")}</u></b><br>NIP. ${escapeHtml(this.val("mi-principal-nip") || "19720817 199803 1 004")}</td><td><b><u>${escapeHtml(this.val("mi-teacher") || "Ahmad Fauzi, S.Pd., Gr.")}</u></b><br>NIP. ${escapeHtml(this.val("mi-teacher-nip") || "19890514 201903 1 008")}</td></tr></table>`;
+        const signBlock = `<table class="mi-sign"><tr><td>Mengetahui dan Menyetujui,</td><td>${escapeHtml(this.val("mi-place") || "Bogor")}, ${escapeHtml(dateText)}</td></tr><tr><td>Kepala Madrasah,</td><td>Guru Mata Pelajaran Al-Qur'an Hadis,</td></tr><tr><td style="height:44px"></td><td></td></tr><tr><td><b><u>${escapeHtml(this.val("mi-principal") || "Drs. H. Abdul Rahman, M.Pd.I")}</u></b><br>NIP. ${escapeHtml(this.val("mi-principal-nip") || "19720817 199803 1 004")}</td><td><b><u>${escapeHtml(this.val("mi-teacher") || "Ahmad Fauzi, S.Pd., Gr.")}</u></b><br>NIP. ${escapeHtml(this.val("mi-teacher-nip") || "19890514 201903 1 008")}</td></tr></table>`;
+
+        const html = `
+          <div class="mi-cover">
+            <div style="font-size:12pt;font-weight:bold;letter-spacing:1px;color:#174a3a">${escapeHtml(this.val("mi-school") || "MI DARUL MUTTAQIEN")}</div>
+            <h1>MODUL AJAR PEMBELAJARAN MENDALAM<br>(DEEP LEARNING) &amp; KBC</h1>
+            <div style="font-size:12.5pt;font-weight:bold">${escapeHtml(c.title)}</div>
+            <p style="margin-top:14px">Mata Pelajaran Al-Qur'an Hadis<br>Fase A &bull; Kelas I &bull; Semester 1<br>Tahun Pelajaran ${escapeHtml(yearText)}</p>
+          </div>
+          <h2>A. Informasi Umum</h2>
+          <table class="mi-meta"><tbody>${identity}</tbody></table>
+          <h2>B. Komponen Inti</h2>
+          <h3>1. Tujuan Pembelajaran (TP)</h3>
+          <div class="mi-note">${this.paragraphs(this.val("mi-tp"))}</div>
+          <h3>2. Pemahaman Bermakna &amp; Pertanyaan Pemantik</h3>
+          <div class="mi-note">${this.paragraphs(this.val("mi-meaningful"))}</div>
+          <h3>3. Langkah-Langkah Pembelajaran Mendalam (Deep Learning Process)</h3>
+          ${steps}
+          ${signBlock}
+          <div class="visual-page-break"><span>Halaman Tersendiri &bull; Asesmen, Pengayaan &amp; Remedial</span></div>
+          <div class="page-section-break">
+            <h2>C. Asesmen Pembelajaran &amp; Tindak Lanjut (Halaman Tersendiri)</h2>
+            <table><thead><tr><th style="width:28%">Jenis Asesmen</th><th>Teknik &amp; Instrumen Penilaian</th></tr></thead><tbody>${assessments}</tbody></table>
+            <h3>Program Pengayaan dan Remedial</h3>
+            <div class="mi-note">${this.paragraphs(this.val("mi-remedial"))}</div>
+            ${signBlock}
+          </div>
+        `;
         this.lastGeneratedHtml = html;
         prevEl.innerHTML = html;
       },
