@@ -422,6 +422,39 @@
       }
     }
 
+
+    /* Halaman Cetak F4 Khusus Bonus Naskah UAS & Kisi-Kisi (215mm x 330mm) */
+    @page f4_exam_sheet {
+      size: 215mm 330mm;
+      margin: 12mm 14mm;
+    }
+    .f4-exam-sheet-block {
+      page: f4_exam_sheet;
+      page-break-before: always;
+      break-before: page;
+      page-break-after: always;
+      break-after: page;
+    }
+    .f4-exam-header-1col {
+      width: 100%;
+      column-span: all;
+      -webkit-column-span: all;
+      margin-bottom: 6pt;
+    }
+    .kode-berjenjang-badge {
+      display: inline-block;
+      font-family: 'Inter', monospace;
+      font-size: 9px;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
     /* Halaman Cetak Portrait Default + Named Page Landscape Adaptif */
     @page {
       size: A4 portrait;
@@ -489,13 +522,20 @@
         width: 100% !important;
         max-width: 100% !important;
       }
-      .visual-page-break { display: none !important; }
+      .visual-page-break, .kode-berjenjang-badge { display: none !important; }
       .page-section-break {
         page-break-before: always !important;
         break-before: page !important;
       }
       .landscape-sheet-block {
         page: landscape_sheet;
+        page-break-before: always !important;
+        break-before: page !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .f4-exam-sheet-block {
+        page: f4_exam_sheet;
         page-break-before: always !important;
         break-before: page !important;
         page-break-after: always !important;
@@ -593,6 +633,83 @@
         </div>
         <div class="text-right pt-1">
           <button onclick="closePrintFallbackModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-3 py-1">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Modal Impor Output Kode Berjenjang (Anti-Terpotong) -->
+    <div id="tiered-import-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+      <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border-2 border-emerald-500 space-y-4">
+        <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-extrabold uppercase">Integrasi Kode Berjenjang</span>
+            <h3 class="font-extrabold text-base text-slate-900 mt-1">Impor / Timpa Konten Berdasarkan Kode Tahapan</h3>
+            <p class="text-xs text-slate-600">Tempel hasil generasi bertahap (agar tidak terpotong batas karakter) ke slot kode tujuan di bawah ini.</p>
+          </div>
+          <button type="button" onclick="TieredCodeManager.closeModals()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Pilih Kode Target</label>
+            <select id="tiered-import-target" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold bg-slate-50 outline-none">
+              <option value="KODE-02B">[KODE-02B] Bonus UAS Ganjil — Soal PG Nomor 1–25 (Format F4 2 Kolom)</option>
+              <option value="KODE-02C">[KODE-02C] Bonus UAS Ganjil — Soal PG Nomor 26–45 + 5 Essay + Kunci (Format F4 2 Kolom)</option>
+              <option value="KODE-02A">[KODE-02A] Bonus UAS Ganjil — Tabel Kisi-Kisi 50 Soal (1 Kolom)</option>
+              <option value="KODE-04B">[KODE-04B] Bonus UAS Genap — Soal PG Nomor 1–25 (Format F4 2 Kolom)</option>
+              <option value="KODE-04C">[KODE-04C] Bonus UAS Genap — Soal PG Nomor 26–45 + 5 Essay + Kunci (Format F4 2 Kolom)</option>
+              <option value="KODE-04A">[KODE-04A] Bonus UAS Genap — Tabel Kisi-Kisi 50 Soal (1 Kolom)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Tempel Teks Soal / Kisi-Kisi (Format: 1. Pertanyaan... A. ... B. ... atau baris tabel)</label>
+            <textarea id="tiered-import-textarea" rows="9" placeholder="Contoh format soal:&#10;1. Teks pertanyaan soal nomor 1...&#10;A. Pilihan A   B. Pilihan B   C. Pilihan C   D. Pilihan D" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs outline-none focus:border-emerald-600"></textarea>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="TieredCodeManager.clearOverrides()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Reset ke Generator Otomatis</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="TieredCodeManager.closeModals()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+            <button type="button" onclick="TieredCodeManager.applyImport()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-xs">Terapkan ke Dokumen F4</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal System Prompt Berjenjang -->
+    <div id="tiered-prompt-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+      <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border-2 border-amber-400 space-y-4">
+        <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase">System Prompt Anti-Terpotong</span>
+            <h3 class="font-extrabold text-base text-slate-900 mt-1">Aturan Output Bundle &amp; Kode Berjenjang</h3>
+          </div>
+          <button type="button" onclick="TieredCodeManager.closeModals()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
+        </div>
+        <textarea id="tiered-system-prompt-box" rows="12" readonly class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-mono text-[11px] text-slate-800 outline-none">=== ATURAN OUTPUT & BONUS ASESMEN (TERINTEGRASI) ===
+1. DETEKSI PAKET BUNDLE:
+   - Jika memilih [1 Bundle 1 Semester — Ganjil]: Sertakan perangkat Semester Ganjil + bonus 1 paket Kisi-Kisi & Naskah Soal UAS Ganjil.
+   - Jika memilih [1 Bundle 1 Semester — Genap]: Sertakan perangkat Semester Genap + bonus 1 paket Kisi-Kisi & Naskah Soal UAS Genap.
+   - Jika memilih [Full 1 Tahun]: Sertakan perangkat 2 semester + bonus 2 paket lengkap (Kisi-Kisi & Naskah Soal UAS Ganjil DAN UAS Genap).
+
+2. SPESIFIKASI NASKAH SOAL & KISI-KISI:
+   - Komposisi per paket UAS: Tepat 45 soal Pilihan Ganda (PG) dan 5 soal Essay (Uraian) + Kisi-Kisi 50 soal + Kunci & Pedoman Penskoran.
+   - Format Cetak: Kertas F4 / Folio (215mm x 330mm).
+   - Tata Letak Kolom: Kop/Header identitas ujian & petunjuk umum = 1 Kolom Penuh; Butir Soal (45 PG + 5 Essay) = 2 Kolom (two-column); Kisi-Kisi & Kunci = 1 Kolom Penuh.
+
+3. PROTOKOL KODE BERJENJANG (ANTI-TERPOTONG):
+   - [KODE-00]: Validasi Identitas & Peta Paket Aktif.
+   - [KODE-01]: Perangkat Utama Semester Ganjil (CP/ATP, PROTA, PROMES Landscape, Modul Bab Ganjil).
+   - [KODE-02A]: Bonus UAS Ganjil Bagian 1 — Tabel Kisi-Kisi 50 Soal (F4, 1 Kolom).
+   - [KODE-02B]: Bonus UAS Ganjil Bagian 2 — Kop Header (1 Kolom) + Soal PG No. 1–25 (F4, 2 Kolom).
+   - [KODE-02C]: Bonus UAS Ganjil Bagian 3 — Soal PG No. 26–45 + 5 Essay (F4, 2 Kolom) + Kunci & Rubrik (1 Kolom).
+   - [KODE-03]: Perangkat Utama Semester Genap (CP/ATP, PROTA, PROMES Landscape, Modul Bab Genap).
+   - [KODE-04A]: Bonus UAS Genap Bagian 1 — Tabel Kisi-Kisi 50 Soal (F4, 1 Kolom).
+   - [KODE-04B]: Bonus UAS Genap Bagian 2 — Kop Header (1 Kolom) + Soal PG No. 1–25 (F4, 2 Kolom).
+   - [KODE-04C]: Bonus UAS Genap Bagian 3 — Soal PG No. 26–45 + 5 Essay (F4, 2 Kolom) + Kunci & Rubrik (1 Kolom).</textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="TieredCodeManager.closeModals()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Tutup</button>
+          <button type="button" onclick="TieredCodeManager.copyPrompt()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold">Salin System Prompt</button>
         </div>
       </div>
     </div>
@@ -760,6 +877,7 @@
               <select id="sim-doc-type" onchange="SalesSimulationEngine.render()"
                 class="w-full px-3 py-2 rounded-xl border-2 border-violet-200 bg-violet-50/40 text-xs font-bold text-slate-900 outline-none">
                 <option value="modul">Modul Ajar Kurikulum Merdeka (Lengkap)</option>
+                <option value="bonus-uas-f4">Bonus UAS F4 2 Kolom (45 PG + 5 Essay) &amp; Kisi-Kisi</option>
                 <option value="soal">Naskah Bank Soal 2 Kolom (Campursari)</option>
                 <option value="prota-promes">Bonus PROTA &amp; Matriks PROMES (Landscape)</option>
               </select>
@@ -1134,19 +1252,25 @@
                   <button id="btn-mode-single" onclick="WorkspaceEngine.setOutputMode('single')"
                     class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-700 text-white shadow-xs">Mode 1: Single Unit (1 Bab)</button>
                   <button id="btn-mode-bundle" onclick="WorkspaceEngine.setOutputMode('bundle')"
-                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">Mode 2: Bundle 1 Mapel 1 Tahun (Seluruh Unit &amp; Indikator)</button>
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">Mode 2: Bundle Semester / Full 1 Tahun (+ Bonus UAS)</button>
                   <button id="btn-mode-multi" onclick="WorkspaceEngine.setOutputMode('multi')"
                     class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">Mode 3: Paket Multi-Mapel</button>
                 </div>
-                <select id="bundle-scope-select" onchange="WorkspaceEngine.updateModulPreview()" class="hidden px-2.5 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-950 text-xs font-bold outline-none">
-                  <option value="class">1 Tahun Ajaran (Ganjil &amp; Genap • Kelas Terpilih)</option>
-                  <option value="all-grades">Lengkap Semua Tingkat Kelas (3 Tingkat)</option>
+                <select id="bundle-scope-select" onchange="WorkspaceEngine.onBundleScopeChange()" class="hidden px-2.5 py-1.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-950 text-xs font-extrabold outline-none">
+                  <option value="sem-ganjil">1 Bundle 1 Semester — Ganjil (+ Bonus Kisi-Kisi &amp; UAS Ganjil: 45 PG + 5 Essay F4 2 Kolom)</option>
+                  <option value="sem-genap">1 Bundle 1 Semester — Genap (+ Bonus Kisi-Kisi &amp; UAS Genap: 45 PG + 5 Essay F4 2 Kolom)</option>
+                  <option value="class" selected>Full 1 Tahun — Ganjil &amp; Genap (+ Bonus UAS Ganjil &amp; Genap: 2&times;50 Soal F4 2 Kolom)</option>
+                  <option value="all-grades">Lengkap Semua Tingkat Kelas — 3 Tingkat (+ Bonus UAS Ganjil &amp; Genap Tiap Tingkat)</option>
                 </select>
+                <label id="bundle-bonus-uas-wrap" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 text-[11px] font-extrabold text-emerald-950 cursor-pointer">
+                  <input type="checkbox" id="bundle-bonus-uas-check" checked onchange="WorkspaceEngine.onBundleScopeChange()" class="rounded text-emerald-700" />
+                  <span>Bonus Kisi-Kisi &amp; UAS (45 PG + 5 Essay • F4 2 Kolom)</span>
+                </label>
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
                 <select id="print-orientation-mode" title="Orientasi Halaman Save as PDF" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-800 text-xs font-bold outline-none">
-                  <option value="auto" selected>PDF: Portrait Default + Landscape PROMES</option>
+                  <option value="auto" selected>PDF: Portrait + Landscape PROMES + F4 UAS 2 Kolom</option>
                   <option value="portrait">PDF: Semua Portrait (A4)</option>
                   <option value="landscape">PDF: Semua Landscape (A4)</option>
                 </select>
@@ -1154,6 +1278,32 @@
                 <span id="gen-pedagogy-pill" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 border border-emerald-300 text-xs font-extrabold">Pendekatan: Kurikulum Berbasis Cinta (KBC)</span>
                 <button onclick="WorkspaceEngine.generateDraftAuto()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Generate Draf Otomatis</button>
                 <button onclick="PrintExportEngine.printModul()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs">Cetak / Save as PDF</button>
+              </div>
+            </div>
+
+            <!-- PANEL NAVIGASI KODE BERJENJANG (ANTI-TERPOTONG) -->
+            <div id="tiered-kode-panel" class="hidden p-3 rounded-2xl bg-slate-900 text-white border border-amber-400/50 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-amber-400 text-emerald-950 text-[10px] font-extrabold uppercase">Arsitektur Kode Berjenjang (Anti-Terpotong)</span>
+                  <span id="tiered-kode-status-text" class="text-[11px] text-emerald-200 font-semibold">Aktif: Full 1 Tahun (KODE-00 s.d. KODE-04C)</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="TieredCodeManager.openImportModal()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">+ Impor / Edit Output per Kode</button>
+                  <button type="button" onclick="TieredCodeManager.openPromptModal()" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-emerald-950 text-[11px] font-extrabold">Salin System Prompt Berjenjang</button>
+                </div>
+              </div>
+              <div id="tiered-kode-buttons" class="flex flex-wrap gap-1.5">
+                <button type="button" data-kode="ALL" onclick="TieredCodeManager.selectKode('ALL')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-sky-500 text-white border border-sky-300">SEMUA AKTIF (SIAP CETAK)</button>
+                <button type="button" data-kode="KODE-00" onclick="TieredCodeManager.selectKode('KODE-00')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-600">[KODE-00] Peta Bundle</button>
+                <button type="button" data-kode="KODE-01" onclick="TieredCodeManager.selectKode('KODE-01')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-600">[KODE-01] Perangkat Ganjil</button>
+                <button type="button" data-kode="KODE-02A" onclick="TieredCodeManager.selectKode('KODE-02A')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-amber-300 border border-amber-500/40">[KODE-02A] Kisi-Kisi UAS Ganjil</button>
+                <button type="button" data-kode="KODE-02B" onclick="TieredCodeManager.selectKode('KODE-02B')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-amber-300 border border-amber-500/40">[KODE-02B] Soal Ganjil (PG 1–25)</button>
+                <button type="button" data-kode="KODE-02C" onclick="TieredCodeManager.selectKode('KODE-02C')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-amber-300 border border-amber-500/40">[KODE-02C] Soal Ganjil (PG 26–45 + 5 Essay + Kunci)</button>
+                <button type="button" data-kode="KODE-03" onclick="TieredCodeManager.selectKode('KODE-03')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-600">[KODE-03] Perangkat Genap</button>
+                <button type="button" data-kode="KODE-04A" onclick="TieredCodeManager.selectKode('KODE-04A')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-teal-300 border border-teal-500/40">[KODE-04A] Kisi-Kisi UAS Genap</button>
+                <button type="button" data-kode="KODE-04B" onclick="TieredCodeManager.selectKode('KODE-04B')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-teal-300 border border-teal-500/40">[KODE-04B] Soal Genap (PG 1–25)</button>
+                <button type="button" data-kode="KODE-04C" onclick="TieredCodeManager.selectKode('KODE-04C')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-teal-300 border border-teal-500/40">[KODE-04C] Soal Genap (PG 26–45 + 5 Essay + Kunci)</button>
               </div>
             </div>
 
@@ -1365,6 +1515,7 @@
                       <button type="button" onclick="WorkspaceEngine.applySoalPreset(20, 5, 5)" class="px-2 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-[10px] font-bold text-slate-800">PTS/STS (20 PG + 5 Jodoh + 5 Essay)</button>
                       <button type="button" onclick="WorkspaceEngine.applySoalPreset(35, 5, 5)" class="px-2 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-[10px] font-bold text-slate-800">PAS/SAS 45 Soal</button>
                       <button type="button" onclick="WorkspaceEngine.applySoalPreset(40, 5, 5)" class="px-2 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-[10px] font-bold text-slate-800">Ujian 50 Soal</button>
+                      <button type="button" onclick="WorkspaceEngine.applySoalPreset(45, 0, 5, 'F4', 2)" class="px-2 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-900 text-[10px] font-extrabold">UAS F4 2 Kolom (45 PG + 5 Essay)</button>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
                       <div><label class="block text-[10px] font-bold text-slate-700 mb-1">Butir PG (0–100)</label><input type="number" id="soal-count-pg" min="0" max="100" value="5" oninput="WorkspaceEngine.generateSoalAuto()" onchange="WorkspaceEngine.generateSoalAuto()" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-extrabold text-emerald-950 outline-none focus:border-emerald-600" /></div>
@@ -1413,7 +1564,8 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
               <div class="p-3.5 rounded-xl bg-stone-50 border border-slate-200"><label class="block font-bold text-slate-700 mb-1">1. Tarif Single Unit Modul Ajar (Rp)</label><input type="number" id="prc-single" step="5000" min="0" oninput="PricingConfigLayer.save()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-extrabold text-emerald-900 outline-none focus:border-emerald-600" /><div class="text-[11px] text-slate-500 mt-1">Per 1 unit/bab pembelajaran</div></div>
               <div class="p-3.5 rounded-xl bg-stone-50 border border-slate-200"><label class="block font-bold text-slate-700 mb-1">2. Tarif Paket Bank Soal 2 Kolom (Rp)</label><input type="number" id="prc-soal" step="5000" min="0" oninput="PricingConfigLayer.save()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-extrabold text-emerald-900 outline-none focus:border-emerald-600" /><div class="text-[11px] text-slate-500 mt-1">PG, Essay, Menjodohkan &amp; Campursari</div></div>
-              <div class="p-3.5 rounded-xl bg-stone-50 border border-slate-200"><label class="block font-bold text-slate-700 mb-1">3. Tarif Bundle 1 Mapel 1 Tahun (&plusmn;68–84 Hal)</label><input type="number" id="prc-bundle" step="5000" min="0" oninput="PricingConfigLayer.save()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-extrabold text-emerald-900 outline-none focus:border-emerald-600" /><div class="text-[11px] text-slate-500 mt-1">Seluruh unit, konsep &amp; indikator + PROTA/PROMES</div></div>
+              <div class="p-3.5 rounded-xl bg-stone-50 border border-slate-200"><label class="block font-bold text-slate-700 mb-1">3a. Tarif Bundle 1 Semester (+ Bonus 50 Soal UAS F4)</label><input type="number" id="prc-bundle-sem" step="5000" min="0" oninput="PricingConfigLayer.save()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-extrabold text-teal-900 outline-none focus:border-emerald-600" /><div class="text-[11px] text-slate-500 mt-1">1 Semester + Bonus Kisi-Kisi &amp; 45 PG + 5 Essay F4 2 Kolom</div></div>
+              <div class="p-3.5 rounded-xl bg-stone-50 border border-slate-200"><label class="block font-bold text-slate-700 mb-1">3b. Tarif Bundle Full 1 Tahun (+ Bonus UAS Ganjil &amp; Genap)</label><input type="number" id="prc-bundle" step="5000" min="0" oninput="PricingConfigLayer.save()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-extrabold text-emerald-900 outline-none focus:border-emerald-600" /><div class="text-[11px] text-slate-500 mt-1">Full 1 Tahun + Bonus 2 Paket UAS (Ganjil &amp; Genap) F4</div></div>
               <div class="p-3.5 rounded-xl bg-stone-50 border border-slate-200"><label class="block font-bold text-slate-700 mb-1">4. Tarif Paket Lengkap All-in-One (Rp)</label><input type="number" id="prc-allinone" step="5000" min="0" oninput="PricingConfigLayer.save()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-extrabold text-emerald-900 outline-none focus:border-emerald-600" /><div class="text-[11px] text-slate-500 mt-1">Bundle Penuh + PROTA/PROMES + Bank Soal</div></div>
               <div class="p-3.5 rounded-xl bg-stone-50 border border-slate-200"><label class="block font-bold text-slate-700 mb-1">5. Diskon Paket 3 Tingkat Kelas (%)</label><input type="number" id="prc-discount" min="0" max="80" oninput="PricingConfigLayer.save()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-extrabold text-amber-800 outline-none focus:border-emerald-600" /><div class="text-[11px] text-slate-500 mt-1">Untuk pemesanan VII–IX atau X–XII sekaligus</div></div>
               <div class="p-3.5 rounded-xl bg-stone-50 border border-slate-200"><label class="block font-bold text-slate-700 mb-1">6. Biaya Tambahan Google Drive (Rp)</label><input type="number" id="prc-gdrive" step="5000" min="0" oninput="PricingConfigLayer.save()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-extrabold text-teal-800 outline-none focus:border-emerald-600" /><div class="text-[11px] text-slate-500 mt-1">Opsi unggah &amp; rapikan ke folder Drive</div></div>
@@ -1820,9 +1972,9 @@
       resetLogo() { this.state.logo = BRAND_LOGO_SVG; this.syncUI(); this.save(false); notify("Logo dikembalikan ke default."); }
     };
 
-    const DEFAULT_PRICING = { single: 35000, soal: 50000, bundle: 125000, allinone: 165000, discountPct: 10, gdriveFee: 15000 };
+    const DEFAULT_PRICING = { single: 35000, soal: 50000, bundleSemester: 75000, bundle: 125000, allinone: 165000, discountPct: 10, gdriveFee: 15000 };
     const PricingConfigLayer = {
-      storageKey: "dm_portal_pricing_v2",
+      storageKey: "dm_portal_pricing_v3",
       prices: { ...DEFAULT_PRICING },
       load() {
         try { const raw = SafeStorage.getItem(this.storageKey); if (raw) this.prices = { ...DEFAULT_PRICING, ...JSON.parse(raw) }; } catch (e) {}
@@ -1832,6 +1984,7 @@
         const p = this.prices;
         const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
         setVal("prc-single", p.single); setVal("prc-soal", p.soal);
+        setVal("prc-bundle-sem", p.bundleSemester);
         setVal("prc-bundle", p.bundle); setVal("prc-allinone", p.allinone);
         setVal("prc-discount", p.discountPct); setVal("prc-gdrive", p.gdriveFee);
       },
@@ -1839,6 +1992,7 @@
         const num = (id, fallback) => { const v = parseInt(document.getElementById(id)?.value, 10); return Number.isFinite(v) && v >= 0 ? v : fallback; };
         this.prices = {
           single: num("prc-single", 35000), soal: num("prc-soal", 50000),
+          bundleSemester: num("prc-bundle-sem", 75000),
           bundle: num("prc-bundle", 125000), allinone: num("prc-allinone", 165000),
           discountPct: Math.min(80, num("prc-discount", 10)), gdriveFee: num("prc-gdrive", 15000)
         };
@@ -1857,10 +2011,12 @@
         if (paketSel) {
           const prevVal = paketSel.value || "bundle";
           paketSel.innerHTML = `
+            <option value="bundle_sem_ganjil" data-price="${p.bundleSemester}">Bundle 1 Semester — Ganjil (+ Bonus Kisi-Kisi &amp; UAS Ganjil: 45 PG + 5 Essay F4 2 Kolom) (${fmt(p.bundleSemester)})</option>
+            <option value="bundle_sem_genap" data-price="${p.bundleSemester}">Bundle 1 Semester — Genap (+ Bonus Kisi-Kisi &amp; UAS Genap: 45 PG + 5 Essay F4 2 Kolom) (${fmt(p.bundleSemester)})</option>
+            <option value="bundle" data-price="${p.bundle}">Bundle Full 1 Tahun (+ Bonus Lengkap UAS Ganjil &amp; Genap: 2&times;50 Soal F4 2 Kolom) (${fmt(p.bundle)})</option>
+            <option value="allinone" data-price="${p.allinone}">Paket Lengkap All-in-One: Modul Penuh + PROTA/PROMES + Bonus UAS Ganjil &amp; Genap (${fmt(p.allinone)})</option>
             <option value="single" data-price="${p.single}">Single Unit Modul Ajar (${fmt(p.single)} / unit)</option>
             <option value="soal" data-price="${p.soal}">Paket Bank Soal 2 Kolom + Kunci (${fmt(p.soal)} / paket)</option>
-            <option value="bundle" data-price="${p.bundle}">Bundle 1 Mapel 1 Tahun (&plusmn;68–84 Hal • Seluruh Unit &amp; Indikator) (${fmt(p.bundle)})</option>
-            <option value="allinone" data-price="${p.allinone}">Paket Lengkap All-in-One: Modul Penuh + PROTA/PROMES + Soal (${fmt(p.allinone)})</option>
           `;
           paketSel.value = [...paketSel.options].some(o => o.value === prevVal) ? prevVal : "bundle";
         }
@@ -2273,6 +2429,30 @@
             <table class="doc-table"><tr><th style="width:25%;">Asesmen &amp; Lampiran</th><td>Diagnostik (Awal), Formatif (Proses), Sumatif (Akhir), Pengayaan &amp; Remedial, LKPD, Rubrik Penilaian, Bahan Bacaan &amp; Glosarium.</td></tr></table>
             ${sigHtml}
           `;
+        } else if (docType === "bonus-uas-f4") {
+          canvas.innerHTML = `
+            <div class="f4-exam-header-1col">
+              ${kopHtml}
+              <div style="text-align:center; margin-bottom:5px;">
+                <span style="display:inline-block; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; padding:1px 8px; font-size:8pt; font-weight:bold; margin-bottom:2px;">BONUS PAKET BUNDLE &bull; KERTAS F4 (215 &times; 330 mm) &bull; HEADER 1 KOLOM, SOAL 2 KOLOM</span>
+                <h2 style="font-size:12pt; font-weight:bold; margin:0; text-transform:uppercase; text-decoration:underline;">UJIAN AKHIR SEMESTER (UAS) — TAHUN PELAJARAN ${escapeHtml(rt.tahunPelajaran)}</h2>
+              </div>
+              <table class="doc-table" style="font-size:9pt; margin-bottom:4pt;">
+                <tr><th style="width:18%;">Mata Pelajaran</th><td style="width:32%;"><strong>${escapeHtml(mapelObj.mapel)}</strong></td><th style="width:18%;">Nama Peserta</th><td style="width:32%;">..........................................</td></tr>
+                <tr><th>Kelas / Fase</th><td>Kelas ${kelas} (${fase})</td><th>Nomor Peserta</th><td>..........................................</td></tr>
+                <tr><th>Alokasi Waktu</th><td>120 Menit</td><th>Jumlah Soal</th><td><strong>45 Pilihan Ganda + 5 Essay</strong></td></tr>
+              </table>
+              <div style="background:#f8fafc; border:1px solid #000; padding:3pt 6pt; font-size:8.6pt;"><strong>Petunjuk Umum (1 Kolom Penuh):</strong> Berdoalah sebelum mengerjakan, periksa kelengkapan 45 soal PG dan 5 soal Essay, dan kerjakan dengan jujur.</div>
+            </div>
+            <div class="exam-two-col">
+              <div class="exam-section-banner">I. PILIHAN GANDA (NOMOR 1 s.d. 45 — FORMAT 2 KOLOM)</div>
+              <div class="exam-item-card"><table class="exam-q-table"><tr><td class="q-no">1.</td><td class="q-body">Pada &triangle;ABC siku-siku di B dengan AB = 6 cm dan BC = 8 cm, panjang sisi miring AC adalah ...<br/><strong>A. 10 cm</strong> &nbsp;&nbsp; B. 12 cm &nbsp;&nbsp; C. 14 cm &nbsp;&nbsp; D. 100 cm</td></tr></table></div>
+              <div class="exam-item-card"><table class="exam-q-table"><tr><td class="q-no">2.</td><td class="q-body">Diketahui kelompok tiga bilangan: (i) 3, 4, 5; (ii) 5, 12, 13; (iii) 6, 8, 11. Yang merupakan Tripel Pythagoras adalah ...<br/><strong>A. (i) dan (ii)</strong> &nbsp;&nbsp; B. (i) dan (iii) &nbsp;&nbsp; C. (ii) dan (iii) &nbsp;&nbsp; D. Semua benar</td></tr></table></div>
+              <div class="exam-section-banner">II. ESSAY / URAIAN (NOMOR 1 s.d. 5 — FORMAT 2 KOLOM)</div>
+              <div class="exam-item-card"><table class="exam-q-table"><tr><td class="q-no">1.</td><td class="q-body">Selidiki jenis segitiga dengan sisi 7 cm, 9 cm, dan 12 cm menggunakan aturan c<sup>2</sup> &gt; a<sup>2</sup> + b<sup>2</sup>!</td></tr></table></div>
+            </div>
+            ${sigHtml}
+          `;
         } else if (docType === "soal") {
           canvas.innerHTML = `
             ${kopHtml}
@@ -2347,34 +2527,42 @@
         const gradeText = mult > 1 ? `3 Tingkat Kelas (Diskon ${PricingConfigLayer.prices.discountPct}%)` : "1 Tingkat Kelas (1 Tahun Ajaran)";
         const cakupanShort = mult > 1 ? "3 Tingkat Kelas (Lengkap)" : "1 Tingkat Kelas (1 Tahun)";
 
-        // Kalibrasi akibat perluasan seluruh unit, konsep/analisis/kontekstualisasi & seluruh indikator:
-        // Bundle Penuh 1 Mapel 1 Tahun (6 bab penuh) ≈ 74 halaman PDF (rentang ±68–84 hal)
+        // Kalibrasi halaman PDF termasuk Bonus Kisi-Kisi & Soal UAS (45 PG + 5 Essay, F4 2 Kolom)
         let totalUnits = totalMapelPackages * 6;
         let estimatedPages = 0;
         let volumeSummary = "";
+        let bonusSummary = "Tidak termasuk";
         if (paketKey === "single") {
           totalUnits = totalMapelPackages;
           estimatedPages = totalUnits * 11;
           volumeSummary = `${totalUnits} Unit Modul Ajar (Bab + Asesmen Terpisah)`;
         } else if (paketKey === "soal") {
           totalUnits = totalMapelPackages;
-          estimatedPages = totalUnits * 6;
-          volumeSummary = `${totalUnits} Paket Bank Soal 2 Kolom + Kunci`;
+          estimatedPages = totalUnits * 8;
+          volumeSummary = `${totalUnits} Paket Bank Soal F4 2 Kolom + Kunci`;
+        } else if (paketKey === "bundle_sem_ganjil" || paketKey === "bundle_sem_genap") {
+          const semName = paketKey === "bundle_sem_ganjil" ? "Ganjil" : "Genap";
+          totalUnits = totalMapelPackages * 3;
+          estimatedPages = 4 + (totalUnits * 11.5) + (totalMapelPackages * 9);
+          volumeSummary = `${totalMapelPackages} Mapel 1 Semester (${semName}) + Bonus UAS ${semName}`;
+          bonusSummary = `Bonus 1 Paket Kisi-Kisi + Soal UAS ${semName} (45 PG + 5 Essay • F4 2 Kolom)`;
         } else if (paketKey === "bundle") {
           totalUnits = totalMapelPackages * 6;
-          estimatedPages = 5 + (totalUnits * 11.5);
-          volumeSummary = `${totalMapelPackages} Mapel 1 Tahun (${totalUnits} Bab Penuh + PROTA/PROMES Landscape)`;
+          estimatedPages = 5 + (totalUnits * 11.5) + (totalMapelPackages * 18);
+          volumeSummary = `${totalMapelPackages} Mapel Full 1 Tahun (${totalUnits} Bab + PROTA/PROMES + 2 Paket UAS)`;
+          bonusSummary = `Bonus 2 Paket Lengkap UAS Ganjil & Genap (Kisi-Kisi + 2×50 Soal F4 2 Kolom)`;
         } else {
           totalUnits = totalMapelPackages * 6;
-          estimatedPages = 5 + (totalUnits * 11.5) + (totalMapelPackages * 10);
-          volumeSummary = `${totalMapelPackages} Paket All-in-One (${totalUnits} Bab Penuh + PROTA/PROMES + Bank Soal)`;
+          estimatedPages = 5 + (totalUnits * 11.5) + (totalMapelPackages * 22);
+          volumeSummary = `${totalMapelPackages} Paket All-in-One (${totalUnits} Bab + PROTA/PROMES + Bonus UAS Ganjil & Genap)`;
+          bonusSummary = `Bonus 2 Paket Lengkap UAS Ganjil & Genap + Bank Soal Tambahan`;
         }
         const roundedPages = Math.max(1, Math.round(estimatedPages));
 
         return {
           paketKey, unitPrice, paketLabel, qty, mult, addDrive, gradeCount,
           totalMapelPackages, grossSubtotal, subTotal, discountAmount, total,
-          gradeText, cakupanShort, totalUnits, estimatedPages: roundedPages, volumeSummary
+          gradeText, cakupanShort, totalUnits, estimatedPages: roundedPages, volumeSummary, bonusSummary
         };
       },
       calculate() {
@@ -2390,9 +2578,12 @@
           <div class="flex justify-between bg-emerald-50 px-2 py-1 rounded-lg border border-emerald-200 text-emerald-950">
             <span>Volume Dokumen:</span><strong>${escapeHtml(q.volumeSummary)} (&plusmn; ${q.estimatedPages} Hal)</strong>
           </div>
+          <div class="flex justify-between bg-amber-50 px-2 py-1 rounded-lg border border-amber-200 text-amber-950">
+            <span>Bonus Asesmen:</span><strong class="text-right max-w-[65%]">${escapeHtml(q.bonusSummary)}</strong>
+          </div>
           ${q.gradeCount > 1 ? `<div class="flex justify-between"><span>Subtotal sebelum diskon:</span><span>${this.formatRupiah(q.grossSubtotal)}</span></div><div class="flex justify-between text-emerald-700"><span>Diskon ${PricingConfigLayer.prices.discountPct}%:</span><strong>− ${this.formatRupiah(q.discountAmount)}</strong></div>` : ""}
           <div class="flex justify-between"><span>Subtotal setelah diskon:</span><strong>${this.formatRupiah(q.subTotal)}</strong></div>
-          <div class="flex justify-between"><span>Portrait Default + Landscape PROMES:</span><strong class="text-emerald-700">TERMASUK</strong></div>
+          <div class="flex justify-between"><span>Format Cetak:</span><strong class="text-emerald-700">A4 Portrait + PROMES Landscape + UAS F4 2 Kolom</strong></div>
           <div class="flex justify-between"><span>Upload Google Drive:</span><span>${q.addDrive ? this.formatRupiah(q.addDrive) : "Tidak dipilih"}</span></div>
         `;
         document.getElementById("offer-wa-preview").textContent = this.buildMessage(q);
@@ -2419,6 +2610,7 @@
           `*2. Paket Layanan:* ${q.paketLabel}`,
           `*3. Jumlah Mapel/Paket:* ${q.qty} Mapel (${q.gradeText})`,
           `*4. Volume & Estimasi Halaman:* ${q.volumeSummary} (± ${q.estimatedPages} Halaman PDF A4/F4)`,
+          `*4b. Bonus Asesmen UAS:* ${q.bonusSummary}`,
           `*5. Mata Pelajaran:* ${mapel}`,
           `*6. Opsi Google Drive:* ${q.addDrive ? "Ya (+" + this.formatRupiah(q.addDrive) + ")" : "Tidak"}`,
           `*7. Estimasi Harga Simulasi:* ${this.formatRupiah(q.total)}`,
@@ -2582,10 +2774,18 @@
         } else {
           WorkspaceEngine.ctx.gen = { mapelIdx: firstIdx, kelas: defaultKelas, unitIdx: 0, subIdx: 0, derivIdx: 0 };
           WorkspaceEngine.renderCascade("gen"); WorkspaceEngine.applyCascade("gen");
+          const orderFullText = `${item.paket || ""} ${item.mapel || ""} ${item.catatan || ""}`;
+          const isSemGanjil = /1\s*semester.*ganjil|semester\s*ganjil/i.test(orderFullText) && !/genap/i.test(orderFullText);
+          const isSemGenap = /1\s*semester.*genap|semester\s*genap/i.test(orderFullText) && !/ganjil/i.test(orderFullText);
           const isMulti = matchedIndices.length > 1 || /\b([2-9]|1[0-9]|2[0-5])\s*mapel/i.test(item.paket);
-          const isBundle = /bundle|all-in-one|lengkap|1\s*tahun/i.test(item.paket);
+          const isBundle = /bundle|all-in-one|lengkap|1\s*tahun|1\s*semester/i.test(item.paket);
           const scopeSel = document.getElementById("bundle-scope-select");
-          if (scopeSel) scopeSel.value = isAllGrades ? "all-grades" : "class";
+          if (scopeSel) {
+            if (isAllGrades) scopeSel.value = "all-grades";
+            else if (isSemGanjil) scopeSel.value = "sem-ganjil";
+            else if (isSemGenap) scopeSel.value = "sem-genap";
+            else scopeSel.value = "class";
+          }
           if (isMulti) {
             WorkspaceEngine.selectedMultiMapelIds = matchedIndices.length > 1 ? matchedIndices.map(i => dbList[i].id) : dbList.slice(0, 3).map(m => m.id);
             WorkspaceEngine.renderMultiMapelChecklist();
@@ -2874,14 +3074,16 @@ let activeTextarea = null;
         document.body.classList.remove("direct-print-modul", "direct-print-soal");
         if (targetTab !== "mi") document.body.classList.add(targetTab === "soal" ? "direct-print-soal" : "direct-print-modul");
       },
-      // Mode 2 (Bundle 1 Mapel 1 Tahun) otomatis memilih seluruh opsi pada Level 3, Level 4, dan Level 5
+      // Mode 2 (Bundle Semester / Full 1 Tahun) otomatis memilih seluruh opsi & mengaktifkan Kode Berjenjang
       setOutputMode(mode) {
         this.outputMode = mode;
         const b1 = document.getElementById("btn-mode-single");
         const b2 = document.getElementById("btn-mode-bundle");
         const b3 = document.getElementById("btn-mode-multi");
         const sc = document.getElementById("bundle-scope-select");
+        const bonusWrap = document.getElementById("bundle-bonus-uas-wrap");
         const mp = document.getElementById("multi-mapel-panel");
+        const tkPanel = document.getElementById("tiered-kode-panel");
 
         const inactive = "px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
         b1.className = inactive; b2.className = inactive; b3.className = inactive;
@@ -2889,7 +3091,9 @@ let activeTextarea = null;
         if (mode === "single") {
           b1.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-700 text-white shadow-xs";
           sc.classList.add("hidden");
+          if (bonusWrap) bonusWrap.classList.add("hidden");
           mp.classList.add("hidden");
+          if (tkPanel) tkPanel.classList.add("hidden");
           if (this.ctx.gen.unitIdx === "all") this.ctx.gen.unitIdx = 0;
           if (this.ctx.gen.subIdx === "all") this.ctx.gen.subIdx = 0;
           if (this.ctx.gen.derivIdx === "all") this.ctx.gen.derivIdx = 0;
@@ -2898,25 +3102,34 @@ let activeTextarea = null;
         } else if (mode === "bundle") {
           b2.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-600 text-white shadow-xs";
           sc.classList.remove("hidden");
+          if (bonusWrap) bonusWrap.classList.remove("hidden");
           mp.classList.add("hidden");
-          // Otomatis aktifkan opsi penuh Level 3, Level 4, dan Level 5
+          if (tkPanel) tkPanel.classList.remove("hidden");
           this.ctx.gen.unitIdx = "all";
           this.ctx.gen.subIdx = "all";
           this.ctx.gen.derivIdx = "all";
           this.renderCascade("gen");
           this.applyCascade("gen");
-          notify("Bundle 1 Mapel 1 Tahun aktif: Level 3 (Seluruh Unit), Level 4 (Seluruh Konsep, Analisis & Kontekstualisasi), dan Level 5 (Seluruh Indikator, Seluruh Bab & Seluruh Unit) dipilih otomatis.");
+          TieredCodeManager.syncAvailableKodes();
+          notify("Bundle aktif dengan Bonus Kisi-Kisi & Soal UAS (45 PG + 5 Essay • F4 2 Kolom) serta Kode Berjenjang!");
         } else {
           b3.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-indigo-700 text-white shadow-xs";
           sc.classList.remove("hidden");
+          if (bonusWrap) bonusWrap.classList.remove("hidden");
           mp.classList.remove("hidden");
+          if (tkPanel) tkPanel.classList.remove("hidden");
           this.ctx.gen.unitIdx = "all";
           this.ctx.gen.subIdx = "all";
           this.ctx.gen.derivIdx = "all";
           this.renderCascade("gen");
           this.applyCascade("gen");
           this.renderMultiMapelChecklist();
+          TieredCodeManager.syncAvailableKodes();
         }
+      },
+      onBundleScopeChange() {
+        TieredCodeManager.syncAvailableKodes();
+        this.updateModulPreview();
       },
       getSubUnits(mapelObj, kelas, unitIdx) {
         const units = mapelObj.units[kelas] || [];
@@ -3298,40 +3511,318 @@ let activeTextarea = null;
 
         return chapterBodyPage + separateAssessmentPage;
       },
-      buildBundleHtmlForMapel(m, targetGrades, alokasi, model, currentFormFields, includeCover = false) {
+      buildBonusUasForSemester(m, kelas, semType, semUnits, includeBonus) {
+        if (!includeBonus) return { html: "", pageCount: 0 };
+        const s = AppConfigLayer.state;
+        const meta = JENJANG_META[this.jenjang] || JENJANG_META.mts;
+        const isGanjil = semType === "GANJIL";
+        const semTitle = isGanjil ? "Semester Ganjil (I)" : "Semester Genap (II)";
+        const semShort = isGanjil ? "GANJIL" : "GENAP";
+        const kodeKisi = isGanjil ? "KODE-02A" : "KODE-04A";
+        const kodeSoal1 = isGanjil ? "KODE-02B" : "KODE-04B";
+        const kodeSoal2 = isGanjil ? "KODE-02C" : "KODE-04C";
+
+        const { kop, sig } = this.renderKopAndSig();
+        const isExact = ["mtk", "mtk-umum", "mtk-lanjut", "fisika", "kimia", "mi-mtk", "ma-mtk", "sd-mtk", "smp-mtk"].includes(m.id);
+        const use5Opts = ["ma", "sma"].includes(this.jenjang);
+        const fase = meta.faseMap(kelas);
+        const fallbackUnits = (m.units[kelas] && m.units[kelas].length) ? m.units[kelas] : [{ unit: `Materi Pokok ${m.mapel}`, semester: semTitle }];
+        const activeUnits = semUnits.length ? semUnits : fallbackUnits;
+
+        // Kisi-kisi 50 butir (1-45 PG, 46-50 Essay)
+        const levels = ["L1 (C1–C2)", "L2 (C3)", "L3 (C4–C5)"];
+        const kisiRows = Array.from({ length: 50 }, (_, idx) => {
+          const no = idx + 1;
+          const isPG = no <= 45;
+          const uObj = activeUnits[idx % activeUnits.length];
+          const cleanUnit = uObj.unit.replace(/^(Bab|Tema|Unit|Chapter|Ad-Dars)\s*\d+(\s*\([^)]+\))?\s*:\s*/i, "");
+          const lv = isPG ? levels[idx % levels.length] : "L3 (C4–C6)";
+          const nomorSoalLabel = isPG ? `${no}` : `Essay ${no - 45}`;
+          const indikator = isPG
+            ? `Disajikan stimulus/pernyataan terkait ${cleanUnit}, peserta didik mampu menganalisis dan menentukan penyelesaian indikator ke-${no} dengan tepat.`
+            : `Disajikan permasalahan kontekstual tentang ${cleanUnit}, peserta didik mampu menguraikan analisis dan langkah penyelesaian secara sistematis.`;
+          return `
+            <tr>
+              <td style="text-align:center; font-weight:bold;">${no}</td>
+              <td>Menguasai konsep &amp; penerapan ${renderStrictMathHtml(uObj.unit, isExact)}</td>
+              <td>${renderStrictMathHtml(cleanUnit, isExact)}</td>
+              <td>${renderStrictMathHtml(indikator, isExact)}</td>
+              <td style="text-align:center;">${lv}</td>
+              <td style="text-align:center;">${isPG ? "Pilihan Ganda" : "Essay / Uraian"}</td>
+              <td style="text-align:center; font-weight:bold;">${nomorSoalLabel}</td>
+            </tr>
+          `;
+        }).join("");
+
+        // Override check dari TieredCodeManager
+        const ovKisi = TieredCodeManager.overrides[kodeKisi];
+        const ovSoal1 = TieredCodeManager.overrides[kodeSoal1];
+        const ovSoal2 = TieredCodeManager.overrides[kodeSoal2];
+
+        // Generator 45 PG
+        const buildPgBlock = (startNo, endNo) => {
+          let out = "";
+          for (let no = startNo; no <= endNo; no++) {
+            const idx = no - 1;
+            const uObj = activeUnits[idx % activeUnits.length];
+            const cleanUnit = uObj.unit.replace(/^(Bab|Tema|Unit|Chapter|Ad-Dars)\s*\d+(\s*\([^)]+\))?\s*:\s*/i, "");
+            let qText = "";
+            let opts = [];
+            if (isExact) {
+              const a = 3 + (idx % 9);
+              const b = 4 + ((idx * 2) % 10);
+              const cVal = Math.hypot(a, b);
+              const cStr = Number.isInteger(cVal) ? String(cVal) : `√(${a * a + b * b})`;
+              const qVariants = [
+                {
+                  q: `Pada materi ${cleanUnit}, diketahui segitiga siku-siku dengan panjang sisi penyiku a = ${a} cm dan b = ${b} cm. Panjang sisi miring (hipotenusa) c adalah ....`,
+                  o: [`${cStr} cm`, `${a + b} cm`, `${Math.abs(b - a) + 2} cm`, `${a * b} cm`, `${a * a + b} cm`]
+                },
+                {
+                  q: `Hasil evaluasi bentuk aljabar dan bilangan berpangkat pada ${cleanUnit} untuk nilai x = ${a} pada persamaan y = 2x² − ${b} adalah ....`,
+                  o: [`${2 * a * a - b}`, `${2 * a + b}`, `${a * a + b}`, `${4 * a - b}`, `${a * b + 1}`]
+                },
+                {
+                  q: `Pernyataan yang benar mengenai kriteria ketidaksamaan pada ${cleanUnit} apabila nilai c² > a² + b² adalah ....`,
+                  o: [`Membentuk segitiga tumpul`, `Membentuk segitiga lancip`, `Membentuk segitiga siku-siku 90°`, `Tidak membentuk bangun datar`, `Semua sisi sama panjang`]
+                }
+              ];
+              const chosen = qVariants[idx % qVariants.length];
+              qText = chosen.q;
+              opts = use5Opts ? chosen.o : chosen.o.slice(0, 4);
+            } else {
+              const aspek = ["konsep fundamental", "analisis kaidah", "penerapan kontekstual", "evaluasi sikap & nilai", "penyelesaian studi kasus"];
+              const asp = aspek[idx % aspek.length];
+              qText = `Perhatikan pokok bahasan "${cleanUnit}" (${m.mapel} — ${semTitle}). Analisis ${asp} yang paling tepat sesuai kaidah pada butir soal ke-${no} adalah ....`;
+              const baseOpts = [
+                `Menerapkan prinsip ${cleanUnit} secara runtut, objektif, dan bertanggung jawab`,
+                `Mengabaikan konsep dasar dan prosedur ${cleanUnit}`,
+                `Menyimpulkan tanpa dasar analisis yang sahih`,
+                `Menghindari kerja sama dan evaluasi pembelajaran`,
+                `Menolak penerapan nilai karakter dalam kehidupan nyata`
+              ];
+              opts = use5Opts ? baseOpts : baseOpts.slice(0, 4);
+            }
+            const letters = ["A", "B", "C", "D", "E"];
+            const optsRows = opts.map((val, oIdx) => `<tr><td width="100%" valign="top"><strong>${letters[oIdx]}.</strong> ${renderStrictMathHtml(val, isExact)}</td></tr>`).join("");
+            out += `
+              <div class="exam-item-card exam-q-block">
+                <table class="exam-q-item-table" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td class="exam-q-num-cell" width="22" valign="top">${no}.</td>
+                    <td class="exam-q-body-cell" valign="top">
+                      <div>${renderStrictMathHtml(qText, isExact)}</div>
+                      <table class="exam-opts-table" border="0" cellspacing="0" cellpadding="0"><tbody>${optsRows}</tbody></table>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            `;
+          }
+          return out;
+        };
+
+        // Generator 5 Essay
+        const buildEssayBlock = () => {
+          let out = "";
+          for (let eNo = 1; eNo <= 5; eNo++) {
+            const uObj = activeUnits[(eNo - 1) % activeUnits.length];
+            const cleanUnit = uObj.unit.replace(/^(Bab|Tema|Unit|Chapter|Ad-Dars)\s*\d+(\s*\([^)]+\))?\s*:\s*/i, "");
+            const qText = isExact
+              ? `Uraikan langkah penyelesaian dan pembuktian secara sistematis pada materi ${cleanUnit} untuk kasus segitiga dengan sisi a = ${5 + eNo} cm, b = ${12 + eNo} cm, serta tentukan nilai c = √(a² + b²)!`
+              : `Analisislah konsep utama pada materi "${cleanUnit}" (${m.mapel} — ${semTitle}) dan jelaskan 3 contoh penerapannya dalam kehidupan sehari-hari!`;
+            out += `
+              <div class="exam-item-card exam-q-block">
+                <table class="exam-q-item-table" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td class="exam-q-num-cell" width="22" valign="top">${eNo}.</td>
+                    <td class="exam-q-body-cell" valign="top">${renderStrictMathHtml(qText, isExact)}</td>
+                  </tr>
+                </table>
+              </div>
+            `;
+          }
+          return out;
+        };
+
+        // Kunci Jawaban 45 PG (Grid 5 kolom x 9 baris) + 5 Essay
+        const keyLetters = ["A", "B", "C", "D", ...(use5Opts ? ["E"] : [])];
+        let pgKeyGrid = "";
+        for (let r = 0; r < 9; r++) {
+          pgKeyGrid += "<tr>";
+          for (let col = 0; col < 5; col++) {
+            const no = r + 1 + col * 9;
+            const ans = keyLetters[(no + col) % keyLetters.length];
+            pgKeyGrid += `<td style="text-align:center;"><strong>${no}.</strong> ${ans}</td>`;
+          }
+          pgKeyGrid += "</tr>";
+        }
+        const essayKeyRows = Array.from({ length: 5 }, (_, idx) => {
+          const eNo = idx + 1;
+          const uObj = activeUnits[idx % activeUnits.length];
+          return `
+            <tr>
+              <td style="text-align:center; font-weight:bold;">${eNo}</td>
+              <td>Memuat identifikasi konsep ${renderStrictMathHtml(uObj.unit, isExact)}, langkah analisis sistematis, serta simpulan/hasil akhir yang tepat.</td>
+              <td style="text-align:center; font-weight:bold;">Skor Maks: 11</td>
+            </tr>
+          `;
+        }).join("");
+
+        const html = `
+          <!-- BONUS TAHAP 1 (${kodeKisi}): KISI-KISI 50 SOAL (F4, 1 KOLOM PENUH) -->
+          <div class="visual-page-break"><span>Bonus UAS ${semShort} [${kodeKisi}] &bull; Kisi-Kisi 50 Soal (Kertas F4, 1 Kolom)</span></div>
+          <div class="f4-exam-sheet-block" data-kode-section="${kodeKisi}">
+            <div class="kode-berjenjang-badge">[${kodeKisi}] BONUS UAS ${semShort} &bull; TABEL KISI-KISI 50 SOAL (FORMAT F4 — 1 KOLOM)</div>
+            ${kop}
+            <div style="text-align:center; margin-bottom:6pt;">
+              <h2 style="font-size:11.8pt; font-weight:bold; text-decoration:underline; margin:0;">KISI-KISI PENULISAN SOAL UJIAN AKHIR ${semTitle.toUpperCase()}</h2>
+              <div style="font-size:9.2pt; font-weight:bold;">Jenjang ${meta.label} &bull; ${escapeHtml(m.mapel)} &bull; Kelas ${escapeHtml(kelas)} (${fase}) &bull; TP ${escapeHtml(s.tahun)} &bull; Komposisi: 45 PG &amp; 5 Essay</div>
+            </div>
+            <table class="doc-table" border="1" cellspacing="0" cellpadding="3" style="font-size:8.6pt;">
+              <thead>
+                <tr>
+                  <th style="width:4%; text-align:center;">No</th>
+                  <th style="width:22%;">Tujuan Pembelajaran / CP</th>
+                  <th style="width:17%;">Materi Pokok</th>
+                  <th>Indikator Soal</th>
+                  <th style="width:10%; text-align:center;">Level</th>
+                  <th style="width:12%; text-align:center;">Bentuk Soal</th>
+                  <th style="width:8%; text-align:center;">No. Soal</th>
+                </tr>
+              </thead>
+              <tbody>${ovKisi || kisiRows}</tbody>
+            </table>
+            ${sig}
+          </div>
+
+          <!-- BONUS TAHAP 2 & 3 (${kodeSoal1} + ${kodeSoal2}): NASKAH SOAL UAS F4 (HEADER 1 KOLOM + ISI SOAL 2 KOLOM) -->
+          <div class="visual-page-break"><span>Bonus UAS ${semShort} [${kodeSoal1} + ${kodeSoal2}] &bull; Naskah Soal 45 PG + 5 Essay (F4: Header 1 Kolom, Soal 2 Kolom)</span></div>
+          <div class="f4-exam-sheet-block" data-kode-section="${kodeSoal1} ${kodeSoal2}">
+            <div class="kode-berjenjang-badge">[${kodeSoal1} &amp; ${kodeSoal2}] BONUS NASKAH UAS ${semShort} &bull; KERTAS F4 (HEADER 1 KOLOM, SOAL 2 KOLOM)</div>
+            
+            <!-- HEADER / KOP NASKAH UJIAN: WAJIB 1 KOLOM PENUH -->
+            <div class="f4-exam-header-1col">
+              ${kop}
+              <div style="text-align:center; margin-bottom:5pt;">
+                <h2 style="font-size:12pt; font-weight:bold; text-decoration:underline; margin:0;">UJIAN AKHIR ${semTitle.toUpperCase()} — TAHUN PELAJARAN ${escapeHtml(s.tahun)}</h2>
+                <div style="font-size:9pt; font-weight:bold;">Standar Naskah Cetak F4 (215 &times; 330 mm) &bull; ${escapeHtml(meta.pedagogyName)}</div>
+              </div>
+              <table class="doc-table" border="1" cellspacing="0" cellpadding="3.5" style="font-size:9pt; margin-bottom:4pt;">
+                <tr>
+                  <th style="width:17%;">Mata Pelajaran</th><td style="width:33%;"><strong>${escapeHtml(m.mapel)}</strong></td>
+                  <th style="width:17%;">Nama Peserta</th><td style="width:33%;">....................................................</td>
+                </tr>
+                <tr>
+                  <th>Jenjang / Kelas</th><td>${meta.label} / Kelas ${escapeHtml(kelas)} (${fase})</td>
+                  <th>Nomor Peserta</th><td>....................................................</td>
+                </tr>
+                <tr>
+                  <th>Alokasi Waktu</th><td>120 Menit</td>
+                  <th>Jumlah Soal</th><td><strong>45 Pilihan Ganda + 5 Essay</strong></td>
+                </tr>
+              </table>
+              <div style="background:#f8fafc; border:1px solid #000; padding:3.5pt 7pt; font-size:8.8pt; margin-bottom:4pt;">
+                <strong>PETUNJUK UMUM (1 KOLOM):</strong> 1) Berdoalah sebelum mengerjakan soal. 2) Tuliskan nama dan nomor peserta pada lembar jawab. 3) Periksa kelengkapan naskah sebanyak 45 soal Pilihan Ganda dan 5 soal Essay. 4) Kerjakan dengan jujur, cermat, dan teliti.
+              </div>
+            </div>
+
+            <!-- ISI NASKAH SOAL (45 PG + 5 ESSAY): WAJIB 2 KOLOM TERPISAH DARI HEADER -->
+            <div class="exam-two-col">
+              <div class="exam-section-banner">BAGIAN I. PILIHAN GANDA — NOMOR 1 s.d. 45 (${use5Opts ? "PILIHLAH A, B, C, D, ATAU E" : "PILIHLAH A, B, C, ATAU D"})</div>
+              <div data-kode-sub="${kodeSoal1}">
+                ${ovSoal1 || buildPgBlock(1, 25)}
+              </div>
+              <div data-kode-sub="${kodeSoal2}">
+                ${ovSoal2 || buildPgBlock(26, 45)}
+              </div>
+
+              <div class="exam-section-banner">BAGIAN II. ESSAY / URAIAN — NOMOR 1 s.d. 5 (JAWABLAH DENGAN JELAS &amp; SISTEMATIS)</div>
+              <div data-kode-sub="${kodeSoal2}">
+                ${buildEssayBlock()}
+              </div>
+            </div>
+          </div>
+
+          <!-- KUNCI JAWABAN & PEDOMAN PENSKORAN (${kodeSoal2}) — F4 1 KOLOM -->
+          <div class="visual-page-break"><span>Bonus UAS ${semShort} [${kodeSoal2}] &bull; Kunci Jawaban &amp; Rubrik Penskoran (F4, 1 Kolom)</span></div>
+          <div class="f4-exam-sheet-block" data-kode-section="${kodeSoal2}">
+            <div class="kode-berjenjang-badge">[${kodeSoal2}] KUNCI JAWABAN &amp; PEDOMAN PENSKORAN UAS ${semShort} (45 PG + 5 ESSAY)</div>
+            ${kop}
+            <div style="text-align:center; margin-bottom:6pt;">
+              <h2 style="font-size:11.8pt; font-weight:bold; text-decoration:underline; margin:0;">KUNCI JAWABAN &amp; PEDOMAN PENSKORAN UAS ${semTitle.toUpperCase()}</h2>
+              <div style="font-size:9.2pt; font-weight:bold;">${escapeHtml(m.mapel)} &bull; Kelas ${escapeHtml(kelas)} (${fase}) &bull; TP ${escapeHtml(s.tahun)}</div>
+            </div>
+            <div class="doc-section-title">A. KUNCI JAWABAN PILIHAN GANDA (45 SOAL &times; SKOR 1 = MAKSIMAL 45)</div>
+            <table class="doc-table" border="1" cellspacing="0" cellpadding="4">
+              <tbody>${pgKeyGrid}</tbody>
+            </table>
+            <div class="doc-section-title">B. PEDOMAN PENSKORAN SOAL ESSAY / URAIAN (5 SOAL = MAKSIMAL 55)</div>
+            <table class="doc-table" border="1" cellspacing="0" cellpadding="4">
+              <thead><tr><th style="width:7%; text-align:center;">No</th><th>Kriteria / Kata Kunci Jawaban</th><th style="width:16%; text-align:center;">Bobot Skor</th></tr></thead>
+              <tbody>${essayKeyRows}</tbody>
+            </table>
+            <div style="font-size:9pt; margin-top:4pt;"><strong>Rumus Penilaian Akhir:</strong> Nilai Akhir = Total Skor PG (maks 45) + Total Skor Essay (maks 55) = <strong>100</strong>.</div>
+            ${sig}
+          </div>
+        `;
+        return { html, pageCount: 9 };
+      },
+      buildBundleHtmlForMapel(m, targetGrades, alokasi, model, currentFormFields, includeCover = false, bundleScope = "class", includeBonusUas = true) {
         const s = AppConfigLayer.state;
         const meta = JENJANG_META[this.jenjang] || JENJANG_META.mts;
         const isKBC = meta.pedagogy === "KBC";
+        const isOnlyGanjil = bundleScope === "sem-ganjil";
+        const isOnlyGenap = bundleScope === "sem-genap";
+
         let allUnits = [];
-        targetGrades.forEach(g => (m.units[g] || []).forEach((u, uIdx) => allUnits.push({ kelas: g, unitIdx: uIdx, ...u })));
+        targetGrades.forEach(g => {
+          (m.units[g] || []).forEach((u, uIdx) => {
+            const uIsGanjil = /ganjil/i.test(u.semester);
+            if (isOnlyGanjil && !uIsGanjil) return;
+            if (isOnlyGenap && uIsGanjil) return;
+            allUnits.push({ kelas: g, unitIdx: uIdx, ...u });
+          });
+        });
+
         const { kop, sig } = this.renderKopAndSig();
         const logo = s.logo || BRAND_LOGO_SVG;
         const isExact = ["mtk", "mtk-umum", "mtk-lanjut", "fisika", "kimia", "mi-mtk", "ma-mtk", "sd-mtk", "smp-mtk"].includes(m.id);
 
+        const scopeLabelText = isOnlyGanjil
+          ? "BUNDLE 1 SEMESTER — GANJIL (+ BONUS KISI-KISI & UAS GANJIL: 45 PG + 5 ESSAY F4 2 KOLOM)"
+          : isOnlyGenap
+            ? "BUNDLE 1 SEMESTER — GENAP (+ BONUS KISI-KISI & UAS GENAP: 45 PG + 5 ESSAY F4 2 KOLOM)"
+            : "BUNDLE FULL 1 TAHUN (+ BONUS LENGKAP UAS GANJIL & GENAP: 2×50 SOAL F4 2 KOLOM)";
+
         const cover = includeCover ? `
-          <table style="width:100%; border:3px double #064e3b; border-collapse:collapse; text-align:center;" border="1" cellspacing="0" cellpadding="14">
-            <tr>
-              <td style="border:none; text-align:center; vertical-align:top; padding-top:12pt;">
-                <div style="font-size:10pt; font-weight:bold; color:#065f46; text-transform:uppercase;">${escapeHtml(s.yayasan)}</div>
-                <div style="font-size:14pt; font-weight:bold; margin-top:2pt; text-transform:uppercase;">${escapeHtml(s.madrasah)}</div>
-                <div style="font-size:8.5pt; color:#374151; margin-top:2pt;">${escapeHtml(s.alamat)}</div>
-              </td>
-            </tr>
-            <tr>
-              <td style="border:none; text-align:center; vertical-align:middle; padding:18pt 14pt;">
-                <img src="${logo}" alt="Logo" width="94" height="94" style="width:94px; height:94px; object-fit:contain; display:block; margin:0 auto 10pt auto;" />
-                <div style="background:#065f46; color:#ffffff; padding:5pt 12pt; font-weight:bold; font-size:9.5pt; display:inline-block;">
-                  ${isKBC ? "PERANGKAT AJAR KURIKULUM BERBASIS CINTA (KBC)" : "PERANGKAT AJAR DEEP LEARNING (PEMBELAJARAN MENDALAM)"}
-                </div>
-                <h1 style="font-size:15.5pt; font-weight:bold; margin:10pt 0 5pt 0; color:#000000;">MODUL AJAR, CP/ATP, PROTA &amp; PROMES (LENGKAP)</h1>
-                <div style="font-size:12pt; font-weight:bold; color:#064e3b;">JENJANG ${meta.label} &bull; ${escapeHtml(m.mapel.toUpperCase())}</div>
-                <div style="font-size:9.2pt; margin-top:5pt;">Kelas ${targetGrades.join(", ")} &bull; Tahun Pelajaran ${escapeHtml(s.tahun)} &bull; Seluruh Unit (${allUnits.length} Bab), Seluruh Konsep, Analisis, Kontekstualisasi &amp; Seluruh Indikator</div>
-              </td>
-            </tr>
-            <tr>
-              <td style="border:none; vertical-align:bottom; padding-top:8pt;">${sig}</td>
-            </tr>
-          </table>
+          <div data-kode-section="KODE-00">
+            <div class="kode-berjenjang-badge">[KODE-00] SAMPUL UTAMA &amp; VALIDASI PAKET BUNDLE</div>
+            <table style="width:100%; border:3px double #064e3b; border-collapse:collapse; text-align:center;" border="1" cellspacing="0" cellpadding="14">
+              <tr>
+                <td style="border:none; text-align:center; vertical-align:top; padding-top:12pt;">
+                  <div style="font-size:10pt; font-weight:bold; color:#065f46; text-transform:uppercase;">${escapeHtml(s.yayasan)}</div>
+                  <div style="font-size:14pt; font-weight:bold; margin-top:2pt; text-transform:uppercase;">${escapeHtml(s.madrasah)}</div>
+                  <div style="font-size:8.5pt; color:#374151; margin-top:2pt;">${escapeHtml(s.alamat)}</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="border:none; text-align:center; vertical-align:middle; padding:18pt 14pt;">
+                  <img src="${logo}" alt="Logo" width="94" height="94" style="width:94px; height:94px; object-fit:contain; display:block; margin:0 auto 10pt auto;" />
+                  <div style="background:#065f46; color:#ffffff; padding:5pt 12pt; font-weight:bold; font-size:9.5pt; display:inline-block;">
+                    ${isKBC ? "PERANGKAT AJAR KURIKULUM BERBASIS CINTA (KBC)" : "PERANGKAT AJAR DEEP LEARNING (PEMBELAJARAN MENDALAM)"}
+                  </div>
+                  <h1 style="font-size:15pt; font-weight:bold; margin:10pt 0 5pt 0; color:#000000;">MODUL AJAR, CP/ATP, PROTA, PROMES &amp; BONUS ASESMEN UAS</h1>
+                  <div style="font-size:11.5pt; font-weight:bold; color:#064e3b;">JENJANG ${meta.label} &bull; ${escapeHtml(m.mapel.toUpperCase())}</div>
+                  <div style="font-size:8.8pt; font-weight:bold; color:#92400e; margin-top:4pt;">${scopeLabelText}</div>
+                  <div style="font-size:9pt; margin-top:5pt;">Kelas ${targetGrades.join(", ")} &bull; Tahun Pelajaran ${escapeHtml(s.tahun)} &bull; Seluruh Unit (${allUnits.length} Bab), Seluruh Konsep, Analisis, Kontekstualisasi &amp; Seluruh Indikator</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="border:none; vertical-align:bottom; padding-top:8pt;">${sig}</td>
+              </tr>
+            </table>
+          </div>
         ` : "";
 
         const protaRows = allUnits.map((u, idx) => {
@@ -3411,7 +3902,12 @@ let activeTextarea = null;
           </div>
         `;
 
+        const primaryKodePerangkat = isOnlyGenap ? "KODE-03" : "KODE-01";
+        const wrappedProtaPromes = `<div data-kode-section="${primaryKodePerangkat}">${protaPromes}</div>`;
+
         const unitsHtml = allUnits.map((u, idx) => {
+          const uIsGanjil = /ganjil/i.test(u.semester);
+          const unitKode = uIsGanjil ? "KODE-01" : "KODE-03";
           const unitFields = {
             ...this.buildDraftFieldsForUnit(m, u.unit, model, { fullCoverage: true, kelas: u.kelas, unitIdx: u.unitIdx }),
             targetSiswa: currentFormFields.targetSiswa,
@@ -3435,14 +3931,36 @@ let activeTextarea = null;
           `;
 
           return `
-            <div class="visual-page-break"><span>Pemisah Halaman Portrait &bull; ${escapeHtml(m.mapel)} Unit ${idx + 1} (Lengkap)</span></div>
-            <div class="page-section-break">
+            <div class="visual-page-break"><span>Pemisah Halaman Portrait &bull; ${escapeHtml(m.mapel)} Unit ${idx + 1} [${unitKode}]</span></div>
+            <div class="page-section-break" data-kode-section="${unitKode}">
+              <div class="kode-berjenjang-badge">[${unitKode}] PERANGKAT UTAMA ${uIsGanjil ? "SEMESTER GANJIL" : "SEMESTER GENAP"} &bull; UNIT ${idx + 1}</div>
               ${this.renderSingleUnitHtml(m, u.kelas, u.semester, u.unit, alokasi, model, unitFields, `${m.mapel.toUpperCase()} — MODUL UNIT ${idx + 1} DARI ${allUnits.length} (CAKUPAN PENUH)`, subUnitCoverageHtml)}
             </div>
           `;
         }).join("");
 
-        return { html: cover + protaPromes + unitsHtml, unitCount: allUnits.length };
+        // Tambahkan Bonus Kisi-Kisi & Naskah UAS (45 PG + 5 Essay, F4 2 Kolom) sesuai pilihan semester / full 1 tahun
+        let bonusHtml = "";
+        let bonusPages = 0;
+        if (includeBonusUas) {
+          targetGrades.forEach(g => {
+            const gUnits = m.units[g] || [];
+            const ganjilUnits = gUnits.filter(u => /ganjil/i.test(u.semester));
+            const genapUnits = gUnits.filter(u => !/ganjil/i.test(u.semester));
+            if (!isOnlyGenap) {
+              const bGanjil = this.buildBonusUasForSemester(m, g, "GANJIL", ganjilUnits, true);
+              bonusHtml += bGanjil.html;
+              bonusPages += bGanjil.pageCount;
+            }
+            if (!isOnlyGanjil) {
+              const bGenap = this.buildBonusUasForSemester(m, g, "GENAP", genapUnits, true);
+              bonusHtml += bGenap.html;
+              bonusPages += bGenap.pageCount;
+            }
+          });
+        }
+
+        return { html: cover + wrappedProtaPromes + unitsHtml + bonusHtml, unitCount: allUnits.length, bonusPages };
       },
       updateModulPreview() {
         const s = AppConfigLayer.state;
@@ -3493,12 +4011,17 @@ let activeTextarea = null;
         }
 
         const scope = document.getElementById("bundle-scope-select").value;
+        const includeBonusUas = Boolean(document.getElementById("bundle-bonus-uas-check")?.checked);
         if (this.outputMode === "bundle" || (this.outputMode === "single" && c.unitIdx === "all")) {
           const targetGrades = scope === "all-grades" ? m.grades : [kelas];
-          const res = this.buildBundleHtmlForMapel(m, targetGrades, alokasi, model, currentFormFields, true);
+          const res = this.buildBundleHtmlForMapel(m, targetGrades, alokasi, model, currentFormFields, true, scope, includeBonusUas);
           root.innerHTML = res.html;
-          const estPages = Math.round(5 + (res.unitCount * 11.5));
-          if (pagePill) pagePill.innerHTML = `Bundle Penuh 1 Tahun (${res.unitCount} Bab, Seluruh Konsep &amp; Indikator) &bull; Estimasi: &plusmn; ${estPages} Hal PDF`;
+          const estPages = Math.round(4 + (res.unitCount * 11.5) + (res.bonusPages || 0));
+          const bonusLabel = includeBonusUas
+            ? (scope === "sem-ganjil" ? " + Bonus UAS Ganjil (50 Soal F4)" : scope === "sem-genap" ? " + Bonus UAS Genap (50 Soal F4)" : " + Bonus UAS Ganjil & Genap (2×50 Soal F4)")
+            : "";
+          if (pagePill) pagePill.innerHTML = `Bundle (${res.unitCount} Bab${bonusLabel}) &bull; Estimasi: &plusmn; ${estPages} Hal PDF`;
+          TieredCodeManager.applyFilter();
           return;
         }
 
@@ -3508,10 +4031,12 @@ let activeTextarea = null;
         const logo = s.logo || BRAND_LOGO_SVG;
 
         let totalUnitsAll = 0;
+        let totalBonusPages = 0;
         const mapelSections = activeMapels.map((mapelItem) => {
           const targetGrades = scope === "all-grades" ? mapelItem.grades : (mapelItem.grades.includes(kelas) ? [kelas] : [mapelItem.grades[0]]);
-          const res = this.buildBundleHtmlForMapel(mapelItem, targetGrades, alokasi, model, currentFormFields, false);
+          const res = this.buildBundleHtmlForMapel(mapelItem, targetGrades, alokasi, model, currentFormFields, false, scope, includeBonusUas);
           totalUnitsAll += res.unitCount;
+          totalBonusPages += (res.bonusPages || 0);
           return `<div class="visual-page-break"><span>Pemisah Halaman &bull; ${escapeHtml(mapelItem.mapel)}</span></div><div class="page-section-break">${res.html}</div>`;
         }).join("");
 
@@ -3545,13 +4070,16 @@ let activeTextarea = null;
         `;
 
         root.innerHTML = singleCover + mapelSections;
-        const estPagesMulti = Math.round(1 + (activeMapels.length * 4) + (totalUnitsAll * 11.5));
-        if (pagePill) pagePill.innerHTML = `${activeMapels.length} Mapel (${totalUnitsAll} Bab Lengkap) &bull; Estimasi: &plusmn; ${estPagesMulti} Hal PDF`;
+        const estPagesMulti = Math.round(1 + (activeMapels.length * 4) + (totalUnitsAll * 11.5) + totalBonusPages);
+        if (pagePill) pagePill.innerHTML = `${activeMapels.length} Mapel (${totalUnitsAll} Bab + Bonus UAS F4) &bull; Estimasi: &plusmn; ${estPagesMulti} Hal PDF`;
+        TieredCodeManager.applyFilter();
       },
-      applySoalPreset(pg, match, essay) {
+      applySoalPreset(pg, match, essay, paper = null, cols = null) {
         document.getElementById("soal-count-pg").value = pg;
         document.getElementById("soal-count-match").value = match;
         document.getElementById("soal-count-essay").value = essay;
+        if (paper && document.getElementById("soal-paper")) document.getElementById("soal-paper").value = paper;
+        if (cols && document.getElementById("soal-columns")) document.getElementById("soal-columns").value = String(cols);
         if (pg > 0 && match === 0 && essay === 0) document.getElementById("soal-format").value = "pg";
         else if (pg === 0 && match === 0 && essay > 0) document.getElementById("soal-format").value = "essay";
         else if (pg === 0 && match > 0 && essay === 0) document.getElementById("soal-format").value = "menjodohkan";
@@ -3992,6 +4520,118 @@ let activeTextarea = null;
       sub { bottom: -0.22em; }
     `;
 
+
+    const TieredCodeManager = {
+      activeKode: "ALL",
+      overrides: {},
+      syncAvailableKodes() {
+        const scope = document.getElementById("bundle-scope-select")?.value || "class";
+        const includeBonus = Boolean(document.getElementById("bundle-bonus-uas-check")?.checked);
+        const isOnlyGanjil = scope === "sem-ganjil";
+        const isOnlyGenap = scope === "sem-genap";
+        const statusEl = document.getElementById("tiered-kode-status-text");
+
+        const btns = document.querySelectorAll("#tiered-kode-buttons button[data-kode]");
+        btns.forEach(btn => {
+          const k = btn.getAttribute("data-kode");
+          let enabled = true;
+          if (k === "KODE-01") enabled = !isOnlyGenap;
+          else if (k.startsWith("KODE-02")) enabled = !isOnlyGenap && includeBonus;
+          else if (k === "KODE-03") enabled = !isOnlyGanjil;
+          else if (k.startsWith("KODE-04")) enabled = !isOnlyGanjil && includeBonus;
+
+          btn.disabled = !enabled;
+          btn.style.opacity = enabled ? "1" : "0.35";
+          btn.style.cursor = enabled ? "pointer" : "not-allowed";
+        });
+
+        if (statusEl) {
+          if (isOnlyGanjil) statusEl.textContent = "Aktif: 1 Semester Ganjil (KODE-00, KODE-01" + (includeBonus ? ", KODE-02A/B/C" : "") + ")";
+          else if (isOnlyGenap) statusEl.textContent = "Aktif: 1 Semester Genap (KODE-00, KODE-03" + (includeBonus ? ", KODE-04A/B/C" : "") + ")";
+          else statusEl.textContent = "Aktif: Full 1 Tahun (KODE-00, KODE-01" + (includeBonus ? ", KODE-02A/B/C" : "") + ", KODE-03" + (includeBonus ? ", KODE-04A/B/C" : "") + ")";
+        }
+
+        const activeBtn = document.querySelector(`#tiered-kode-buttons button[data-kode="${this.activeKode}"]`);
+        if (activeBtn && activeBtn.disabled) this.activeKode = "ALL";
+        this.highlightActiveButton();
+      },
+      highlightActiveButton() {
+        document.querySelectorAll("#tiered-kode-buttons button[data-kode]").forEach(btn => {
+          const k = btn.getAttribute("data-kode");
+          if (k === this.activeKode) {
+            btn.classList.add("ring-2", "ring-amber-400", "bg-sky-600", "text-white");
+          } else {
+            btn.classList.remove("ring-2", "ring-amber-400", "bg-sky-600", "text-white");
+          }
+        });
+      },
+      selectKode(kode) {
+        this.activeKode = kode;
+        this.highlightActiveButton();
+        this.applyFilter();
+      },
+      applyFilter() {
+        const root = document.getElementById("print-document-root");
+        if (!root) return;
+        const blocks = root.querySelectorAll("[data-kode-section]");
+        if (!blocks.length) return;
+        blocks.forEach(el => {
+          const sec = el.getAttribute("data-kode-section") || "";
+          if (this.activeKode === "ALL" || sec.includes(this.activeKode)) {
+            el.style.display = "";
+          } else {
+            el.style.display = "none";
+          }
+        });
+        const subBlocks = root.querySelectorAll("[data-kode-sub]");
+        subBlocks.forEach(el => {
+          const sub = el.getAttribute("data-kode-sub") || "";
+          if (this.activeKode === "ALL" || this.activeKode === "KODE-02B" && sub === "KODE-02B" || this.activeKode === "KODE-02C" && sub === "KODE-02C" || this.activeKode === "KODE-04B" && sub === "KODE-04B" || this.activeKode === "KODE-04C" && sub === "KODE-04C" || !["KODE-02B", "KODE-02C", "KODE-04B", "KODE-04C"].includes(this.activeKode)) {
+            el.style.display = "";
+          } else {
+            el.style.display = "none";
+          }
+        });
+      },
+      openImportModal() {
+        document.getElementById("tiered-import-modal").classList.remove("hidden");
+      },
+      openPromptModal() {
+        document.getElementById("tiered-prompt-modal").classList.remove("hidden");
+      },
+      closeModals() {
+        document.getElementById("tiered-import-modal").classList.add("hidden");
+        document.getElementById("tiered-prompt-modal").classList.add("hidden");
+      },
+      copyPrompt() {
+        const ta = document.getElementById("tiered-system-prompt-box");
+        ta.select();
+        try { document.execCommand("copy"); notify("System Prompt Kode Berjenjang berhasil disalin!"); } catch (e) {}
+      },
+      applyImport() {
+        const target = document.getElementById("tiered-import-target").value;
+        const raw = document.getElementById("tiered-import-textarea").value.trim();
+        if (!raw) { notify("Tempel konten teks terlebih dahulu."); return; }
+        if (target.endsWith("A")) {
+          const rows = raw.split(/\n+/).filter(Boolean).map((line, i) => `<tr><td style="text-align:center;">${i + 1}</td><td colspan="6">${renderStrictMathHtml(line, false)}</td></tr>`).join("");
+          this.overrides[target] = rows;
+        } else {
+          this.overrides[target] = WorkspaceEngine.buildStructuredExamBodyHtml(raw, false);
+        }
+        document.getElementById("tiered-import-textarea").value = "";
+        this.closeModals();
+        WorkspaceEngine.updateModulPreview();
+        this.selectKode(target);
+        notify(`Konten [${target}] berhasil diterapkan ke format F4!`);
+      },
+      clearOverrides() {
+        this.overrides = {};
+        this.closeModals();
+        WorkspaceEngine.updateModulPreview();
+        notify("Seluruh slot kode berjenjang dikembalikan ke generator otomatis.");
+      }
+    };
+
     const PrintExportEngine = {
       openPrint(htmlContent, title, cols = 1, paper = "A4", orientationMode = "auto") {
         const isF4 = paper === "F4";
@@ -4003,6 +4643,9 @@ let activeTextarea = null;
           pageRules = `
             @page { size: ${portraitSize}; margin: 10mm 12mm; }
             .landscape-sheet-block { page-break-before: always; break-before: page; page-break-after: always; break-after: page; }
+      .f4-exam-sheet-block { page-break-before: always; break-before: page; page-break-after: always; break-after: page; }
+      .f4-exam-header-1col { width: 100%; column-span: all; -webkit-column-span: all; margin-bottom: 6pt; }
+      .kode-berjenjang-badge { display: none !important; }
           `;
         } else if (orientationMode === "landscape") {
           pageRules = `
@@ -4013,8 +4656,16 @@ let activeTextarea = null;
           pageRules = `
             @page { size: ${portraitSize}; margin: 10mm 12mm; }
             @page landscape_sheet { size: ${landscapeSize}; margin: 10mm 12mm; }
+            @page f4_exam_sheet { size: 215mm 330mm; margin: 12mm 14mm; }
             .landscape-sheet-block {
               page: landscape_sheet;
+              page-break-before: always;
+              break-before: page;
+              page-break-after: always;
+              break-after: page;
+            }
+            .f4-exam-sheet-block {
+              page: f4_exam_sheet;
               page-break-before: always;
               break-before: page;
               page-break-after: always;
